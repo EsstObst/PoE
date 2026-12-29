@@ -123,6 +123,10 @@ function huntress() {
   <li><strong>Companion-Punkte daneben (5 Punkte).</strong> Mit Inspiring Ally zählen auch sie für dich.</li>
   <li><strong>Stopping Power (10 Punkte).</strong> Noch schnellere Ignites, weiter links im Tree. Eher für die Maps.</li></ol>
   <p><strong>Auslassen:</strong> Flammability Magnitude und Fire Penetration. Penetration hilft nur Hits, nicht deinem Ignite.</p>
+  <h2>Deine 2 Jewel Sockets</h2><p>Einer liegt direkt neben Harness the Elements (1 Punkt), der andere direkt hinter Easy Going (1 Punkt). In beide kommt am besten ein Emerald.</p>
+  ${list(["Companions deal 12 bis 18 % increased Damage: zählt mit Inspiring Ally auch für dich.", "8 bis 12 % increased Magnitude of Ailments you inflict: stärkerer Ignite.", "Damaging Ailments deal damage 4 bis 6 % faster: schnellerer Ignite.", "Ersatz für einen der beiden ersten Werte: 8 bis 12 % increased Elemental Damage."])}
+  <p><strong>Ohne Inspiring Ally</strong> nimm einen Sapphire mit Ignite Magnitude, Magnitude of Ailments und Damaging Ailments faster.</p>
+  <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
   <h2>Günstige Damage-Items</h2>${list(["Enfolding Dawn statt The Wanderer (fast nichts): +100 Spirit für Raging Spirits und ein gezähmtes Beast. Dafür verlierst du den Experience-Bonus, also erst ab Tame Beast (Level 22).", "Yoke of Suffering statt Igniferis (Amulet, ab Level 18, etwa 0,06 Div): stärker gegen Bosse, dafür wird Radiance kleiner. Zum Ausprobieren."])}
   <h2>Deine Begleiter</h2><ol class="way">
   <li><strong>Jetzt:</strong> Raging Spirits.</li>
