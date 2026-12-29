@@ -90,17 +90,28 @@ function mercy() {
   <p class="row"><a class="btn" href="https://maxroll.gg/poe2/pob/w8hquv0j" target="_blank" rel="noopener">PoB ansehen</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 
+const LEVEL_SETS = [["Zum Start, bis zum Wechsel", 0, 11], ["Für den Wechsel auf Begleiter", 11, 15]];
 function huntress() {
+  const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
+    <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Dein Weg: Spirit Walker</h2><div class="choice pick"><p>Mit <strong>The Natural Order</strong> fängt Tame Beast auch Unique Beasts, also Bosse. Ein gezähmter Boss kann gleichzeitig aktiv sein.</p><p>The Mórrigan's Balance gibt Companions zusätzlich 60 % vom Schaden deiner Main-Hand-Waffe.</p></div>
-  <h2>Weg zum Boss-Begleiter</h2><ol class="way">
-  <li>Leveln mit Permafrost Bolts und Fragmentation Rounds. Die Kombi kennst du von EsstMercy, du brauchst dafür eine Armbrust.</li>
-  <li>Erste Ascension: Spirit Walker wählen. Der Guide nimmt zuerst Wild Protector.</li>
-  <li>Zweite Ascension über die Trial of Chaos in Akt 3: The Natural Order.</li>
-  <li>In Akt 3 Mighty Silverfist zähmen, den großen Gorilla. Laut Guide steht er in den Jungle Ruins.</li>
-  <li>Im Endgame auf Zekoa, the Headcrusher umsteigen. Laut Guide in den Maps Rupture und Riverside.</li></ol>
+  <h2>Die Leitlinie</h2><p>Bis Akt 3 kämpfst du selbst mit der Armbrust. Danach kämpfen deine Begleiter, und du hältst Abstand.</p><ol class="way">
+  <li><strong>Akt 1, Level 1 bis 15.</strong> Permafrost Bolts frieren ein, Fragmentation Rounds sprengen. Die Kombi kennst du von EsstMercy. Explosive Grenade ab Level 3 ist ein starker Zusatz. Der King in the Mists gibt dir den ersten Spirit, zum Beispiel für Herald of Ice.</li>
+  <li><strong>Akt 2, Level 15 bis 25.</strong> Trial of the Sekhemas machen, Spirit Walker wählen und Wild Protector nehmen. Ab jetzt kämpft ein Bär neben dir.</li>
+  <li><strong>Ab Level 22.</strong> Tame Beast ist nutzbar. Rare Beasts kannst du sofort zähmen, Bosse noch nicht.</li>
+  <li><strong>Akt 3, etwa Level 30 bis 38.</strong> Trial of Chaos machen und The Natural Order nehmen. Dann in den Jungle Ruins Mighty Silverfist zähmen, den großen Gorilla.</li>
+  <li><strong>Jetzt wechseln.</strong> Passives auf Minions und Companions umstellen und die Begleiter-Ausrüstung anziehen. Halte dafür 5.000 bis 7.000 Gold bereit. Der Azak Bog gibt 30 Spirit für Wolf Pack.</li>
+  <li><strong>Ab der dritten Trial.</strong> The Mórrigan's Balance gibt Companions 60 % vom Schaden deiner Main-Hand-Waffe. Ab hier zählt eine Waffe mit viel Physical Damage.</li>
+  <li><strong>Maps.</strong> Auf Zekoa, the Headcrusher umsteigen. Laut Guide steht er in Rupture und Riverside.</li></ol>
+  <h2>Uniques zum Leveln</h2><p>Hak ab, was du hast. Alles zusammen kostet etwa 1,5 Div (Preise vom 29.12.).</p>
+  <p><strong>Achtung beim Kaufen:</strong> Runeforged und Runemastered Versionen brauchen mindestens Level 38. Du willst die normalen mit niedrigem Required Level.</p>
+  ${LEVEL_SETS.map(([h, from, to]) => `<h3 class="stage">${h}</h3><ol class="nodes gear">${DATA.leveling.slice(from, to).map((x, i) => item(x, from + i)).join("")}</ol>`).join("")}
+  <p>Zu Trenchtimbre gehört ein Rattling Sceptre in die Off Hand. Er bringt die Skeletal Warriors mit, die du für Pain Offering brauchst.</p>
+  <p><strong>Luxus:</strong> The Wanderer (Body Armour, ab Level 1, etwa 6 Div) gibt 20 % mehr Experience. Der Bonus schrumpft alle 5 Level um 1 %. Du brauchst ihn nicht, aber du kannst ihn danach für weitere Charaktere behalten.</p>
+  <h2>Worauf du bei Rares achtest</h2>${list(["Vor dem Wechsel: Flat Damage auf Crossbow, Ringen und Gloves, dazu Life und Resistances.", "Ab Akt 2 aufheben: Helmet, Amulet oder Sceptre mit +Level of all Minion Skills.", "Attribute im Blick behalten: Du brauchst Strength, Dexterity und Intelligence. Tame Beast verlangt schon auf Level 22 41 Dexterity."])}
+  <h2>Was Spaß machen könnte</h2>${list(["Beasts sammeln: Tame Beast behält bis zu vier Modifier des Rare Beasts. Such dir eins mit Haste Aura.", "Bosse durchprobieren: Neben Silverfist gehen laut Guide auch die drei Bosse am Ende der Trial of Chaos.", "Keine Lust auf Armbrust? Spiel einen Speer mit Lightning Spear, dazu Skysliver (Level 16) und Tangletongue (Level 26). Beide kosten fast nichts."])}
   <h2>So zähmst du</h2><p>Tame Beast hüllt das Beast für kurze Zeit in Wisps. Stirbt es in dieser Zeit, sitzt es im Gem und du kannst es rufen. Spar dir den Skill beim Boss also für den Schluss auf. Zum Wechseln lässt du den Gem beim Händler entzaubern.</p>
-  <p>Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions gleichzeitig möglich.</p>
+  <p>Ein gezähmter Boss kann gleichzeitig aktiv sein. Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions möglich.</p>
   ${areaTasks("huntress")}
   <p class="row"><a class="btn" href="https://poe-vault.com/poe2/huntress/spirit-walker/companion-leveling-build" target="_blank" rel="noopener">Leveling-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Endgame-Guide</a></p>`;
 }

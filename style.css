@@ -68,6 +68,7 @@ ol.way{padding-left:26px}ol.way li{margin:10px 0;padding-left:6px;max-width:70ch
 .nodes{list-style:none;padding:0;margin:8px 0;max-width:860px}
 .nodes li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--edge)}
 .nodes img{width:52px;height:52px;object-fit:contain}
+.gear img{height:64px}.gear label{cursor:pointer}.gear input{vertical-align:-3px;margin:0 8px 0 0}.gear .got{opacity:.55}
 .pickopt{color:var(--gold);font-weight:700;margin-left:6px}
 /* Temple */
 .planner{display:grid;grid-template-columns:minmax(0,620px) minmax(270px,1fr);gap:32px;margin-top:20px;align-items:start}
