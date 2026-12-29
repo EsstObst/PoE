@@ -91,11 +91,38 @@ function mercy() {
 }
 
 const LEVEL_SETS = [["Akt 1 und 2", 0, 12], ["Danach, mit Begleitern", 12, 17]];
+const FIRE_GEAR = [
+  ["Radiant Grief", "hast du", "Gibt dir Radiance. Räumt die Gruppen."],
+  ["The Searing Touch", "hast du", "100 % increased Ignite Magnitude und über 50 % more Spell Fire Damage."],
+  ["Candlemaker", "ca. 0,05 Div", "Gloves, ab Level 12. Geben dir einen eigenen Flammenstrahl, dazu 30 bis 50 % increased Fire Damage. Dein Boss-Skill."],
+];
 function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Die Leitlinie</h2><p>Du spielst Speer und Buckler, und zwar durchgehend. Deine Begleiter kommen nach und nach dazu.</p><ol class="way">
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 18 mit Radiant Grief. Radiance zündet alles um dich herum an. Bleib dabei und ergänze einen Skill für Bosse.</p>
+  <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
+  <h2>So tötest du Bosse</h2><ol class="way">
+  <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
+  <li><strong>Frost Bomb</strong> dazu. Sie senkt seine Elemental Resistances um 30 bis 50 %.</li>
+  <li><strong>Candlemaker's Incinerate</strong> halten. Nach 2 Sekunden macht es seinen vollen Schaden, also möglichst selten abbrechen.</li>
+  <li><strong>Großer Angriff?</strong> Loslassen, ausweichen, wieder ran. Der Boss brennt so lange weiter.</li>
+  <li><strong>Ab Level 22</strong> vor dem Incinerate noch Elemental Weakness auf den Boss legen (braucht 41 Intelligence).</li></ol>
+  <p><strong>Nicht auf den Speer wechseln.</strong> The Searing Touch verdoppelt fast die Wirkung deiner Ignites. Mit Skysliver in der Hand ist dieser Bonus weg.</p>
+  <h2>Skills und Supports</h2>${list(["Radiance: Searing Flame I (50 % mehr Ignite Magnitude), danach Magnified Area I für mehr Reichweite.", "Candlemaker's Incinerate: ebenfalls Searing Flame I.", "Raging Spirits statt Herald of Thunder, beide kosten 30 Spirit. Deine Fire Spells rufen damit brennende Schädel, die mitkämpfen.", "Mehr Support-Plätze bekommst du mit Jeweller's Orbs direkt auf dem Helmet und den Gloves."])}
+  <h2>Passive Tree</h2>${list(["Zurücknehmen: 3 Attack-Damage-Punkte zwischen dem Start und Primal Instinct (einmal 10 %, zweimal 8 %). Lass den ersten direkt am Start stehen. Dein Weg bleibt über die Attribut-Punkte verbunden.", "Dann vom letzten Attribut-Punkt aus weiter: 2 Attribute, danach 2 mal 12 % increased Ignite Magnitude.", "Danach 2 weitere Attribut-Punkte bis Trusted Kinship. Damit sind zwei verschiedene Companions gleichzeitig möglich.", "Attribute: zuerst Dexterity bis 41 für Tame Beast, dann Strength und Intelligence für Wolf Pack (je 28)."])}
+  <h2>Deine Begleiter</h2><ol class="way">
+  <li><strong>Jetzt:</strong> Raging Spirits.</li>
+  <li><strong>Erste Trial (Akt 2):</strong> Wild Protector. Der Bär zählt nicht zum Companion-Limit.</li>
+  <li><strong>Ab Level 22:</strong> Tame Beast für ein Rare Beast.</li>
+  <li><strong>Ab Level 26:</strong> Wolf Pack ist möglich, kostet aber 60 Spirit.</li>
+  <li><strong>Zweite Trial (Akt 3):</strong> The Natural Order, dann Mighty Silverfist in den Jungle Ruins zähmen.</li></ol>
+  <p>The Mórrigan's Balance lohnt sich nur mit einer Waffe, die selbst Schaden hat. Dein Staff hat keinen.</p>
+  <h2>Achtung, Cold Resistance</h2><p>Du hast nur 11 %, und Candlemaker zieht noch 10 bis 20 % ab. Levinstone hilft deinem Feuer nicht. Ersetze ihn durch einen Ring mit Cold Resistance und Life.</p>
+  <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 6 und steigt mit deinem Charakter, bis höchstens Level 17.", "Ab Level 45: Solerai's Radiance (Belt, etwa 0,05 Div) für mehr Light Radius und schnellere Ignites auf Blinded Gegnern.", "In den Maps entscheiden wir: Feuer weiterspielen oder ganz auf Begleiter umstellen."])}
+  ${areaTasks("huntress")}
+  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/am609z0e" target="_blank" rel="noopener">Dein PoB</a></p>
+  <h1>Alternative: Speer</h1><p>Falls du doch wieder werfen willst: der bisherige Plan mit Speer und Buckler. Deine Begleiter kommen nach und nach dazu.</p><h2>Die Leitlinie</h2><ol class="way">
   <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
   <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
   <li><strong>Ab Level 10.</strong> Der King in the Mists gibt 30 Spirit. Damit läuft Herald of Thunder.</li>
@@ -115,7 +142,6 @@ function huntress() {
   <h2>Was Spaß machen könnte</h2>${list(["Beasts sammeln: Tame Beast behält bis zu vier Modifier des Rare Beasts. Such dir eins mit Haste Aura.", "Bosse durchprobieren: Neben Silverfist gehen laut Guide auch die drei Bosse am Ende der Trial of Chaos.", "Blitz-Kombi: Skysliver, Levinstone, Lightning Spear und Herald of Thunder. Damit springen die Blitze durch die ganze Gruppe."])}
   <h2>So zähmst du</h2><p>Tame Beast hüllt das Beast für kurze Zeit in Wisps. Stirbt es in dieser Zeit, sitzt es im Gem und du kannst es rufen. Spar dir den Skill beim Boss also für den Schluss auf. Zum Wechseln lässt du den Gem beim Händler entzaubern.</p>
   <p>Ein gezähmter Boss kann gleichzeitig aktiv sein. Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions möglich.</p>
-  ${areaTasks("huntress")}
   <p class="row"><a class="btn" href="https://poe2source.com/build-guides/twister-huntress" target="_blank" rel="noopener">Speer-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Begleiter im Endgame</a></p>`;
 }
 
