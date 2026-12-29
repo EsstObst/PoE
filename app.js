@@ -1,0 +1,280 @@
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const de = (n, d = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---------- Gespeicherter Stand (nur in diesem Browser) ----------
+const KEY = "poe2-coach";
+const state = { done: {}, focus: null, own: [], runs: [], cells: null, layout: DATA.layouts[0].id };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* leerer Stand */ }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { toast("Speichern blockiert. Erlaube lokale Daten im Browser."); }
+}
+let toastTimer;
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3000);
+}
+async function copy(text, ok) {
+  try { await navigator.clipboard.writeText(text); toast(ok); }
+  catch { prompt("Mit Strg+C kopieren:", text.replace(/\n/g, " / ")); }
+}
+
+// ---------- Aufgaben ----------
+const allTasks = () => [...DATA.tasks, ...state.own.map(o => ({ ...o, when: "later", steps: [], own: true }))];
+const isDone = t => t.steps.length ? t.steps.every((_, i) => state.done[`${t.id}:${i}`]) : !!state.done[t.id];
+const count = t => t.steps.filter((_, i) => state.done[`${t.id}:${i}`]).length;
+const focusTask = () => {
+  const open = allTasks().filter(t => !isDone(t));
+  return open.find(t => t.id === state.focus) || open.find(t => t.when === "now") || open[0];
+};
+const icon = t => DATA.areas[t.area].icon;
+function stepsHtml(t) {
+  if (!t.steps.length) return `<ul class="steps"><li><label><input type="checkbox" data-done="${esc(t.id)}" ${state.done[t.id] ? "checked" : ""}><span>Erledigt</span></label></li></ul>`;
+  return `<ul class="steps">${t.steps.map((s, i) => `<li><label><input type="checkbox" data-done="${esc(t.id)}:${i}" ${state.done[`${t.id}:${i}`] ? "checked" : ""}><span>${esc(s)}</span></label></li>`).join("")}</ul>`;
+}
+const linkHtml = t => t.link ? `<a class="btn" href="#${t.link}">${esc(PAGES[t.link].name)} öffnen</a>` : "";
+const openTasks = new Set();
+function taskHtml(t) {
+  return `<details class="task ${isDone(t) ? "done" : ""}" data-task="${esc(t.id)}" ${openTasks.has(t.id) ? "open" : ""}><summary><img src="${icon(t)}" alt=""><h3>${esc(t.title)}</h3><span class="dim">${isDone(t) ? "Fertig" : t.steps.length ? `${count(t)} von ${t.steps.length}` : "Offen"}</span></summary>
+  <div class="body">${t.why ? `<p>${esc(t.why)}</p>` : ""}${stepsHtml(t)}<div class="row"><button class="btn" data-focus="${esc(t.id)}">Darauf fokussieren</button>${linkHtml(t)}${t.own ? `<button class="btn" data-remove="${esc(t.id)}">Löschen</button>` : ""}</div></div></details>`;
+}
+
+const PAGES = {
+  today: { name: "Heute", icon: "img/items/divine.webp", render: today },
+  tasks: { name: "Alle Aufgaben", icon: "img/medallions/quipolatl.webp", render: tasksPage },
+  mercy: { name: "EsstMercy", icon: DATA.areas.mercy.icon, render: mercy },
+  huntress: { name: "Huntress", icon: DATA.areas.huntress.icon, render: huntress },
+  temple: { name: "Vaal Temple", icon: DATA.areas.temple.icon, render: temple },
+  mechanics: { name: "Weitere Mechaniken", icon: "img/rooms/vault.webp", render: mechanics },
+};
+
+function today() {
+  const f = focusTask();
+  const rest = allTasks().filter(t => t !== f && t.id !== f?.id && !isDone(t));
+  return `<h1>Dein Fokus</h1>
+  ${f ? `<section class="focus"><img src="${icon(f)}" alt=""><div><h2>${esc(f.title)}</h2><p>${esc(f.why || "")}</p>${stepsHtml(f)}<div class="row">${linkHtml(f)}</div></div></section>`
+      : "<p>Alles erledigt. Trag unter Alle Aufgaben eine neue Idee ein oder frag im Chat nach dem nächsten Ziel.</p>"}
+  <h2>Danach</h2>${rest.filter(t => t.when !== "later").map(taskHtml).join("") || "<p>Gerade nichts offen.</p>"}
+  <h2>Läuft schon</h2>
+  <p>Seit den Upgrades vom 28.12. bist du in 64 Endgame-Gebieten nur <strong class="gain">einmal gestorben</strong>, und zwar im Temple. Davor waren es 221 Tode in gut zwei Wochen, inklusive Kampagne.</p>
+  <p class="dim">Inhalte vom ${DATA.updated}</p>`;
+}
+
+let filter = "all";
+function tasksPage() {
+  const list = allTasks().filter(t => filter === "all" || t.area === filter);
+  const group = (title, items) => items.length ? `<h2>${title}</h2>${items.map(taskHtml).join("")}` : "";
+  const open = list.filter(t => !isDone(t));
+  return `<h1>Was willst du optimieren?</h1>
+  <div class="row filters">${[["all", "Alles"], ...Object.entries(DATA.areas).map(([k, a]) => [k, a.name])].map(([k, n]) => `<button class="btn" data-filter="${k}" aria-pressed="${filter === k}">${n}</button>`).join("")}</div>
+  ${group("Jetzt", open.filter(t => t.when === "now"))}${group("Bald", open.filter(t => t.when === "soon"))}${group("Wenn du mal Zeit hast", open.filter(t => t.when === "later"))}${group("Erledigt", list.filter(isDone))}
+  <form class="row add" id="add"><input type="text" name="title" aria-label="Eigene Idee" placeholder="Eigene Idee" maxlength="100" required>
+  <select name="area" aria-label="Bereich">${Object.entries(DATA.areas).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join("")}</select><button class="btn main">Hinzufügen</button></form>`;
+}
+
+const areaTasks = a => `<h2>Offen</h2>${DATA.tasks.filter(t => t.area === a && !isDone(t)).map(taskHtml).join("") || "<p>Alles erledigt.</p>"}`;
+const list = a => `<ul class="plain">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+function mercy() {
+  const m = DATA.mercy;
+  return `<h1>EsstMercy</h1><p>Mercenary, Witchhunter, Level 91 (Stand 28.12.). Spielt Permafrost Bolts mit Fragmentation Rounds.</p>
+  <h2>Was die Upgrades gebracht haben</h2><div class="scroll"><table><tr><th>Wert</th><th class="num">Vorher</th><th class="num">Jetzt</th><th class="num">Plus</th></tr>
+  ${m.stats.map(([n, a, b, u = ""]) => `<tr><td>${n}</td><td class="num">${de(a)}${u && " " + u}</td><td class="num">${de(b)}${u && " " + u}</td><td class="num gain">+${de(b - a)}${u && " " + u}</td></tr>`).join("")}</table></div>
+  ${areaTasks("mercy")}
+  <div class="cols"><div><h2>Nicht verkaufen</h2>${list(m.keep)}</div><div><h2>Vor jedem Tausch prüfen</h2>${list(m.limits)}</div></div>
+  <h2>Beim Spielen</h2>${list(m.rules)}
+  <p class="row"><a class="btn" href="https://maxroll.gg/poe2/pob/w8hquv0j" target="_blank" rel="noopener">PoB ansehen</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
+}
+
+function huntress() {
+  return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
+  <h2>Dein Weg: Spirit Walker</h2><div class="choice pick"><p>Mit <strong>The Natural Order</strong> fängt Tame Beast auch Unique Beasts, also Bosse. Ein gezähmter Boss kann gleichzeitig aktiv sein.</p><p>The Mórrigan's Balance gibt Companions zusätzlich 60 % vom Schaden deiner Main-Hand-Waffe.</p></div>
+  <h2>Weg zum Boss-Begleiter</h2><ol class="way">
+  <li>Leveln mit Permafrost Bolts und Fragmentation Rounds. Die Kombi kennst du von EsstMercy, du brauchst dafür eine Armbrust.</li>
+  <li>Erste Ascension: Spirit Walker wählen. Der Guide nimmt zuerst Wild Protector.</li>
+  <li>Zweite Ascension über die Trial of Chaos in Akt 3: The Natural Order.</li>
+  <li>In Akt 3 Mighty Silverfist zähmen, den großen Gorilla. Laut Guide steht er in den Jungle Ruins.</li>
+  <li>Im Endgame auf Zekoa, the Headcrusher umsteigen. Laut Guide in den Maps Rupture und Riverside.</li></ol>
+  <h2>So zähmst du</h2><p>Tame Beast hüllt das Beast für kurze Zeit in Wisps. Stirbt es in dieser Zeit, sitzt es im Gem und du kannst es rufen. Spar dir den Skill beim Boss also für den Schluss auf. Zum Wechseln lässt du den Gem beim Händler entzaubern.</p>
+  <p>Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions gleichzeitig möglich.</p>
+  ${areaTasks("huntress")}
+  <p class="row"><a class="btn" href="https://poe-vault.com/poe2/huntress/spirit-walker/companion-leveling-build" target="_blank" rel="noopener">Leveling-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Endgame-Guide</a></p>`;
+}
+
+function mechanics() {
+  return `<h1>Weitere Mechaniken</h1><p>Der Vaal Temple hat schon eine eigene Seite. Schreib mir im Chat, welche als Nächstes dran ist, dann bekommt sie auch eine.</p>
+  <div class="scroll"><table>${DATA.mechanics.map(([n, t]) => `<tr><td><h3>${n}</h3></td><td>${esc(t)}</td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Temple ----------
+const N = 9, ENTRY = 76, TOP = 4; // Eingang unter E9, Atziri über E1
+const CODE = Object.fromEntries(Object.entries(DATA.rooms).map(([k, r]) => [r.code, k]));
+const NOTIER = ["path", "architect", "access", "vault"];
+const label = i => "ABCDEFGHI"[i % N] + (Math.floor(i / N) + 1);
+const price = r => PRICES.items[DATA.rooms[r].item];
+function parse(text) {
+  const tok = text.trim().toUpperCase().split(/[\s/]+/);
+  if (tok.length !== N * N) return null;
+  const cells = tok.map(t => {
+    if (t === "..") return null;
+    const m = /^([A-Z]{2})([1-4])?$/.exec(t);
+    return m && CODE[m[1]] ? { r: CODE[m[1]], t: +(m[2] || 1) } : undefined;
+  });
+  return cells.includes(undefined) ? null : cells;
+}
+const rowsOf = cells => Array.from({ length: N }, (_, y) => cells.slice(y * N, y * N + N).map(c => c ? DATA.rooms[c.r].code + (NOTIER.includes(c.r) ? "" : c.t) : "..").join(" "));
+const preset = id => parse((DATA.layouts.find(l => l.id === id) || DATA.layouts[0]).rows.join(" "));
+let cells = (state.cells && parse(state.cells)) || preset(state.layout);
+let tool = "tier", hint = -1;
+const near = i => [i >= N && i - N, i < N * (N - 1) && i + N, i % N > 0 && i - 1, i % N < N - 1 && i + 1].filter(x => x !== false);
+
+function analyse() {
+  const prev = new Map(), out = [];
+  if (cells[ENTRY]) { prev.set(ENTRY, null); for (const i of prev.keys()) for (const j of near(i)) if (cells[j] && !prev.has(j)) prev.set(j, i); }
+  const route = new Set();
+  if (prev.has(TOP)) for (let i = TOP; i !== null; i = prev.get(i)) route.add(i);
+  const cut = cells.map((c, i) => !!c && !prev.has(i));
+  const add = (kind, text, at) => out.push({ kind, text, at });
+  if (!cells[ENTRY]) add("fix", `Am Eingang (${label(ENTRY)}) fehlt ein Feld.`, ENTRY);
+  else if (!route.size) add("fix", `Der Weg vom Eingang bis zu Atziri (${label(TOP)}) ist unterbrochen.`, TOP);
+  if (!cells.some(c => c?.r === "access")) add("idea", "Die Royal Access Chamber fehlt noch. Du bekommst sie nach dem Architect.", TOP);
+  else if (cells[TOP]?.r !== "access") add("fix", `Setz die Royal Access Chamber direkt vor Atziri auf ${label(TOP)}.`, TOP);
+  const lost = cut.filter(Boolean).length;
+  if (lost && cells[ENTRY]) add("fix", `${lost} ${lost === 1 ? "Raum ist" : "Räume sind"} nicht mit dem Eingang verbunden.`, cut.indexOf(true));
+  let value = 0;
+  cells.forEach((c, i) => {
+    if (!c || !DATA.rooms[c.r].item) return;
+    const room = DATA.rooms[c.r], n = near(i);
+    if (c.t >= 3 && !cut[i]) value += price(c.r)?.div || 0;
+    if (route.has(i)) add("fix", `${room.name} auf ${label(i)} liegt auf dem Weg zu Atziri. Zieh sie auf eine Seite.`, i);
+    const missing = room.by.filter(b => !n.some(j => cells[j]?.r === b));
+    if (missing.length && c.t < 4) {
+      const free = n.find(j => !cells[j] && !near(j).some(k => route.has(k)));
+      const names = missing.map(b => DATA.rooms[b].name).join(" oder ");
+      add("idea", `${room.name} auf ${label(i)}: ${names} daneben kann den Tier erhöhen${free === undefined ? ", aber dort ist kein gutes Feld frei" : `, zum Beispiel auf ${label(free)}`}.`, free ?? i);
+    }
+    if (n.filter(j => cells[j]).length === 1) add("idea", `${room.name} auf ${label(i)} liegt am Ende der Kette. Häng einen billigen Raum als Puffer dahinter.`, i);
+  });
+  if (!cells.some(c => c && DATA.rooms[c.r].item)) add("idea", "Noch kein Raum mit Verkaufswert. Eine Smithy neben dem Hauptweg ist der beste Start.", -1);
+  return { out, cut, route, value };
+}
+const roomImg = r => r === "path" ? "" : `<img src="img/rooms/${r}.webp" alt="">`;
+
+function temple() {
+  const a = analyse(), cur = DATA.layouts.find(l => l.id === state.layout);
+  const sells = Object.entries(DATA.rooms).filter(([k, r]) => r.item && price(k)).sort((x, y) => price(y[0]).div - price(x[0]).div);
+  const bad = new Set(a.out.filter(o => o.kind === "fix").map(o => o.at));
+  return `<h1>Vaal Temple</h1><p>Der Boss-Rush bleibt die Basis: Run 1 zum Architect, Run 2 zu Atziri. Daneben baust du Räume, deren Items du verkaufen kannst.</p>
+  <div class="row"><label for="layout">Layout</label><select id="layout">${DATA.layouts.map(l => `<option value="${l.id}" ${l.id === state.layout ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
+  <button class="btn" data-act="reset">Zurücksetzen</button><button class="btn" data-act="clear">Leeren</button><button class="btn" data-act="copy">Layout kopieren</button><button class="btn" data-act="paste">Layout einfügen</button></div>
+  <p class="dim">${esc(cur?.note || "")}</p>
+  <div class="planner"><div><div class="temple"><div class="gate"><img src="img/rooms/atziri.webp" alt="">Atziri</div>
+  <div class="grid">${cells.map((c, i) => {
+    const r = c && DATA.rooms[c.r];
+    const cls = !c ? "" : c.r === "path" ? "path" : r.item ? "sell" : "room";
+    const name = c ? r.name + (NOTIER.includes(c.r) ? "" : ` Tier ${c.t}`) : "leer";
+    return `<button class="cell ${cls} ${bad.has(i) ? "bad" : ""} ${hint === i ? "hint" : ""} ${a.cut[i] ? "cut" : ""}" data-cell="${i}" title="${label(i)}: ${esc(name)}" aria-label="${label(i)}: ${esc(name)}">${c ? roomImg(c.r) + (NOTIER.includes(c.r) ? "" : `<span class="tier">${c.t}</span>`) : ""}</button>`;
+  }).join("")}</div><div class="gate">Eingang</div></div>
+  <p class="dim">Gold: Raum mit Verkaufswert. Sand: Weg. Rot: Problem. Felder heißen wie beim Schach, A1 ist oben links.</p></div>
+  <div><h3>Bauen</h3><div class="palette"><button class="tool" data-tool="tier" aria-pressed="${tool === "tier"}" title="Klick auf einen Raum wechselt den Tier">Tier</button><button class="tool" data-tool="erase" aria-pressed="${tool === "erase"}" title="Feld leeren">Weg&shy;nehmen</button>
+  ${Object.entries(DATA.rooms).map(([k, r]) => `<button class="tool" data-tool="${k}" aria-pressed="${tool === k}" title="${esc(r.name)}" aria-label="${esc(r.name)}">${k === "path" ? "Path" : roomImg(k)}</button>`).join("")}</div>
+  <p>${toolText()}</p>
+  <h3 style="margin-top:26px">Das würde ich ändern</h3>
+  <ul class="advice">${a.out.map(o => `<li class="${o.kind}">${o.at >= 0 ? `<button data-hint="${o.at}">${esc(o.text)}</button>` : esc(o.text)}</li>`).join("") || "<li>Passt so. Wichtig ist jetzt nur, die Räume auf Tier 3 zu bringen.</li>"}</ul>
+  <p>Items in Räumen ab Tier 3: <strong class="gain">etwa ${de(a.value, 1)} Div</strong>. Bei der Smithy ist der beste Infuser gerechnet.</p></div></div>
+  <p class="dim">Die Prüfung nimmt an, dass direkt benachbarte Felder verbunden sind. Verbindlich ist, was die Konsole im Spiel anzeigt. Die Position des Architect ist nur ein Beispiel.</p>
+
+  <h2>Räume mit Verkaufswert</h2><div class="scroll"><table><tr><th>Raum ab Tier 3</th><th>Item</th><th class="num">Preis</th><th>Kann hochstufen</th></tr>
+  ${sells.map(([k, r]) => `<tr><td>${roomImg(k)}${r.name}</td><td><img src="img/items/${r.item}.webp" alt="">${esc(price(k).name)}${["corruption", "sacrificial", "thaumaturge"].includes(k) ? " (im Spiel prüfen)" : ""}</td><td class="num gain">${de(price(k).div, 2)} Div</td><td>${r.by.map(b => DATA.rooms[b].name).join(", ") || "Raum opfern oder Medallion"}</td></tr>`).join("")}</table></div>
+  <p class="dim">poe.ninja, ${PRICES.date}. Bei „im Spiel prüfen“ ist das Item aus den Effekttexten abgeleitet.</p>
+
+  <h2>Dein Vergleich</h2><p>Trag jeden Zyklus ein: beide Runs plus die Maps für die Beacons. Atziri's Communion nicht mitzählen, sonst verzerrt ein Glückstreffer alles.</p>
+  ${runsHtml()}
+  <form class="row add" id="run"><select name="kind" aria-label="Variante"><option value="rush">Nur Rush</option><option value="chain">Mit Kette</option></select>
+  <input type="number" name="min" min="1" step="1" required placeholder="Minuten" aria-label="Minuten"><input type="number" name="div" min="0" step="0.1" required placeholder="Div" aria-label="Erlös in Div"><button class="btn main">Zyklus eintragen</button>
+  ${state.runs.length ? '<button type="button" class="btn" data-act="undo">Letzten löschen</button>' : ""}</form>
+
+  <h2>Medallions</h2><div class="cols">${DATA.medallions.map(([k, n, t]) => `<div class="med"><img src="img/medallions/${k}.webp" alt=""><div><strong>${esc(n)}</strong><br>${esc(t)}</div></div>`).join("")}</div>
+  <h2>Nicht vergessen</h2>${list(["Architect und Atziri nie im selben Run töten. Beide zerstören zusätzlich Räume.", "Atziri's Medallion nach dem Kampf aufheben, sonst bleibt der Vault zu.", "Ein benutztes Gerät ab Tier 3 kostet dich den Raum. Nimm das Item mit, sobald es geht.", "Alle Karten ausspielen. Was auf der Hand bleibt, verfällt beim Start."])}
+  ${areaTasks("temple")}`;
+}
+function toolText() {
+  if (tool === "tier") return "Klick auf einen Raum, um den Tier zu wechseln.";
+  if (tool === "erase") return "Klick auf ein Feld, um es zu leeren.";
+  const r = DATA.rooms[tool];
+  return `<strong>${esc(r.name)}</strong>: auf ein Feld klicken zum Setzen.${r.by?.length ? ` Hochgestuft durch ${r.by.map(b => DATA.rooms[b].name).join(", ")}.` : ""}${r.note ? ` ${esc(r.note)}.` : ""}`;
+}
+function runsHtml() {
+  const row = (k, n) => {
+    const r = state.runs.filter(x => x.kind === k), m = r.reduce((s, x) => s + x.min, 0), d = r.reduce((s, x) => s + x.div, 0);
+    return `<tr><td>${n}</td><td class="num">${r.length} von 5</td><td class="num">${r.length ? de(d / r.length, 1) + " Div" : "–"}</td><td class="num gain">${m ? de(d / m * 60, 1) + " Div" : "–"}</td></tr>`;
+  };
+  return `<div class="scroll"><table><tr><th>Variante</th><th class="num">Zyklen</th><th class="num">Pro Zyklus</th><th class="num">Pro Stunde</th></tr>${row("rush", "Nur Rush")}${row("chain", "Mit Kette")}</table></div>`;
+}
+const storeCells = () => { state.cells = rowsOf(cells).join(" "); save(); };
+
+// ---------- Anzeige und Eingaben ----------
+const page = () => PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "today";
+function render() {
+  const p = page();
+  $("#nav").innerHTML = Object.entries(PAGES).map(([k, v]) => `<a href="#${k}" ${k === p ? 'aria-current="page"' : ""}><img src="${v.icon}" alt="">${v.name}</a>`).join("");
+  const a = document.activeElement?.dataset || {};
+  const key = Object.keys(a)[0], val = a[key];
+  $("#main").innerHTML = PAGES[p].render();
+  document.title = `${PAGES[p].name} | PoE2 Coach`;
+  if (key) [...$("#main").querySelectorAll(`[data-${key}]`)].find(e => e.dataset[key] === val)?.focus({ preventScroll: true });
+}
+addEventListener("hashchange", () => { hint = -1; render(); scrollTo(0, 0); $("#main").focus({ preventScroll: true }); });
+document.addEventListener("toggle", e => {
+  const id = e.target.dataset?.task; if (id) openTasks[e.target.open ? "add" : "delete"](id);
+}, true);
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.done) { state.done[t.dataset.done] = t.checked; save(); render(); }
+  if (t.id === "layout") { state.layout = t.value; cells = preset(t.value); hint = -1; storeCells(); render(); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  if (e.target.id === "add") {
+    const title = f.get("title").trim(); if (!title) return;
+    state.own.push({ id: "own-" + Date.now(), title, area: f.get("area") }); toast("Hinzugefügt");
+  }
+  if (e.target.id === "run") { state.runs.push({ kind: f.get("kind"), min: +f.get("min"), div: +f.get("div") }); toast("Zyklus eingetragen"); }
+  save(); render();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (b.id === "copy-state") return copy(report(), "Kopiert. Jetzt im Chat einfügen.");
+  if (d.focus) { state.focus = d.focus; save(); toast("Neuer Fokus gesetzt"); if (page() === "today") { render(); scrollTo(0, 0); } else location.hash = "today"; }
+  else if (d.remove) { state.own = state.own.filter(o => o.id !== d.remove); save(); render(); }
+  else if (d.filter) { filter = d.filter; render(); }
+  else if (d.tool) { tool = d.tool; render(); }
+  else if (d.hint) { hint = +d.hint; render(); }
+  else if (d.cell) {
+    const i = +d.cell, c = cells[i]; hint = -1;
+    if (tool === "erase") cells[i] = null;
+    else if (tool === "tier") { if (c && !NOTIER.includes(c.r)) c.t = c.t % 4 + 1; }
+    else cells[i] = { r: tool, t: 1 };
+    storeCells(); render();
+  }
+  else if (d.act === "reset") { cells = preset(state.layout); storeCells(); render(); }
+  else if (d.act === "clear") { cells = Array(N * N).fill(null); storeCells(); render(); }
+  else if (d.act === "copy") copy(rowsOf(cells).join(" / "), "Layout kopiert");
+  else if (d.act === "paste") {
+    const text = prompt("Layout hier einfügen:"); if (!text) return;
+    const c = parse(text); if (!c) return toast("Das ist kein vollständiges Layout. Kopiere alle 9 Zeilen.");
+    cells = c; storeCells(); render();
+  }
+  else if (d.act === "undo") { state.runs.pop(); save(); render(); }
+});
+function report() {
+  const f = focusTask();
+  return ["Mein Stand von der Coach-Seite", `Fokus: ${f ? f.title : "nichts offen"}`, "",
+    ...allTasks().map(t => `[${isDone(t) ? "x" : " "}] ${t.title}${t.steps.length ? ` (${count(t)}/${t.steps.length})` : ""}${t.own ? " (eigene Idee)" : ""}`), "",
+    "Temple-Layout (oben Atziri, unten Eingang):", ...rowsOf(cells), "",
+    "Zyklen: " + (state.runs.map(r => `${r.kind === "rush" ? "Rush" : "Kette"} ${r.min} min ${r.div} Div`).join("; ") || "keine")].join("\n");
+}
+render();
