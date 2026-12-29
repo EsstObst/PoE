@@ -90,30 +90,33 @@ function mercy() {
   <p class="row"><a class="btn" href="https://maxroll.gg/poe2/pob/w8hquv0j" target="_blank" rel="noopener">PoB ansehen</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 
-const LEVEL_SETS = [["Zum Start, bis zum Wechsel", 0, 11], ["Für den Wechsel auf Begleiter", 11, 15]];
+const LEVEL_SETS = [["Akt 1 und 2", 0, 12], ["Danach, mit Begleitern", 12, 17]];
 function huntress() {
-  const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
+  const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Die Leitlinie</h2><p>Bis Akt 3 kämpfst du selbst mit der Armbrust. Danach kämpfen deine Begleiter, und du hältst Abstand.</p><ol class="way">
-  <li><strong>Akt 1, Level 1 bis 15.</strong> Permafrost Bolts frieren ein, Fragmentation Rounds sprengen. Die Kombi kennst du von EsstMercy. Explosive Grenade ab Level 3 ist ein starker Zusatz. Der King in the Mists gibt dir den ersten Spirit, zum Beispiel für Herald of Ice.</li>
-  <li><strong>Akt 2, Level 15 bis 25.</strong> Trial of the Sekhemas machen, Spirit Walker wählen und Wild Protector nehmen. Ab jetzt kämpft ein Bär neben dir.</li>
+  <h2>Die Leitlinie</h2><p>Du spielst Speer und Buckler, und zwar durchgehend. Deine Begleiter kommen nach und nach dazu.</p><ol class="way">
+  <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
+  <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
+  <li><strong>Ab Level 10.</strong> Der King in the Mists gibt 30 Spirit. Damit läuft Herald of Thunder.</li>
+  <li><strong>Akt 2.</strong> Trial of the Sekhemas machen, Spirit Walker wählen und Wild Protector nehmen. Ab jetzt kämpft ein Bär neben dir.</li>
   <li><strong>Ab Level 22.</strong> Tame Beast ist nutzbar. Rare Beasts kannst du sofort zähmen, Bosse noch nicht.</li>
-  <li><strong>Akt 3, etwa Level 30 bis 38.</strong> Trial of Chaos machen und The Natural Order nehmen. Dann in den Jungle Ruins Mighty Silverfist zähmen, den großen Gorilla.</li>
-  <li><strong>Jetzt wechseln.</strong> Passives auf Minions und Companions umstellen und die Begleiter-Ausrüstung anziehen. Halte dafür 5.000 bis 7.000 Gold bereit. Der Azak Bog gibt 30 Spirit für Wolf Pack.</li>
-  <li><strong>Ab der dritten Trial.</strong> The Mórrigan's Balance gibt Companions 60 % vom Schaden deiner Main-Hand-Waffe. Ab hier zählt eine Waffe mit viel Physical Damage.</li>
-  <li><strong>Maps.</strong> Auf Zekoa, the Headcrusher umsteigen. Laut Guide steht er in Rupture und Riverside.</li></ol>
+  <li><strong>Akt 3.</strong> Trial of Chaos machen und The Natural Order nehmen. Dann in den Jungle Ruins Mighty Silverfist zähmen, den großen Gorilla.</li>
+  <li><strong>Dritte Trial.</strong> The Mórrigan's Balance gibt Companions 60 % vom Schaden deiner Main-Hand-Waffe. Ein besserer Speer macht ab hier dich und deine Begleiter stärker.</li>
+  <li><strong>Vierte Trial.</strong> Vivid Stampede: Beim Laufen sammelst du Wisps, dein nächster Angriff schickt Blitz-Hirsche los.</li>
+  <li><strong>Maps.</strong> Auf Zekoa, the Headcrusher umsteigen. Laut Guide steht er in Rupture und Riverside. Dann entscheiden wir, ob du ganz auf Begleiter umstellst.</li></ol>
+  <h2>So kämpfst du</h2>${list(["Gruppen: Lightning Spear werfen, angeschlagene Gegner mit Cull The Weak erledigen, weiter werfen.", "Bosse: Parry halten, während der Boss zuschlägt, dann Disengage, dann eine aufgeladene Explosive Spear.", "In großen Gruppen nicht parieren, sondern Abstand halten."])}
   <h2>Uniques zum Leveln</h2><p>Hak ab, was du hast. Alles zusammen kostet etwa 1,5 Div (Preise vom 29.12.).</p>
   <p><strong>Achtung beim Kaufen:</strong> Runeforged und Runemastered Versionen brauchen mindestens Level 38. Du willst die normalen mit niedrigem Required Level.</p>
   ${LEVEL_SETS.map(([h, from, to]) => `<h3 class="stage">${h}</h3><ol class="nodes gear">${DATA.leveling.slice(from, to).map((x, i) => item(x, from + i)).join("")}</ol>`).join("")}
-  <p>Zu Trenchtimbre gehört ein Rattling Sceptre in die Off Hand. Er bringt die Skeletal Warriors mit, die du für Pain Offering brauchst.</p>
+  <p><strong>Finger weg von Tyranny's Grip</strong> zum Leveln: Mit diesem Speer kannst du keine Projectile Attacks nutzen, also weder Lightning Spear noch Explosive Spear.</p>
   <p><strong>Luxus:</strong> The Wanderer (Body Armour, ab Level 1, etwa 6 Div) gibt 20 % mehr Experience. Der Bonus schrumpft alle 5 Level um 1 %. Du brauchst ihn nicht, aber du kannst ihn danach für weitere Charaktere behalten.</p>
-  <h2>Worauf du bei Rares achtest</h2>${list(["Vor dem Wechsel: Flat Damage auf Crossbow, Ringen und Gloves, dazu Life und Resistances.", "Ab Akt 2 aufheben: Helmet, Amulet oder Sceptre mit +Level of all Minion Skills.", "Attribute im Blick behalten: Du brauchst Strength, Dexterity und Intelligence. Tame Beast verlangt schon auf Level 22 41 Dexterity."])}
-  <h2>Was Spaß machen könnte</h2>${list(["Beasts sammeln: Tame Beast behält bis zu vier Modifier des Rare Beasts. Such dir eins mit Haste Aura.", "Bosse durchprobieren: Neben Silverfist gehen laut Guide auch die drei Bosse am Ende der Trial of Chaos.", "Keine Lust auf Armbrust? Spiel einen Speer mit Lightning Spear, dazu Skysliver (Level 16) und Tangletongue (Level 26). Beide kosten fast nichts."])}
+  <h2>Worauf du bei Rares achtest</h2>${list(["Speer: flat Physical oder Lightning Damage, Attack Speed und +Level of all Projectile Skills. Findest du einen besseren, sofort wechseln.", "Rüstung: Evasion, Life und Resistances. Auf Boots zählt Movement Speed.", "Aufheben für später: Helmet oder Amulet mit +Level of all Minion Skills.", "Attribute im Blick behalten: Speere brauchen Dexterity und etwas Strength. Tame Beast verlangt schon auf Level 22 41 Dexterity."])}
+  <h2>Was Spaß machen könnte</h2>${list(["Beasts sammeln: Tame Beast behält bis zu vier Modifier des Rare Beasts. Such dir eins mit Haste Aura.", "Bosse durchprobieren: Neben Silverfist gehen laut Guide auch die drei Bosse am Ende der Trial of Chaos.", "Blitz-Kombi: Skysliver, Levinstone, Lightning Spear und Herald of Thunder. Damit springen die Blitze durch die ganze Gruppe."])}
   <h2>So zähmst du</h2><p>Tame Beast hüllt das Beast für kurze Zeit in Wisps. Stirbt es in dieser Zeit, sitzt es im Gem und du kannst es rufen. Spar dir den Skill beim Boss also für den Schluss auf. Zum Wechseln lässt du den Gem beim Händler entzaubern.</p>
   <p>Ein gezähmter Boss kann gleichzeitig aktiv sein. Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions möglich.</p>
   ${areaTasks("huntress")}
-  <p class="row"><a class="btn" href="https://poe-vault.com/poe2/huntress/spirit-walker/companion-leveling-build" target="_blank" rel="noopener">Leveling-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Endgame-Guide</a></p>`;
+  <p class="row"><a class="btn" href="https://poe2source.com/build-guides/twister-huntress" target="_blank" rel="noopener">Speer-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Begleiter im Endgame</a></p>`;
 }
 
 const linkTasks = l => `<h2>Aufgaben</h2>${DATA.tasks.filter(t => t.link === l).map(taskHtml).join("")}`;
