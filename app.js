@@ -100,7 +100,17 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 21 mit Bär, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
+  <h2>Jetzt: Mighty Silverfist zähmen</h2><ol class="way">
+  <li><strong>Ascendancy zuerst.</strong> 2 Punkte: Companion Life and Area, dann The Natural Order. Ohne diesen Punkt kannst du keine Bosse zähmen.</li>
+  <li><strong>Tame Beast schneiden</strong> aus einem Uncut Skill Gem. Level 7 braucht 41 Dexterity, Level 8 braucht 48, Level 9 braucht 57. Du hast 45.</li>
+  <li><strong>Silverfist schwächen</strong>, bis er noch etwa ein Fünftel Life hat. Radiance brennt weiter, also nicht zu lange warten.</li>
+  <li><strong>Tame Beast aus der Nähe auf ihn.</strong> Die Wisps halten gut 9 Sekunden. In dieser Zeit muss er sterben, also Incinerate drauf.</li>
+  <li><strong>Den Gem aktivieren.</strong> Er heißt danach Companion: Mighty Silverfist.</li></ol>
+  <h3 class="stage">Spirit dafür</h3><p>Silverfist reserviert 47 % deines Spirit, mit Easy Going noch etwa 36 %. Raging Spirits kosten feste 30.</p>
+  ${list(["Beacon of Azis statt Igniferis (Amulet, ab Level 30, fast nichts): 40 bis 45 Spirit und 30 % Light Radius. Damit laufen Silverfist und Raging Spirits zusammen.", "Darauf den Anoint Chakra of Sight (2 Liquid Despair, 1 Liquid Disgust, etwa 0,3 Div): noch einmal 30 % Light Radius, also mehr Fläche und stärkerer Ignite.", "Ignagduk in The Azak Bog (Akt 3) gibt dauerhaft 30 Spirit.", "Enfolding Dawn (+100 Spirit) erst, wenn du einen dritten Begleiter willst."])}
+  <h3 class="stage">Supports</h3>${list(["Silverfist: Minion Mastery, Feeding Frenzy II, Rapid Attacks II.", "Bär: Minion Mastery und Hulking Minions behalten, dazu Feeding Frenzy II.", "Hulking Minions bei Silverfist erst mit viel Spirit, es kostet 30 % mehr."])}
+  <h3 class="stage">Deine nächsten Punkte</h3>${list(["Inspiring Ally: Dir fehlt nur noch dieser eine Punkt! Erst damit zählt der Companion Damage auch für dein Feuer.", "Easy Going (2 Punkte): macht Silverfist deutlich billiger.", "Jewel Socket dahinter und der Punkt Damage and Companion Damage.", "Dread Engineer's Concoction und den Punkt dahinter zurücknehmen, das sind 2 freie Punkte.", "2 Attribut-Punkte von Intelligence auf Dexterity umstellen (du hast danach 55 und 43)."])}
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 34 in Akt 3 mit Bär, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
   <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
@@ -127,18 +137,15 @@ function huntress() {
   ${list(["Companions deal 12 bis 18 % increased Damage: zählt mit Inspiring Ally auch für dich.", "8 bis 12 % increased Magnitude of Ailments you inflict: stärkerer Ignite.", "Damaging Ailments deal damage 4 bis 6 % faster: schnellerer Ignite.", "Ersatz für einen der beiden ersten Werte: 8 bis 12 % increased Elemental Damage."])}
   <p><strong>Ohne Inspiring Ally</strong> nimm einen Sapphire mit Ignite Magnitude, Magnitude of Ailments und Damaging Ailments faster.</p>
   <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
-  <h2>Günstige Damage-Items</h2>${list(["Enfolding Dawn statt The Wanderer (fast nichts): +100 Spirit für Raging Spirits und ein gezähmtes Beast. Dafür verlierst du den Experience-Bonus, also erst ab Tame Beast (Level 22).", "Yoke of Suffering statt Igniferis (Amulet, ab Level 18, etwa 0,06 Div): stärker gegen Bosse, dafür wird Radiance kleiner. Zum Ausprobieren."])}
+  <h2>Günstige Damage-Items</h2>${list(["Enfolding Dawn statt The Wanderer (fast nichts): +100 Spirit für Raging Spirits und ein gezähmtes Beast. Dafür verlierst du den Experience-Bonus, also erst ab Tame Beast (Level 22).", "Beacon of Azis statt Igniferis: siehe oben bei Silverfist."])}
   <h2>Deine Begleiter</h2><ol class="way">
-  <li><strong>Jetzt:</strong> Raging Spirits.</li>
-  <li><strong>Erste Trial (Akt 2):</strong> Wild Protector. Der Bär zählt nicht zum Companion-Limit.</li>
-  <li><strong>Ab Level 22:</strong> Tame Beast für ein Rare Beast. Es reserviert einen Teil deines Spirit, dafür Enfolding Dawn anziehen.</li>
-  <li><strong>Ab Level 26:</strong> Wolf Pack ist möglich, kostet aber 60 Spirit.</li>
-  <li><strong>Zweite Trial (Akt 3):</strong> The Natural Order, dann Mighty Silverfist in den Jungle Ruins zähmen.</li></ol>
-  <p>The Mórrigan's Balance lohnt sich nur mit einer Waffe, die selbst Schaden hat. Dein Staff hat keinen.</p>
+  <li><strong>Jetzt:</strong> Bär und Mighty Silverfist. Der Bär zählt nicht zum Companion-Limit.</li>
+  <li><strong>Später in der Kampagne:</strong> Trusted Kinship und Enfolding Dawn für einen dritten Begleiter, etwa Wolf Pack.</li>
+  <li><strong>Ab Level 52:</strong> Yriel's Fostering (Body Armour, fast nichts) erlaubt zwei Companions ohne Trusted Kinship.</li></ol>
   <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -8 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
-  <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 6 und steigt mit deinem Charakter, bis höchstens Level 17.", "Ab Level 45: Solerai's Radiance (Belt, etwa 0,05 Div) für mehr Light Radius und schnellere Ignites auf Blinded Gegnern.", "In den Maps entscheiden wir: Feuer weiterspielen oder ganz auf Begleiter umstellen."])}
+  <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 6 und steigt mit deinem Charakter, bis höchstens Level 17.", "Ab Level 45: Solerai's Radiance (Belt, etwa 0,05 Div) für mehr Light Radius und schnellere Ignites auf Blinded Gegnern.", "Spätestens in Tier-15-Maps: Umbau auf einen richtigen Minion-Build. Radiant Grief bringt dich nur schnell dorthin."])}
   ${areaTasks("huntress")}
-  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/if60qe0e" target="_blank" rel="noopener">Dein PoB</a></p>
+  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/o363480e" target="_blank" rel="noopener">Dein PoB</a></p>
   <h1>Alternative: Speer</h1><p>Falls du doch wieder werfen willst: der bisherige Plan mit Speer und Buckler. Deine Begleiter kommen nach und nach dazu.</p><h2>Die Leitlinie</h2><ol class="way">
   <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
   <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
