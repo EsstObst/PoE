@@ -142,6 +142,13 @@ function abyss() {
   <li>Geh nur mit vollem Sorcery Ward in die Abyssal Depths. Dort hat jeder Rare einen Abyssal Modifier, und nach einem Tod kommst du nicht zurück.</li></ol>
   <h2>Atlas-Punkte holen</h2><p>Lauf die Maps an den Fissures rund um den Well of Souls. Der Boss Vessel of Kulemak gibt 3 weitere Punkte pro Sieg.</p>
   <h2>Atlas-Tree: so skillst du</h2><p>Von oben nach unten. Gold ist die Auswahl im Node, die kannst du jederzeit ändern. Ausgegebene Punkte bekommst du nicht zurück.</p>${treeHtml("abyss")}
+  <h2>Boss: Vessel of Kulemak</h2><p>Juicy wird er im Kampf selbst: Du belebst ihn wieder und er kommt stärker zurück.</p><ol class="way">
+  <li>Kulemak's Invitation besorgen: von Tasgul oder Vandroth in Abyssal Depths ab Area Level 79, oder kaufen. Preis am 29.12.: etwa 3,3 Div.</li>
+  <li>Mit der Invitation im Inventar am Well of Souls auf Jump In klicken.</li>
+  <li>Nach jedem Sieg entscheiden: Take the Finger beendet den Kampf, Steal a Lich's Power macht Boss und Ring stärker.</li>
+  <li>Dreimal Steal a Lich's Power, dann Return the Finger. Erst jetzt können The Master's Reach (etwa 2 %, 40 Div) und Undying Hate (etwa 4 %, 1,6 Div) droppen.</li></ol>
+  <p>In der letzten Phase nie auf dem Desecrated Ground stehen: Schaden über Zeit geht am Sorcery Ward vorbei, und dein Life erholt sich dort nicht. Lock die grünen Kugeln in eine Ecke, die du nicht brauchst.</p>
+  <p>Beim ersten Mal reicht Take the Finger nach dem ersten Sieg. Ein Ancient Bone und 3 Atlas-Punkte sind dir dann sicher.</p>
   ${linkTasks("abyss")}
   <p class="row"><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/abyss/" target="_blank" rel="noopener">Tree-Guide</a></p>`;
 }
