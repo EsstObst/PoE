@@ -19,15 +19,18 @@ const DATA = {
     { id: "temple-shot", area: "temple", when: "now", title: "Screenshot vom Temple schicken",
       why: "Dann trage ich dein echtes Layout ein und zeige dir, was besser geht.",
       steps: ["Ganze Konsole aufnehmen, Eingang und Atziri sichtbar", "Karten auf der Hand mit aufnehmen", "Bild in den Chat ziehen"], link: "temple" },
+    { id: "expedition-boons", area: "atlas", when: "now", title: "Die drei Boons im Passive Tree holen",
+      why: "Vorana's, Medved's und Uhtred's Boon sind permanent und kosten keine Passive Points.",
+      steps: ["Vorana's Boon benutzen: +5 % to all Elemental Resistances", "Medved's Boon benutzen: 5 % increased maximum Life und Mana", "Uhtred's Boon benutzen: +10 to maximum Spirit", "Bonus, falls noch offen: Olroth's Boon für 1 Weapon Set Passive Skill Point"], link: "expedition" },
     { id: "abyss-tree", area: "atlas", when: "now", title: "Abyss-Punkte sammeln und skillen",
       why: "Punkte lassen sich nicht zurücknehmen, die Auswahl in einem Node schon. Diese Reihenfolge passt zum Nebenbei-Spielen.",
-      steps: ["Maps an den Fissures rund um den Well of Souls laufen, sie geben die Punkte", "Punkte 1 bis 8: From Below, Strange Aversions, Rotting Bones, Vile Treasures (Omens)", "Danach: Dark Depths, Ghastly Relics, Lord of the Pit (Proliferation)", "Wenn die Fissures fertig sind: Balance of Power (Ulaman)", "Restliche Nodes auffüllen, Unholy Influence und Dark Bloodlines zuletzt"], link: "mechanics" },
+      steps: ["Maps an den Fissures rund um den Well of Souls laufen, sie geben die Punkte", "Punkte 1 bis 8: From Below, Strange Aversions, Rotting Bones, Vile Treasures (Omens)", "Danach: Dark Depths, Ghastly Relics, Lord of the Pit (Proliferation)", "Wenn die Fissures fertig sind: Balance of Power (Ulaman)", "Restliche Nodes auffüllen, Unholy Influence und Dark Bloodlines zuletzt"], link: "abyss" },
     { id: "expedition-points", area: "atlas", when: "soon", title: "Expedition-Bosse für Atlas-Punkte besiegen",
       why: "Jeder Boss gibt laut Guide 6 Punkte, der ganze Tree braucht 24. Fertige Schritte einfach abhaken.",
-      steps: ["Quest The Grand Expedition bei den Ruins of Kingsmarch fortsetzen", "Medved besiegen (Makoru's Logbook)", "Vorana besiegen (Vorana's Logbook)", "Uhtred besiegen (Uhtred's Logbook)", "Olroth besiegen (Olroth's Logbook)", "Optional: Shattered Triskelion am Verisium Anvil reparieren und The Aberration besiegen"], link: "mechanics" },
+      steps: ["Quest The Grand Expedition bei den Ruins of Kingsmarch fortsetzen", "Medved besiegen (Makoru's Logbook)", "Vorana besiegen (Vorana's Logbook)", "Uhtred besiegen (Uhtred's Logbook)", "Olroth besiegen (Olroth's Logbook)", "Optional: Shattered Triskelion am Verisium Anvil reparieren und The Aberration besiegen"], link: "expedition" },
     { id: "expedition-tree", area: "atlas", when: "soon", title: "Expedition-Punkte skillen",
       why: "Erst leichtere Kämpfe und mehr Logbooks, die harten Nodes zum Schluss.",
-      steps: ["Punkte 1 bis 6: Steady Development (Remnant), Strategic Advantage (20 % of Life missing), Sown Seeds", "Punkte 7 bis 12: Expanding Territory (Expedition Encounters), Gaining Traction, Calculated Investment (Quantity)", "Punkte 13 bis 18: Feeling Lucky?, Face the Past, Buried Ambition", "Punkte 19 bis 24: The Quest Continues, Double or Nothing (Will not add Runic Modifiers), Cultivate the Sea"], link: "mechanics" },
+      steps: ["Punkte 1 bis 6: Steady Development (Remnant), Strategic Advantage (20 % of Life missing), Sown Seeds", "Punkte 7 bis 12: Expanding Territory (Expedition Encounters), Gaining Traction, Calculated Investment (Quantity)", "Punkte 13 bis 18: Feeling Lucky?, Face the Past, Buried Ambition", "Punkte 19 bis 24: The Quest Continues, Double or Nothing (Will not add Runic Modifiers), Cultivate the Sea"], link: "expedition" },
     { id: "huntress-start", area: "huntress", when: "soon", title: "Huntress erstellen und losspielen",
       why: "Dein Ziel steht fest: Spirit Walker mit gezähmten Bossen.",
       steps: ["Huntress erstellen", "Prüfen, was du aus der Stash zum Leveln nehmen kannst", "Permafrost Bolts und Fragmentation Rounds nutzen, die kennst du schon", "Bei der ersten Ascension Spirit Walker wählen"], link: "huntress" },
@@ -115,12 +118,63 @@ const DATA = {
     ["hayoxi", "Hayoxi's", "Würfelt einen Restricted Room neu."],
     ["uromoti", "Uromoti's", "Bringt dir den genannten Raum als Bonus."],
   ],
+  // Boons: step = Index des Schritts in der Aufgabe "expedition-boons".
+  boons: [
+    { id: "vorana", step: 0, name: "Vorana's Boon", gives: "+5 % to all Elemental Resistances", why: "Zuerst: Cold liegt bei dir nur 6 und Lightning nur 2 über dem Cap. Das macht den Ringtausch leichter.", runes: "death wisdom power prismatic toxic moon tidal protective time bond" },
+    { id: "medved", step: 1, name: "Medved's Boon", gives: "5 % increased maximum Life und Mana", why: "Danach: etwas mehr Life. Achtung auf Feuer und brennenden Boden.", runes: "rage wisdom power prismatic rage volcanic life protective time bond" },
+    { id: "uhtred", step: 2, name: "Uhtred's Boon", gives: "+10 to maximum Spirit", why: "Zum Schluss, außer dir fehlt genau dieser Spirit für einen Skill.", runes: "ward wisdom power prismatic lightning soul arcane protective time bond" },
+    { id: "olroth", step: 3, name: "Olroth's Boon", gives: "1 Weapon Set Passive Skill Point", why: "Bonus. Er hat keinen eigenen Node im Passive Tree, prüf also, ob du ihn schon benutzt hast.", runes: "oath wisdom power prismatic cold rebirth adaptive protective time bond" },
+  ],
+  // Atlas-Trees: [Abschnitt, Hinweis, [[Node, Punkte, Auswahl, Grund], ...]]
+  trees: {
+    expedition: [
+      ["Punkte 1 bis 6", "Der erste Boss. Leichtere Kämpfe und mehr Logbooks.", [
+        ["Steady Development", 2, "Remnant", "Ein Remnant mehr pro Expedition, also mehr Chancen auf einen Boon."],
+        ["Strategic Advantage", 2, "20 % of Life missing", "Runic Monsters starten mit weniger Life. Das macht die Kämpfe leichter."],
+        ["Sown Seeds", 2, "", "Mehr Logbooks. Damit deckst du weitere Inseln auf."]]],
+      ["Punkte 7 bis 12", "Der zweite Boss. Mehr Expeditions und mehr Loot.", [
+        ["Expanding Territory", 2, "Expedition Encounters", "Mehr Expeditions in normalen Maps. Läufst du vor allem Inseln, wechsle auf Verisium Remnant."],
+        ["Gaining Traction", 2, "", "Jeder geschaffte Remnant erhöht die Monster Rarity für die nächsten. Das bringt mehr Loot."],
+        ["Calculated Investment", 2, "Quantity", "Mehr Items pro Runic Modifier, ohne dass die Monster stärker werden."]]],
+      ["Punkte 13 bis 18", "Der dritte Boss.", [
+        ["Feeling Lucky?", 2, "", "Farrow verkauft dir Liquid Verisium. Nie auf einen Remnant mit fehlendem Boon benutzen, es ersetzt die Auswahl."],
+        ["Face the Past", 2, "", "Schaltet die Tomb of the Fallen Knight frei. Ihr Boss Styrn droppt immer ein Logbook."],
+        ["Buried Ambition", 2, "", "Verisium Sentries: mehr Loot, aber härtere Kämpfe."]]],
+      ["Punkte 19 bis 24", "Der vierte Boss. Hier werden Grand Expeditions schwerer.", [
+        ["The Quest Continues", 2, "", "+1 Area Level und mehr Modifier. Erst nehmen, wenn Grand Expeditions sicher laufen."],
+        ["Double or Nothing", 2, "Will not add Runic Modifiers", "Die sichere Auswahl. So stapeln sich keine Modifier auf spätere Remnants."],
+        ["Cultivate the Sea", 2, "Water", "Wirkt nur zusammen mit Biome-Nodes im Core-Tree, deshalb zuletzt."]]],
+    ],
+    abyss: [
+      ["Punkte 1 bis 8", "Mehr Pits, Bones und Omens. Kaum zusätzliche Gefahr.", [
+        ["From Below", 2, "", "Jeder Abyss hat einen Pit mehr."],
+        ["Strange Aversions", 2, "", "Feste Truhen je Fraktion. Führt zu den nächsten beiden Nodes."],
+        ["Rotting Bones", 2, "", "Mehr Ancient Bones. Ancient Jawbone lag am 29.12. bei etwa 7 Div."],
+        ["Vile Treasures", 2, "Omens", "Mehr Abyss-Omens."]]],
+      ["Punkte 9 bis 14", "Mehr Pits, die du unterwegs mitnimmst.", [
+        ["Dark Depths", 2, "", "Chance auf 2 bis 4 weitere Pits."],
+        ["Ghastly Relics", 2, "", "Große Truhen werden zu Abyssal Strongboxes."],
+        ["Lord of the Pit", 2, "Proliferation", "Pits liegen über die Map verteilt. Agitation macht Monster mit jedem Pit stärker, lass das weg."]]],
+      ["Wenn die Fissures fertig sind", "Auf Fissure-Maps wirkt dieser Node nicht.", [
+        ["Balance of Power", 1, "Ulaman", "Laut Guide die leichtere Fraktion, mit Chance auf Currency-Truhen."]]],
+      ["Danach auffüllen", "Mehr Monster und bessere Depths.", [
+        ["Sprawling Rupture", 2, "", "25 % mehr Monster aus Abysses."],
+        ["Abyssal Ire", 2, "", "Chance auf einen Boss in Depths ab Level 78."],
+        ["Close to the Surface", 2, "", "Deine Waystone-Modifier gelten auch in den Depths."]]],
+      ["Zum Schluss", "Brauchen geschlossene Northern oder Southern Abyssal Wounds. Die ersten beiden machen Kämpfe gefährlicher.", [
+        ["Unholy Influence", 2, "", "Doppelte Chance auf Abyssal und Lichborn Modifier."],
+        ["Dark Bloodlines", 2, "", "Manche Pits und Risse bringen nur Monster ab Magic."],
+        ["Shadow of Undeath", 2, "", "Mehr Rogue Exiles und Essences unter Abyss-Einfluss."],
+        ["Stir the Swarm", 2, "", "Kleine Chance, dass eine Map in der Nähe Overrun wird."],
+        ["Endless War", 2, "", "Overrun-Maps breiten sich weiter aus."],
+        ["Blessing of the Source", 2, "", "Hilft nur bei Heart of the Well Jewels."],
+        ["Armaments of Evil", 2, "Desecrated Modifier", "Wirkt nur auf Tier 5 Rares."]]],
+    ],
+  },
   mechanics: [
     ["Conquerors", "Die aktuelle League. Steht als Nächstes auf deiner Liste."],
     ["Ritual", "Omens können viel wert sein, Omen of Light lag am 28.12. bei etwa 20 Div."],
-    ["Abyss", "Nimm Abysses mit, die auf deinem Weg liegen. Monster an den grünen Rissen töten, dann die Welle aus dem Pit. Rares erst an die Risse ziehen, dann töten: Der Pit übernimmt ihre Modifier. Bones und Omens immer aufheben. Abyssal Depths nur mit vollem Sorcery Ward, dort hat jeder Rare einen Abyssal Modifier und nach einem Tod kommst du nicht zurück."],
     ["Breach", "Noch nicht angeschaut."],
     ["Delirium", "Noch nicht angeschaut."],
-    ["Expedition", "Atlas-Punkte gibt es nur für Bosse, nicht für Maps. Reihenfolge der Quest: Medved, Vorana, Uhtred, Olroth, dann The Aberration. Weitere Logbooks lassen Runic Monsters fallen, ihre Marker sind die roten Flaggen. Ein Saga im Inventar sorgt dafür, dass dein nächstes Logbook den passenden Boss enthält."],
   ],
 };

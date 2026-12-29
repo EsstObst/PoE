@@ -47,6 +47,8 @@ const PAGES = {
   mercy: { name: "EsstMercy", icon: DATA.areas.mercy.icon, render: mercy },
   huntress: { name: "Huntress", icon: DATA.areas.huntress.icon, render: huntress },
   temple: { name: "Vaal Temple", icon: DATA.areas.temple.icon, render: temple },
+  expedition: { name: "Expedition", icon: "img/boons/vorana.webp", render: expedition },
+  abyss: { name: "Abyss", icon: "img/atlas/dark-depths.webp", render: abyss },
   mechanics: { name: "Weitere Mechaniken", icon: "img/rooms/vault.webp", render: mechanics },
 };
 
@@ -103,8 +105,49 @@ function huntress() {
   <p class="row"><a class="btn" href="https://poe-vault.com/poe2/huntress/spirit-walker/companion-leveling-build" target="_blank" rel="noopener">Leveling-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Endgame-Guide</a></p>`;
 }
 
+const linkTasks = l => `<h2>Aufgaben</h2>${DATA.tasks.filter(t => t.link === l).map(taskHtml).join("")}`;
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+function treeHtml(k) {
+  let sum = 0;
+  return DATA.trees[k].map(([head, note, nodes]) => `<h3 class="stage">${esc(head)}</h3><p class="dim">${esc(note)}</p><ol class="nodes">${nodes.map(([n, p, pick, why]) =>
+    `<li><img src="img/atlas/${slug(n)}.webp" alt=""><div><strong>${esc(n)}</strong>${pick ? ` <span class="pickopt">${esc(pick)}</span>` : ""}<br>${esc(why)}</div><span class="num dim">${sum += p} Pkt.</span></li>`).join("")}</ol>`).join("");
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function expedition() {
+  return `<h1>Expedition</h1><p>Nebenbei mitnehmen, mit einem festen Ziel: die drei Boons, die dir im Passive Tree fehlen.</p>
+  <h2>Deine Boons</h2><p>Permanent und ohne Passive Points. Hak ab, was du benutzt hast.</p>
+  <div class="boons">${DATA.boons.map(b => { const key = `expedition-boons:${b.step}`; return `<section class="boon ${state.done[key] ? "got" : ""}"><img class="big" src="img/boons/${b.id}.webp" alt=""><div>
+    <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><h3>${esc(b.name)}</h3></label><p class="gain">${esc(b.gives)}</p><p>${esc(b.why)}</p>
+    <ol class="runes" aria-label="Runen in Reihenfolge">${b.runes.split(" ").map(r => `<li><img src="img/runes/${r}.webp" alt="">${cap(r)}</li>`).join("")}</ol></div></section>`; }).join("")}</div>
+  <h2>So bekommst du einen Boon</h2><ol class="way">
+  <li>Lauf Expeditions ab Area Level 78, also mit einem Waystone ab Tier 14. Grand Expeditions auf den Inseln haben besonders viele Remnants.</li>
+  <li>Such einen Verisium Remnant mit <strong>zehn Slots</strong>, bei dem die Power Rune im dritten Slot leuchtet. Die sind selten.</li>
+  <li>Wähle am Remnant den Boon aus. Die Runen musst du nicht sammeln. Pro Remnant gibt es nur eine Belohnung.</li>
+  <li>Besiege alle neun Wellen. Jede bringt eine Rune mehr, die letzten sind am härtesten.</li>
+  <li>Klick auf Shatter Remnant, heb den Boon auf und benutze ihn per Rechtsklick im Inventar.</li></ol>
+  <p>Die Bosse Medved, Vorana und Uhtred droppen die Boons nicht. Sie geben dir stattdessen Atlas-Punkte.</p>
+  <h2>Atlas-Punkte holen</h2><p>Die Punkte kommen nur von Bossen, laut Guide 6 pro Boss. Die Quest heißt The Grand Expedition und läuft über die Ruins of Kingsmarch.</p><ol class="way">
+  <li>Medved, mit Makoru's Logbook.</li><li>Vorana, mit Vorana's Logbook.</li><li>Uhtred, mit Uhtred's Logbook.</li><li>Olroth, mit Olroth's Logbook. Damit ist der Tree voll.</li>
+  <li>The Aberration: Shattered Triskelion am Verisium Anvil reparieren und zu Makoru gehen.</li></ol>
+  <h2>Atlas-Tree: so skillst du</h2><p>Von oben nach unten. Gold ist die Auswahl im Node, die kannst du jederzeit ändern. Ausgegebene Punkte bekommst du nicht zurück.</p>${treeHtml("expedition")}
+  ${linkTasks("expedition")}
+  <p class="row"><a class="btn" href="https://allthings.how/path-of-exile-2-medveds-boon/" target="_blank" rel="noopener">Boon-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/expedition/" target="_blank" rel="noopener">Tree-Guide</a></p>`;
+}
+function abyss() {
+  return `<h1>Abyss</h1><p>Nimm Abysses mit, die auf deinem Weg liegen. Tablets brauchst du dafür nicht.</p>
+  <h2>In der Map</h2><ol class="way">
+  <li>Töte die Monster an den grünen Rissen, dann schließt sich der Riss und der Pit geht auf.</li>
+  <li>Zieh Rares erst an die Risse. Der Pit übernimmt ihre Modifier: mehr Loot, aber härtere Gegner.</li>
+  <li>Heb Bones und Omens immer auf.</li>
+  <li>Geh nur mit vollem Sorcery Ward in die Abyssal Depths. Dort hat jeder Rare einen Abyssal Modifier, und nach einem Tod kommst du nicht zurück.</li></ol>
+  <h2>Atlas-Punkte holen</h2><p>Lauf die Maps an den Fissures rund um den Well of Souls. Der Boss Vessel of Kulemak gibt 3 weitere Punkte pro Sieg.</p>
+  <h2>Atlas-Tree: so skillst du</h2><p>Von oben nach unten. Gold ist die Auswahl im Node, die kannst du jederzeit ändern. Ausgegebene Punkte bekommst du nicht zurück.</p>${treeHtml("abyss")}
+  ${linkTasks("abyss")}
+  <p class="row"><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/abyss/" target="_blank" rel="noopener">Tree-Guide</a></p>`;
+}
+
 function mechanics() {
-  return `<h1>Weitere Mechaniken</h1><p>Der Vaal Temple hat schon eine eigene Seite. Schreib mir im Chat, welche als Nächstes dran ist, dann bekommt sie auch eine.</p>
+  return `<h1>Weitere Mechaniken</h1><p>Vaal Temple, Expedition und Abyss haben schon eigene Seiten. Schreib mir im Chat, welche als Nächstes dran ist, dann bekommt sie auch eine.</p>
   <div class="scroll"><table>${DATA.mechanics.map(([n, t]) => `<tr><td><h3>${n}</h3></td><td>${esc(t)}</td></tr>`).join("")}</table></div>`;
 }
 
