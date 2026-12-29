@@ -102,16 +102,15 @@ function huntress() {
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
   <h2>Jetzt: Silverfist ausbauen, zweites Beast holen</h2>
   <h3 class="stage">Die 2 freien Plätze bei Silverfist</h3>${list(["Pure Brutality (Uncut Support Level 5): 30 % more Physical Damage. Braucht 5 Strength. Nimm dafür Elemental Armament I aus Lightning Spear heraus, dann reicht deine Strength.", "Hulking Minions (Level 4): 20 % more Damage und 20 % more Life, kostet aber 30 % mehr Spirit. Passt mit deinen 75.", "Drin bleiben: Minion Mastery, Feeding Frenzy II, Rapid Attacks II.", "Nicht Supercritical: Silverfist hat nur 15 % Critical Hit Chance, das bringt etwa 6 %."])}
-  <h3 class="stage">Dein zweites Beast: Krabbe von Whakapanu Island (Akt 4)</h3><ol class="way">
-  <li><strong>Trusted Kinship nehmen (1 Punkt).</strong> Erst damit sind zwei gezähmte Companions gleichzeitig möglich.</li>
-  <li><strong>Neuen Tame Beast Gem schneiden</strong> und einstecken.</li>
-  <li><strong>Auf Whakapanu Island eine Rare Krabbe suchen.</strong> Am liebsten Caustic Crab, sie macht mehr als doppelt so viel Schaden wie Quill Crab und Coconut Crab. Haste Aura können laut Guides alle drei haben.</li>
-  <li><strong>Modifier anschauen, bevor du sie tötest.</strong> Ziel ist Haste Aura: 20 % Attack Speed für deine Beasts, 10 % Movement Speed auch für dich.</li>
-  <li><strong>Kein Haste Aura?</strong> Leben lassen und am Checkpoint neu starten. Laut Guide werden die Modifier dabei neu ausgewürfelt.</li>
-  <li><strong>Nach etwa 15 Minuten aufhören.</strong> Dann eine Caustic Crab ohne Aura nehmen und weiterspielen. Das perfekte Beast suchst du erst für die Maps.</li>
-  <li><strong>Supports:</strong> Feeding Frenzy II. Dafür einen Attribut-Punkt von Dexterity auf Intelligence umstellen.</li></ol>
-  <p>Der Diretusk Boar aus Akt 3 schlägt härter zu, aber dafür musst du nicht extra zurück.</p>
-  <h3 class="stage">Spirit dafür</h3>${list(["Silverfist mit Hulking Minions: etwa 27 von 75.", "Caustic Crab: etwa 14.", "Es bleiben etwa 34. Raging Spirits kosten mit Trusted Kinship 38, die passen also erst nach Ignagduk in The Azak Bog (Akt 3, +30 Spirit). Falls du den ausgelassen hast: Dafür lohnt sich der Weg zurück."])}
+  <h3 class="stage">Dein zweites Beast: Diretusk Boar (Akt 3)</h3><p>Du musst sowieso zurück in Akt 3. Dort gibt es das stärkere Beast, und du weißt genau, wo es steht.</p><ol class="way">
+  <li><strong>Ignagduk in The Azak Bog töten.</strong> Gibt dauerhaft 30 Spirit.</li>
+  <li><strong>Trusted Kinship nehmen (1 Punkt)</strong> und einen neuen Tame Beast Gem schneiden.</li>
+  <li><strong>Infested Barrens, Troubled Camp.</strong> Vom Waypoint aus meist Richtung Norden. Der Boar steht laut Guide am unteren Rand des Camps.</li>
+  <li><strong>Er muss Rare sein</strong> (gelber Name). Normale und Magic Beasts lassen sich nicht zähmen.</li>
+  <li><strong>Hat er Haste Aura, sofort zähmen.</strong> Sonst am Checkpoint neu starten, das würfelt seine Modifier laut Guide neu aus.</li>
+  <li><strong>Nach etwa 5 Versuchen</strong> nimmst du ihn auch ohne Aura. Er lohnt sich schon wegen seines Schadens.</li>
+  <li><strong>Supports:</strong> Feeding Frenzy II und Rapid Attacks II. Für Feeding Frenzy II einen Attribut-Punkt von Dexterity auf Intelligence umstellen.</li></ol>
+  <h3 class="stage">Spirit nach Ignagduk</h3>${list(["Silverfist mit Hulking Minions: etwa 37 von 105.", "Diretusk Boar: etwa 24.", "Es bleiben etwa 44. Raging Spirits (38) passen also auch noch dazu."])}
   <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Mitte Akt 4 mit Bär, Silverfist, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
@@ -139,7 +138,7 @@ function huntress() {
   <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
   <h2>Günstige Damage-Items</h2>${list(["Enfolding Dawn statt The Wanderer (fast nichts): +100 Spirit. Du verlierst den Experience-Bonus, für zwei Beasts brauchst du es noch nicht."])}
   <h2>Deine Begleiter</h2><ol class="way">
-  <li><strong>Jetzt:</strong> Bär, Mighty Silverfist und eine Krabbe aus Akt 4. Der Bär zählt nicht zum Companion-Limit.</li>
+  <li><strong>Jetzt:</strong> Bär, Mighty Silverfist und Diretusk Boar. Der Bär zählt nicht zum Companion-Limit.</li>
   <li><strong>Nur ein gezähmter Boss</strong> kann aktiv sein. Neben Silverfist muss es also ein Rare Beast sein.</li>
   <li><strong>Ab Level 52:</strong> Yriel's Fostering (Body Armour, fast nichts) erlaubt zwei Companions ohne Trusted Kinship.</li></ol>
   <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -8 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
