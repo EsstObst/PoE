@@ -94,13 +94,13 @@ const LEVEL_SETS = [["Akt 1 und 2", 0, 12], ["Danach, mit Begleitern", 12, 17]];
 const FIRE_GEAR = [
   ["Radiant Grief", "hast du", "Gibt dir Radiance. Räumt die Gruppen."],
   ["The Searing Touch", "hast du", "100 % increased Ignite Magnitude und über 50 % more Spell Fire Damage."],
-  ["Candlemaker", "ca. 0,05 Div", "Gloves, ab Level 12. Geben dir einen eigenen Flammenstrahl, dazu 30 bis 50 % increased Fire Damage. Dein Boss-Skill."],
+  ["Candlemaker", "hast du", "Gloves, ab Level 12. Geben dir einen eigenen Flammenstrahl, dazu 30 bis 50 % increased Fire Damage. Dein Boss-Skill."],
 ];
 function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 18 mit Radiant Grief. Radiance zündet alles um dich herum an. Bleib dabei und ergänze einen Skill für Bosse.</p>
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 20 mit Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
   <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
@@ -109,8 +109,11 @@ function huntress() {
   <li><strong>Großer Angriff?</strong> Loslassen, ausweichen, wieder ran. Der Boss brennt so lange weiter.</li>
   <li><strong>Ab Level 22</strong> vor dem Incinerate noch Elemental Weakness auf den Boss legen (braucht 41 Intelligence).</li></ol>
   <p><strong>Nicht auf den Speer wechseln.</strong> The Searing Touch verdoppelt fast die Wirkung deiner Ignites. Mit Skysliver in der Hand ist dieser Bonus weg.</p>
-  <h2>Skills und Supports</h2>${list(["Radiance: Searing Flame I (50 % mehr Ignite Magnitude), danach Magnified Area I für mehr Reichweite.", "Candlemaker's Incinerate: ebenfalls Searing Flame I.", "Raging Spirits statt Herald of Thunder, beide kosten 30 Spirit. Deine Fire Spells rufen damit brennende Schädel, die mitkämpfen.", "Mehr Support-Plätze bekommst du mit Jeweller's Orbs direkt auf dem Helmet und den Gloves."])}
-  <h2>Passive Tree</h2>${list(["Zurücknehmen: 3 Attack-Damage-Punkte zwischen dem Start und Primal Instinct (einmal 10 %, zweimal 8 %). Lass den ersten direkt am Start stehen. Dein Weg bleibt über die Attribut-Punkte verbunden.", "Dann vom letzten Attribut-Punkt aus weiter: 2 Attribute, danach 2 mal 12 % increased Ignite Magnitude.", "Danach 2 weitere Attribut-Punkte bis Trusted Kinship. Damit sind zwei verschiedene Companions gleichzeitig möglich.", "Attribute: zuerst Dexterity bis 41 für Tame Beast, dann Strength und Intelligence für Wolf Pack (je 28)."])}
+  <h2>Skills und Supports</h2>${list(["Radiance (5 Plätze): Scouring Flame, Ignite III, Fire Mastery, Fire Attunement, Swift Affliction II.", "Candlemaker's Incinerate (4 Plätze): Searing Flame III, Fire Mastery, Burgeon II, Swift Affliction II. Mit einem fünften Platz kommt Ignite III dazu.", "Frost Bomb: Potent Exposure.", "Raging Spirits: kostet 30 Spirit. Prüfe, ob der Skill wirklich aktiviert ist."])}
+  <p><strong>Nicht in Radiance:</strong> Embitter macht aus deinem extra Fire Damage Cold Damage, dein Ignite wird schwächer. Freeze bringt nichts, weil Radiance nur Ignite auslöst.</p>
+  <h2>Ignite oder Flammability?</h2>${list(["Ignite Magnitude: wie stark der Gegner brennt. Das willst du.", "Flammability Magnitude: wie leicht ein Hit den Gegner anzündet. Radiance und Incinerate zünden von selbst an, dafür brauchst du sie nicht."])}
+  <h2>Passive Tree</h2>${list(["Als Nächstes: die 2 Punkte mit je 12 % increased Ignite Magnitude. Sie hängen direkt an einem Attribut-Punkt, den du schon hast.", "Danach Trusted Kinship, ebenfalls nur einen Punkt entfernt. Damit sind zwei verschiedene Companions gleichzeitig möglich.", "Harness the Elements behalten: Frost Bomb gibt Chill, Radiance gibt Ignite, das sind 40 % increased Damage.", "Strength auf 25 bringen, die Fire Supports brauchen je 5. Du hast 17."])}
+  <h2>Günstige Damage-Items</h2>${list(["Zweiter Cracklecreep statt Levinstone (fast nichts): 20 bis 30 % increased Fire Damage.", "Yoke of Suffering statt Igniferis (Amulet, ab Level 18, etwa 0,06 Div): stärker gegen Bosse, dafür wird Radiance kleiner. Zum Ausprobieren."])}
   <h2>Deine Begleiter</h2><ol class="way">
   <li><strong>Jetzt:</strong> Raging Spirits.</li>
   <li><strong>Erste Trial (Akt 2):</strong> Wild Protector. Der Bär zählt nicht zum Companion-Limit.</li>
@@ -118,10 +121,10 @@ function huntress() {
   <li><strong>Ab Level 26:</strong> Wolf Pack ist möglich, kostet aber 60 Spirit.</li>
   <li><strong>Zweite Trial (Akt 3):</strong> The Natural Order, dann Mighty Silverfist in den Jungle Ruins zähmen.</li></ol>
   <p>The Mórrigan's Balance lohnt sich nur mit einer Waffe, die selbst Schaden hat. Dein Staff hat keinen.</p>
-  <h2>Achtung, Cold Resistance</h2><p>Du hast nur 11 %, und Candlemaker zieht noch 10 bis 20 % ab. Levinstone hilft deinem Feuer nicht. Ersetze ihn durch einen Ring mit Cold Resistance und Life.</p>
+  <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -8 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
   <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 6 und steigt mit deinem Charakter, bis höchstens Level 17.", "Ab Level 45: Solerai's Radiance (Belt, etwa 0,05 Div) für mehr Light Radius und schnellere Ignites auf Blinded Gegnern.", "In den Maps entscheiden wir: Feuer weiterspielen oder ganz auf Begleiter umstellen."])}
   ${areaTasks("huntress")}
-  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/am609z0e" target="_blank" rel="noopener">Dein PoB</a></p>
+  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/mm60by0e" target="_blank" rel="noopener">Dein PoB</a></p>
   <h1>Alternative: Speer</h1><p>Falls du doch wieder werfen willst: der bisherige Plan mit Speer und Buckler. Deine Begleiter kommen nach und nach dazu.</p><h2>Die Leitlinie</h2><ol class="way">
   <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
   <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
