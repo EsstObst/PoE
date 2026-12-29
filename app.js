@@ -100,18 +100,19 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Jetzt: Silverfist ausbauen, zweites Beast holen</h2>
-  <h3 class="stage">Die 2 freien Plätze bei Silverfist</h3>${list(["Pure Brutality (Uncut Support Level 5): 30 % more Physical Damage. Braucht 5 Strength. Nimm dafür Elemental Armament I aus Lightning Spear heraus, dann reicht deine Strength.", "Hulking Minions (Level 4): 20 % more Damage und 20 % more Life, kostet aber 30 % mehr Spirit. Passt mit deinen 75.", "Drin bleiben: Minion Mastery, Feeding Frenzy II, Rapid Attacks II.", "Nicht Supercritical: Silverfist hat nur 15 % Critical Hit Chance, das bringt etwa 6 %."])}
-  <h3 class="stage">Dein zweites Beast: Diretusk Boar (Akt 3)</h3><p>Du musst sowieso zurück in Akt 3. Dort gibt es das stärkere Beast, und du weißt genau, wo es steht.</p><ol class="way">
-  <li><strong>Ignagduk in The Azak Bog töten.</strong> Gibt dauerhaft 30 Spirit.</li>
-  <li><strong>Trusted Kinship nehmen (1 Punkt)</strong> und einen neuen Tame Beast Gem schneiden.</li>
-  <li><strong>Infested Barrens, Troubled Camp.</strong> Vom Waypoint aus meist Richtung Norden. Der Boar steht laut Guide am unteren Rand des Camps.</li>
-  <li><strong>Er muss Rare sein</strong> (gelber Name). Normale und Magic Beasts lassen sich nicht zähmen.</li>
-  <li><strong>Hat er Haste Aura, sofort zähmen.</strong> Sonst am Checkpoint neu starten, das würfelt seine Modifier laut Guide neu aus.</li>
-  <li><strong>Nach etwa 5 Versuchen</strong> nimmst du ihn auch ohne Aura. Er lohnt sich schon wegen seines Schadens.</li>
-  <li><strong>Supports:</strong> Feeding Frenzy II und Rapid Attacks II. Für Feeding Frenzy II einen Attribut-Punkt von Dexterity auf Intelligence umstellen.</li></ol>
-  <h3 class="stage">Spirit nach Ignagduk</h3>${list(["Silverfist mit Hulking Minions: etwa 37 von 105.", "Diretusk Boar: etwa 24.", "Es bleiben etwa 44. Raging Spirits (38) passen also auch noch dazu."])}
-  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Mitte Akt 4 mit Bär, Silverfist, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
+  <h2>Jetzt: Supports für deine Minions</h2>
+  <h3 class="stage">Zuerst Attribute umstellen</h3><p>Jeder Support braucht 5 Punkte seines Attributs. Dir fehlen gerade 2 Intelligence, du hast aber 16 Dexterity übrig.</p>
+  ${list(["2 Attribut-Punkte von Dexterity auf Intelligence, 1 von Dexterity auf Strength. Danach hast du 37 Strength, 75 Dexterity, 63 Intelligence.", "Lightning Spear mit seinen Supports herausnehmen. Du nutzt ihn nicht, und er kostet Strength.", "Fire Mastery aus Solar Orb herausnehmen, das spart 5 Intelligence."])}
+  <h3 class="stage">Bär</h3><p>Minion Mastery und Hulking Minions bleiben drin. Dazu in dieser Reihenfolge:</p><ol class="way">
+  <li><strong>Feeding Frenzy II:</strong> 35 % more Damage.</li><li><strong>Pure Brutality:</strong> 30 % more Physical Damage.</li><li><strong>Rapid Attacks II:</strong> 20 % Attack Speed.</li></ol>
+  <h3 class="stage">Diretusk Boar</h3><p>Feeding Frenzy II und Rapid Attacks II bleiben drin. Dazu:</p><ol class="way">
+  <li><strong>Pure Brutality.</strong> Hat dein Boar einen Modifier mit extra Fire, Cold, Lightning oder Chaos Damage, nimm stattdessen Heavy Swing.</li><li><strong>Heavy Swing</strong> (ab 45 Strength): 35 % more Physical Damage, etwas langsamer.</li><li><strong>Minion Mastery</strong> (ab 65 Intelligence).</li></ol>
+  <p>Kein Hulking Minions beim Boar, dafür reicht dein Spirit nicht.</p>
+  <h3 class="stage">Raging Spirits</h3><ol class="way">
+  <li><strong>Feeding Frenzy II.</strong> Gegner greifen die Spirits nicht direkt an, der Nachteil stört also kaum.</li><li><strong>Rapid Attacks II.</strong></li><li><strong>Fire Attunement</strong> (ab 40 Strength): 25 % extra Fire Damage.</li><li><strong>Elemental Armament II</strong> (ab 50 Strength): 25 % more Elemental Damage.</li><li><strong>Upwelling II,</strong> aber erst mit Enfolding Dawn, sonst Minion Mastery.</li></ol>
+  <p>Kein Pure Brutality: Die Spirits machen vor allem Fire Damage. Sie erscheinen bei Incinerate und Solar Orb, nicht bei Radiance. Mit 63 Intelligence kannst du den Gem bis Level 9 nutzen.</p>
+  <h3 class="stage">Spirit</h3>${list(["Silverfist etwa 37, Boar etwa 24, Raging Spirits 38. Von 105 bleiben etwa 6.", "Enfolding Dawn (Body Armour, fast nichts) gibt 100 Spirit und 10 bis 20 % auf alle Elemental Resistances. Du verlierst The Wanderer mit Life und Experience-Bonus.", "Damit passt Upwelling II in Raging Spirits (+30 Spirit Kosten): 50 % increased Damage für alle deine Minions, solange dein Mana nicht voll ist."])}
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 46 mit Bär, Silverfist, Diretusk Boar, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
   <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
@@ -120,31 +121,29 @@ function huntress() {
   <li><strong>Großer Angriff?</strong> Loslassen, ausweichen, wieder ran. Der Boss brennt so lange weiter.</li>
   <li><strong>Ab Level 22</strong> vor dem Incinerate noch Elemental Weakness auf den Boss legen (braucht 41 Intelligence).</li></ol>
   <p><strong>Nicht auf den Speer wechseln.</strong> The Searing Touch verdoppelt fast die Wirkung deiner Ignites. Mit Skysliver in der Hand ist dieser Bonus weg.</p>
-  <h2>Skills und Supports</h2>${list(["Radiance (5 Plätze): Scouring Flame, Ignite III, Fire Mastery, Fire Attunement, Swift Affliction II.", "Candlemaker's Incinerate (5 Plätze): Searing Flame III, Fire Mastery, Burgeon II, Swift Affliction II, Ignite III. Fertig.", "Frost Bomb: Potent Exposure.", "Raging Spirits: kostet mit Trusted Kinship 38 Spirit. Wieder anschalten nach Ignagduk."])}
+  <h2>Skills und Supports</h2>${list(["Radiance (5 Plätze): Scouring Flame, Ignite III, Fire Mastery, Fire Attunement, Swift Affliction II.", "Candlemaker's Incinerate (5 Plätze): Searing Flame III, Fire Mastery, Burgeon II, Swift Affliction II, Ignite III. Fertig.", "Frost Bomb: Potent Exposure.", "Bär, Boar und Raging Spirits: siehe ganz oben."])}
   <p><strong>Nicht in Radiance:</strong> Embitter macht aus deinem extra Fire Damage Cold Damage, dein Ignite wird schwächer. Freeze bringt nichts, weil Radiance nur Ignite auslöst.</p>
   <h2>Ignite oder Flammability?</h2>${list(["Ignite Magnitude: wie stark der Gegner brennt. Das willst du.", "Flammability Magnitude: wie leicht ein Hit den Gegner anzündet. Radiance und Incinerate zünden von selbst an, dafür brauchst du sie nicht."])}
-  <h2>Passive Tree</h2><p>Schon erledigt: Inspiring Ally, Easy Going und beide Jewel Sockets.</p>
+  <h2>Passive Tree</h2><p>Schon erledigt: Inspiring Ally, Easy Going, Trusted Kinship, Nature's Bite und beide Jewel Sockets.</p>
   <h3 class="stage">Reihenfolge für freie Punkte</h3><ol class="way">
-  <li><strong>Trusted Kinship (1 Punkt).</strong> Für das zweite Beast. Macht alle Companions deutlich billiger.</li>
   <li><strong>Damage und Companion Damage (1 Punkt).</strong> 12 % für die Companions, 10 % für dich.</li>
-  <li><strong>Nature's Bite (5 Punkte).</strong> Zusammen 40 % increased Elemental Damage, vom selben Attribut-Punkt aus wie Inspiring Ally.</li>
+  <li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte auf dem Weg: 2 mal Strength, 1 mal Intelligence, genau das brauchen deine Supports. Dann 4 Punkte mit je 12 % Companion Damage.</li>
   <li><strong>Fast Acting Toxins (9 Punkte).</strong> Deine Ignites wirken 22 % schneller und 10 % stärker. Der Name täuscht, das gilt für alle Damaging Ailments.</li>
-  <li><strong>Companion-Punkte daneben (5 Punkte).</strong> Mit Inspiring Ally zählen auch sie für dich.</li>
   <li><strong>Stopping Power (10 Punkte).</strong> Noch schnellere Ignites, weiter links im Tree. Eher für die Maps.</li></ol>
   <p><strong>Auslassen:</strong> Flammability Magnitude und Fire Penetration. Penetration hilft nur Hits, nicht deinem Ignite.</p>
   <h2>Deine 2 Jewel Sockets</h2><p>Einer liegt direkt neben Harness the Elements (1 Punkt), der andere direkt hinter Easy Going (1 Punkt). In beide kommt am besten ein Emerald.</p>
   ${list(["Companions deal 12 bis 18 % increased Damage: zählt mit Inspiring Ally auch für dich.", "8 bis 12 % increased Magnitude of Ailments you inflict: stärkerer Ignite.", "Damaging Ailments deal damage 4 bis 6 % faster: schnellerer Ignite.", "Ersatz für einen der beiden ersten Werte: 8 bis 12 % increased Elemental Damage."])}
   <p><strong>Ohne Inspiring Ally</strong> nimm einen Sapphire mit Ignite Magnitude, Magnitude of Ailments und Damaging Ailments faster.</p>
   <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
-  <h2>Günstige Damage-Items</h2>${list(["Enfolding Dawn statt The Wanderer (fast nichts): +100 Spirit. Du verlierst den Experience-Bonus, für zwei Beasts brauchst du es noch nicht."])}
+  <h2>Günstige Items</h2>${list(["Enfolding Dawn statt The Wanderer: siehe Spirit ganz oben.", "Solerai's Radiance statt Midnight Braid (Belt, ab Level 45, etwa 0,06 Div): 10 bis 20 % Light Radius und 30 bis 50 % Fire Resistance. Du verlierst dabei 10 bis 15 % auf alle Elemental Resistances."])}
   <h2>Deine Begleiter</h2><ol class="way">
   <li><strong>Jetzt:</strong> Bär, Mighty Silverfist und Diretusk Boar. Der Bär zählt nicht zum Companion-Limit.</li>
   <li><strong>Nur ein gezähmter Boss</strong> kann aktiv sein. Neben Silverfist muss es also ein Rare Beast sein.</li>
   <li><strong>Ab Level 52:</strong> Yriel's Fostering (Body Armour, fast nichts) erlaubt zwei Companions ohne Trusted Kinship.</li></ol>
-  <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -8 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
-  <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 6 und steigt mit deinem Charakter, bis höchstens Level 17.", "Ab Level 45: Solerai's Radiance (Belt, etwa 0,05 Div) für mehr Light Radius und schnellere Ignites auf Blinded Gegnern.", "Spätestens in Tier-15-Maps: Umbau auf einen richtigen Minion-Build. Radiant Grief bringt dich nur schnell dorthin."])}
+  <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -28 %, Lightning bei -9 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
+  <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 12 und steigt mit deinem Charakter, bis höchstens Level 17.", "Dritte Trial: Spirit (+10) und Idolatry. Idolatry lohnt sich nur mit Idols in deinen Sockets. The Mórrigan's Balance bringt mit deinem Staff nichts, weil er keinen Weapon Damage hat.", "Spätestens in Tier-15-Maps: Umbau auf einen richtigen Minion-Build. Radiant Grief bringt dich nur schnell dorthin."])}
   ${areaTasks("huntress")}
-  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/lvjb950j" target="_blank" rel="noopener">Dein PoB</a></p>
+  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/i6jl9z0j" target="_blank" rel="noopener">Dein PoB</a></p>
   <h1>Alternative: Speer</h1><p>Falls du doch wieder werfen willst: der bisherige Plan mit Speer und Buckler. Deine Begleiter kommen nach und nach dazu.</p><h2>Die Leitlinie</h2><ol class="way">
   <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
   <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
