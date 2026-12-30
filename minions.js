@@ -5,7 +5,7 @@ const M_STATE = { keep: ["Behalten", "#e2b04a"], out: ["Zurücknehmen", "#ff6b5c
 const M_WHY = [
   "+25 Dexterity. Du hast danach noch 130 und brauchst höchstens 126.",
   "Companions deal 12% increased Damage. Ein kleiner Punkt neben Lifelong Friend, bitte im Tree zeigen lassen.",
-  "2 mal Strength auf Intelligence. Skeletal Cleric auf Level 11 braucht 74 Intelligence, du hättest sonst 68.",
+  "2 mal Strength auf Intelligence. Wolf Pack auf Level 17 braucht 70 Intelligence, du hättest sonst 68.",
   "Je Punkt: 10% increased Armour, Evasion and Energy Shield und mehr Life für die Begleiter. Zusammen etwa 7 % mehr Effective Hit Pool.",
   "Mehr Damage und Schutz: Sturdy Ally, Captivating Companionship und die Punkte dorthin.",
 ];
@@ -53,7 +53,7 @@ function minions() {
   <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="auras">Auren</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage der Begleiter pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num">145.000</td><td class="num">5.800</td></tr>
-  <tr><td>1. Gems und Tree, mit Skeletal Cleric und Wolf Pack</td><td class="num gain">439.000</td><td class="num">5.100</td></tr>
+  <tr><td>1. Gems und Tree, mit Skeletal Sniper und Wolf Pack</td><td class="num gain">439.000</td><td class="num">5.100</td></tr>
   <tr><td>2. Crag Leaper und Feral Primate</td><td class="num gain">575.000</td><td class="num">5.100</td></tr>
   <tr><td>3. 20 % Quality auf alle Beast-Gems, dazu die Bloodthief Wasp</td><td class="num gain">626.000</td><td class="num">5.100</td></tr>
   <tr><td>4. Zweiter Ring mit Minion Damage, Runes in Body Armour und Gloves</td><td class="num gain">721.000</td><td class="num gain">8.000</td></tr>
@@ -64,7 +64,7 @@ function minions() {
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Effective Hit Pool heißt: so viel Damage hältst du im Schnitt aus. Items, die du noch nicht hast, sind Beispiele. Annahme: The Fallen Formation und The Mórrigan's Balance zählen im Spiel beide. Wolf Pack ist mit 6 Wölfen gerechnet, der Azmerian Wolf mit 5 Supports.</p>
   <h2 id="next">So geht es weiter</h2><ol class="way">
   <li><strong>Gems umstellen (heute, etwa 1,5 Div).</strong> Die Liste steht direkt hier drunter. Discipline ausschalten, du brauchst den Spirit für die Beasts.</li>
-  <li><strong>Tree:</strong> Der Punkt ist getauscht. Jetzt noch 2 Attribut-Punkte von Strength auf Intelligence. Das Intelligence brauchst du für den Cleric.</li>
+  <li><strong>Tree:</strong> Der Punkt ist getauscht. Jetzt noch 2 Attribut-Punkte von Strength auf Intelligence. Das Intelligence brauchst du für Wolf Pack auf Level 17.</li>
   <li><strong>Crag Leaper und Feral Primate zähmen.</strong> Dein Spirit reicht für beide, auch mit Wolf Pack.</li>
   <li><strong>Alle Beast-Gems auf 20 % Quality, dann die Bloodthief Wasp zähmen.</strong> Lass in der Wasp erst einmal Heavy Swing und Minion Mastery weg: Für alle Supports brauchst du 80 Strength und 80 Intelligence, du hast 79 und 78. Danach bleiben etwa 19 Spirit frei.</li>
   <li><strong>Resistances: erledigt.</strong> Fire, Cold und Lightning stehen bei 75 %.</li>
@@ -96,7 +96,7 @@ function minions() {
   <tr><td>−1 Level oder −1 Socket</td><td>Weg damit, neuen Gem nehmen.</td></tr></table></div>
   <ul class="plain"><li><strong>Bei Beasts: den Tame Beast Gem corrupten, bevor du zähmst.</strong> Geht es schief, verlierst du nur den Gem und nicht dein Beast. Das +1 soll beim Zähmen erhalten bleiben, das steht so in einem älteren Patch. Prüf es beim ersten Beast.</li>
   <li><strong>Silverfist und Boar, die du jetzt hast, nicht corrupten.</strong> Bau dir nebenbei neue Gems und zähm neu, sobald einer +1 hat.</li>
-  <li><strong>Nicht nötig:</strong> Pain Offering, Skeletal Cleric und Sniper's Mark. Bär und Azmerian Wolf sind keine eigenen Gems.</li>
+  <li><strong>Nicht nötig:</strong> Pain Offering, Skeletal Sniper und Sniper's Mark. Bär und Azmerian Wolf sind keine eigenen Gems.</li>
   <li><strong>Wie viel bringt es?</strong> +1 auf allen sechs Gems sind etwa 5 % mehr Damage. Die Chance auf +1 liegt nach Schätzungen aus der Community bei etwa 1 zu 8, ein Versuch kostet rund 0,33 Div. Corrupte also jeden neuen Gem einmal. Ganze Serien lohnen sich erst, wenn Ring und Jewels da sind.</li></ul>
   <h2 id="tree">Der Tree</h2><p>Bond of the Viper hast du schon genommen, sehr gut. Es fehlt nur noch <strong>ein Tausch</strong>, dazu 2 Attribut-Punkte.</p>
   <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
