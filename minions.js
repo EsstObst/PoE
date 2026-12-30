@@ -1,7 +1,7 @@
 "use strict";
 // Seite "Minion-Umbau" mit zoombarem Passive Tree. Daten: tree-minions.js, Haken: Aufgabe "huntress-mb-tree2".
 const M_TASK = "huntress-mb-tree2";
-const M_STATE = { keep: ["Behalten", "#e2b04a"], out: ["Zurücknehmen", "#ff6b5c"], new: ["Neu nehmen", "#6fe08a"], attr: ["Attribut umstellen", "#7cc4ff"], later: ["Bis Level 78", "#c79bff"], start: ["Start", "#f0e6cb"] };
+const M_STATE = { keep: ["Behalten", "#e2b04a"], out: ["Zurücknehmen", "#ff6b5c"], new: ["Neu nehmen", "#6fe08a"], attr: ["Attribut umstellen", "#7cc4ff"], later: ["Später", "#c79bff"], start: ["Start", "#f0e6cb"] };
 const M_WHY = [
   "Du hast zwei Wege vom Start in die Mitte. Der kurze Weg über die Attribut-Punkte reicht. Diese 10 Punkte kannst du sofort zurücknehmen, nichts anderes hängt daran.",
   "Hilft nur deinem Feuer. Von den Enden her anfangen. Erst zurücknehmen, wenn die neuen Items da sind.",
@@ -54,46 +54,46 @@ function mStepRow([kind, name, count], i) {
     <div class="row"><button class="btn" data-mstep="${i}">${mStep === i ? "Alles zeigen" : "Im Tree zeigen"}</button>${kind === "new" ? `<button class="btn" data-mcopy="${esc(name.split(",")[0])}">Suchwort kopieren</button>` : ""}</div></div></li>`;
 }
 function minions() {
-  const gear = (n, img, price, why) => `<li><img src="img/uniques/${img}.png" alt=""><div><strong>${n}</strong><br>${why}</div><span class="num dim">${price}</span></li>`;
+  const gear = (n, img, price, why, key, want, skip) => `<li><img src="img/uniques/${img}.png" alt=""><div><strong>${n}</strong><br>${why}<br><strong>Darauf achten:</strong> ${want}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Mit diesen Werten suchen</a></div><span class="num dim">${price}</span></li>`;
   const gem = (n, s) => `<tr><td><strong>${n}</strong></td><td>${s}</td></tr>`;
   const shop = (n, key, why) => `<li><strong>${n}</strong><br>${why}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
   const beast = (n, where, dps, when) => `<tr><td><strong>${n}</strong></td><td>${where}</td><td class="num">${dps}</td><td>${when}</td></tr>`;
-  return `<h1>Minion-Umbau</h1><p>Dein Weg: <strong>jetzt das Boss-Rudel, ab Level 78 der Zoo.</strong> Deine Begleiter kämpfen, du läufst, weichst aus und drückst zwei Knöpfe.</p>
-  <p class="row"><a class="btn" href="#minions" data-mgo="phase1">Phase 1: jetzt</a><a class="btn" href="#minions" data-mgo="phase2">Phase 2: Zoo ab Level 78</a></p>
+  return `<h1>Minion-Umbau</h1><p>Dein Weg: <strong>direkt in den Zoo.</strong> Sylvan's Effigy geht ab Level 62, du kannst sie also schon tragen. Deine Begleiter kämpfen, du läufst, weichst aus und drückst zwei Knöpfe.</p>
+  <p class="row"><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
   <h2>Was der Umbau bringt</h2><div class="scroll"><table><tr><th>Stufe</th><th class="num">Damage der Begleiter pro Sekunde</th></tr>
   <tr><td>Jetzt (dazu etwa 9.000 von Radiance)</td><td class="num">6.500</td></tr>
-  <tr><td>Dein jetziger Tree mit neuen Items und Gems</td><td class="num gain">134.000</td></tr>
-  <tr><td>Dazu 10 Punkte im Tree getauscht (Schritt 1 unten)</td><td class="num gain">179.000</td></tr>
-  <tr><td>Dazu der fertige Tree</td><td class="num gain">192.000</td></tr>
-  <tr><td>Dazu Evergrasping Ring und 2 Rare Jewels</td><td class="num gain">247.000</td></tr>
-  <tr><td>Dazu Amulet mit +3 Minion Skills und Megalomaniac</td><td class="num gain">360.000</td></tr>
-  <tr><td>Dazu Sceptre mit +4 Minion Skills und 75 % Damage</td><td class="num gain">405.000</td></tr>
-  <tr><td>Dazu The Fallen Formation</td><td class="num gain">452.000</td></tr>
-  <tr><td>Level 78 mit allem, Zoo statt Boss-Rudel (562.000)</td><td class="num gain">703.000</td></tr></table></div>
-  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Die Rares sind Beispiele. Am Anfang ist ein Sceptre mit +3 Minion Skills und 60 % Damage angenommen.</p>
-  <h2 id="phase1">Phase 1: jetzt umbauen</h2><ol class="way">
+  <tr><td>Neue Items mit Sylvan's Effigy und neue Gems, Tree wie jetzt</td><td class="num gain">129.000</td></tr>
+  <tr><td>Dazu 10 Punkte im Tree getauscht (Schritt 1 unten)</td><td class="num gain">174.000</td></tr>
+  <tr><td>Dazu Crag Leaper und Feral Primate</td><td class="num gain">247.000</td></tr>
+  <tr><td>Dazu der fertige Tree</td><td class="num gain">265.000</td></tr>
+  <tr><td>Dazu Evergrasping Ring und 2 Rare Jewels</td><td class="num gain">340.000</td></tr>
+  <tr><td>Dazu Amulet mit +3 Minion Skills und Megalomaniac</td><td class="num gain">489.000</td></tr>
+  <tr><td>Dazu The Fallen Formation</td><td class="num gain">560.000</td></tr>
+  <tr><td>Level 78 mit höheren Gem-Leveln</td><td class="num gain">703.000</td></tr></table></div>
+  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Die Rares sind Beispiele. Sniper's Mark und Pain Offering sind eingerechnet.</p>
+  <h2>So baust du um</h2><ol class="way">
   <li><strong>Sofort:</strong> den doppelten Weg im Tree zurücknehmen und die 10 Punkte in Bond of the Mamba (5), Bond of the Viper (1), Bond of the Wolf (3) und Sic 'Em (1) stecken. Das bringt fast alles, der Rest vom Tree eilt nicht.</li>
   <li><strong>Items kaufen</strong> (Liste unten) und in die Stash legen.</li>
   <li><strong>Rest vom Tree umbauen,</strong> dann Gems tauschen, dann Items anziehen.</li>
+  <li><strong>Crag Leaper und Feral Primate zähmen.</strong> Bis dahin läuft es mit Bär, Silverfist, Boar und dem Wolf.</li>
   <li><strong>Ein paar leichte Maps testen</strong> und den neuen PoB-Link schicken.</li></ol>
   <h2>Der Tree</h2><p>Stand: dein Tree mit 89 Punkten. 32 raus, 32 neu, 57 bleiben. Prüf im Spiel vor dem Bestätigen, wie viel Gold das kostet.</p>
   <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
   <div id="mcanvas">${mTree()}</div><div class="row"><button class="btn" data-mzoom="0.7" aria-label="Näher">+</button><button class="btn" data-mzoom="1.4" aria-label="Weiter weg">−</button><button class="btn" data-mzoom="home">Ganzer Plan</button></div><div id="minfo">${mInfo()}</div></div>
   <ol class="msteps">${MINION_TREE.steps.map(mStepRow).join("")}</ol></div>
   <p>So findest du es im Spiel: Suchwort kopieren, im Passive Tree in das Suchfeld einfügen. Die passenden Punkte leuchten dann auf.</p>
-  <h2>Einkaufsliste</h2><ol class="nodes gear">
-  ${gear("Marohi Erqi", "marohi-erqi", "0,15 Div", "Weapon, ab Level 60. Du schlägst damit nicht, die Begleiter bekommen 60 % vom Damage. Die niedrige Attack Speed ist egal. 2 Greater Iron Runes hinein. Achte auf möglichst viel Physical Damage.")}
-  ${gear("Treefingers", "treefingers", "0,12 Div", "Gloves. Damit trägst du die Waffe in einer Hand, ohne die nötige Strength.")}
-  ${gear("Evergrasping Ring", "evergrasping-ring", "unter 0,01 Div", "Begleiter bekommen 15 bis 25 % Extra Chaos Damage. Gegner in deiner Nähe aber auch 6 bis 12 %. Wenn du zu oft stirbst, zuerst diesen Ring tauschen.")}
-  ${gear("Megalomaniac", "megalomaniac", "ab 1 Div", "Jewel. Gute Notables: Warlord Leader, Armed Force, Relentless Fallen, Entropic Incarnation, Bringer of Order. Emboldening Lead nicht, das wirkt nur, wenn du selbst triffst. Zwei davon auf einem Jewel kosten mehr als der Richtpreis.")}
-  ${gear("The Fallen Formation", "the-fallen-formation", "33 bis 43 Div", "Body Armour, der große Kauf zum Schluss. Nur die Version mit „added Attack Damage equal to 10 bis 15 % of your main hand Weapon's damage“ nehmen, die anderen helfen dir nicht.")}</ol>
-  <p class="row">${[["Marohi Erqi", "marohi"], ["Treefingers", "treefingers"], ["Evergrasping Ring", "evergrasping"], ["Megalomaniac", "mega"], ["The Fallen Formation", "fallen"]].map(([n, k]) => `<a class="btn" href="${esc(TRADE[k])}" target="_blank" rel="noopener">${n} suchen</a>`).join("")}</p>
-  <p>The Hammer of Faith geht auch: etwa 5 % weniger Damage, dafür +10 % to all Elemental Resistances. Eine Rare Mace lohnt erst ab etwa 800 Damage pro Schlag im Schnitt.</p>
+  <h2 id="shop">Einkaufsliste</h2><p>Die Links suchen schon mit den Mindestwerten. Keine Treffer oder zu teuer? Dann den Wert im Filter etwas senken.</p><ol class="nodes gear">
+  ${gear("Marohi Erqi", "marohi-erqi", "0,15 Div", "Weapon, ab Level 60. Du schlägst damit nicht, die Begleiter bekommen 60 % vom Damage. 2 Greater Iron Runes hinein.", "marohi", "increased Physical Damage 670 % oder mehr (möglich: 600 bis 700). Zwischen schlechtestem und bestem Wert liegen etwa 8 % Damage.", "Accuracy, Attack Speed, Stun Buildup, Strength Requirement.")}
+  ${gear("Treefingers", "treefingers", "0,12 Div", "Gloves. Damit trägst du die Waffe in einer Hand, ohne die nötige Strength.", "treefingers", "nichts, nimm die billigsten. Giant's Blood und Ignore Strength Requirements sind immer drauf.", "Armour, Attack Damage, Stun Buildup.")}
+  ${gear("Sylvan's Effigy", "sylvans-effigy", "0,07 Div", "Sceptre für die Off Hand, ab Level 62. Erlaubt beliebig viele verschiedene Begleiter und bringt immer einen Azmerian Wolf mit.", "effigy", "Companions deal increased damage to your Marked targets 85 % oder mehr (möglich: 50 bis 100). Danach increased Spirit 60 % oder mehr (möglich: 50 bis 75), das hält Platz für die Begleiter.", "Life Regeneration. Attributes sind nett, kein Muss.")}
+  ${gear("Evergrasping Ring", "evergrasping-ring", "unter 0,01 Div", "Extra Chaos Damage für die Begleiter. Gegner in deiner Nähe bekommen auch etwas. Wenn du zu oft stirbst, zuerst diesen Ring tauschen.", "evergrasping", "Allies Gain Extra Chaos Damage 21 % oder mehr (möglich: 15 bis 25). Enemies Gain Extra Chaos Damage 9 % oder weniger (möglich: 6 bis 12), hier ist weniger besser.", "Cast Speed, Mana.")}
+  ${gear("Megalomaniac", "megalomaniac", "ab 1 Div", "Jewel. Vergibt feste Notables, ohne dass du Punkte ausgibst.", "mega", "zwei von diesen: Warlord Leader (am stärksten), Armed Force, Bringer of Order, Entropic Incarnation, Relentless Fallen. Im Filter „Allocates“ hinzufügen und den Namen wählen, der Link sucht nur das Jewel. Hast du Warlord Leader schon als Anoint, nimm zwei andere.", "Emboldening Lead. Wirkt nur, wenn du selbst triffst.")}
+  ${gear("The Fallen Formation", "the-fallen-formation", "33 bis 43 Div", "Body Armour, der große Kauf zum Schluss.", "fallen", "Allies in your Presence gain added Attack Damage equal to 13 % oder mehr of your main hand Weapon's damage (möglich: 10 bis 15). Ohne diese Zeile nicht kaufen, es gibt drei andere Versionen. Danach viel Strength and Dexterity.", "Cooldown Recovery Rate, Life Regeneration.")}</ol>
+  <p>The Hammer of Faith geht auch (335 % oder mehr increased Physical Damage): etwa 5 % weniger Damage, dafür +10 % to all Elemental Resistances. Eine Rare Mace lohnt erst ab etwa 800 Damage pro Schlag im Schnitt.</p>
   <h3 class="stage">Jewels statt der Emeralds</h3><ul class="plain">
   ${shop("Rare Sapphire", "sapphire", "Minions deal increased Damage, Minions have increased Attack and Cast Speed, gern Minion Critical Damage Bonus. Das beste normale Jewel für dich.")}
   ${shop("Rare Emerald", "jewel", "Companions deal 15 bis 18 % increased Damage, dazu Companion Life. Etwas schwächer, aber haltbarer. Bis du etwas Besseres hast, steck einen deiner alten Emeralds wieder ein.")}</ul>
   <h3 class="stage">Rares</h3><ul class="plain">
-  ${shop("Sceptre (Off Hand)", "sceptre", `"Grants Skill: Skeletal Warrior", +3 to Level of all Minion Skills, Allies in your Presence deal 50 % oder mehr increased Damage.`)}
   ${shop("Helmet", "helmet", "+2 to Level of all Minion Skills, Life, Fire Resistance.")}
   ${shop("Body Armour", "body", "Evasion, 90 oder mehr Life, Fire und Cold Resistance. Bis du eine hast, bleibt Enfolding Dawn an.")}
   ${shop("Amulet statt Beacon of Azis", "amulet", "+3 to Level of all Minion Skills, Life, Resistances. Als Anoint: Warlord Leader. Der größte einzelne Kauf nach der Waffe.")}
@@ -104,34 +104,33 @@ function minions() {
   ${gem("Bär (Wild Protector)", "Feeding Frenzy II, Rapid Attacks II, Brutality II, Hulking Minions")}
   ${gem("Mighty Silverfist", "Feeding Frenzy II, Hulking Minions, Brutality II, Rapid Attacks II, Minion Mastery")}
   ${gem("Diretusk Boar", "Feeding Frenzy II, Brutality II, Rapid Attacks II, Heavy Swing, Minion Mastery")}
-  ${gem("Pain Offering", "Prolonged Duration II. Stärkt deine Begleiter, braucht ein Skelett aus dem Sceptre in der Nähe.")}
-  ${gem("Sniper's Mark", "Auf Bosse und starke Rares.")}</table></div>
+  ${gem("Crag Leaper und Feral Primate", "Feeding Frenzy II, Brutality II, Rapid Attacks II, Heavy Swing, Minion Mastery")}
+  ${gem("Pain Offering", "Prolonged Duration II. Stärkt deine Begleiter, braucht ein Skelett in der Nähe. Bringt etwa ein Drittel mehr Damage.")}
+  ${gem("Skeletal Cleric", "Level 11, 74 Intelligence. Nur als Skelett für Pain Offering, keine Supports nötig.")}
+  ${gem("Sniper's Mark", "Auf Bosse und starke Rares. Sylvan's Effigy gibt den Bonus nur gegen markierte Ziele.")}</table></div>
   <ul class="plain"><li><strong>Pure Brutality raus, Brutality II rein.</strong> Mit dem neuen Tree machen die Begleiter auch Cold und Chaos Damage. Pure Brutality würde das wegwerfen.</li>
   <li>Silverfist und Boar stehen auf Level 11. Mit Level 70 und 113 Dexterity geht Level 15.</li>
   <li>Raus: Raging Spirits, Solar Orb, Frost Bomb, Elemental Weakness.</li></ul>
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag wäre nur etwa 2 % vom Gesamtschaden.</li></ol>
-  <h2 id="phase2">Phase 2: der Zoo ab Level 78</h2><p>Sylvan's Effigy erlaubt beliebig viele verschiedene Begleiter und bringt einen eigenen Wolf mit. Dafür verlierst du die Minion Skills vom alten Sceptre. Der Zoo lohnt sich deshalb erst mit allen Begleitern zusammen.</p>
-  <h3 class="stage">Deine Begleiter</h3><div class="scroll"><table><tr><th>Begleiter</th><th>Wo zähmen</th><th class="num">Damage</th><th>Wann</th></tr>
+  <h2 id="zoo">Der Zoo</h2><p>Mit Bär, Silverfist, Boar und dem Wolf ist Sylvan's Effigy etwa so stark wie ein gutes Rare Sceptre. Jedes weitere Beast ist reiner Gewinn.</p>
+  <h3 class="stage">Deine Begleiter auf Level 78</h3><div class="scroll"><table><tr><th>Begleiter</th><th>Wo zähmen</th><th class="num">Damage</th><th>Wann</th></tr>
   ${beast("Bär", "Ascendancy", "152.000", "hast du")}
   ${beast("Mighty Silverfist", "Jungle Ruins", "118.000", "hast du")}
   ${beast("Diretusk Boar", "Infested Barrens, Maps: Steppe, Sump", "147.000", "hast du")}
-  ${beast("Crag Leaper", "Vastiri Outskirts (Akt 2), Maps", "118.000", "schon jetzt möglich")}
-  ${beast("Feral Primate", "Jungle Ruins (Akt 3), Maps", "108.000", "schon jetzt möglich")}
-  ${beast("Azmerian Wolf", "steckt in Sylvan's Effigy", "61.000", "Level 78")}</table></div>
+  ${beast("Crag Leaper", "Vastiri Outskirts (Akt 2), Maps", "118.000", "als Nächstes zähmen")}
+  ${beast("Feral Primate", "Jungle Ruins (Akt 3), Maps", "108.000", "als Nächstes zähmen")}
+  ${beast("Azmerian Wolf", "steckt in Sylvan's Effigy", "61.000", "mit dem Sceptre")}</table></div>
   <ul class="plain"><li>Nur Rare Beasts lassen sich zähmen. Gut sind Hasted, extra Crits und Extra Damage. Ein Beast behält bis zu vier Modifier.</li>
-  <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Mit diesem Plan bleiben etwa 23 Spirit frei.</li>
+  <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Auf Level 70 bleiben etwa 14 bis 22 Spirit frei</li>
   <li><strong>Zekoa brauchst du nicht.</strong> Er macht in Path of Building genauso viel Damage wie Silverfist.</li></ul>
-  <h3 class="stage">Umstellen auf Level 78</h3><ol class="way">
-  <li><strong>Sylvan's Effigy</strong> statt des alten Sceptres (ca. 0,07 Div).</li>
+  <h3 class="stage">Was auf Level 78 dazukommt</h3><ol class="way">
   <li><strong>3 lila Punkte im Tree,</strong> du bekommst sie beim Leveln bis 78.</li>
   <li><strong>Companion-Gems auf Level 18</strong> (137 Dexterity).</li>
-  <li><strong>Crag Leaper und Feral Primate:</strong> Feeding Frenzy II, Brutality II, Rapid Attacks II, Heavy Swing, Minion Mastery.</li>
-  <li><strong>Skeletal Cleric</strong> auf Level 13 dazu (92 Intelligence). Pain Offering braucht ein Skelett, und das neue Sceptre bringt keins mehr mit.</li>
-  <li><strong>Sniper's Mark immer nutzen.</strong> Deine Begleiter machen 50 bis 100 % increased Damage gegen das markierte Ziel.</li></ol>
-  <p class="row"><a class="btn" href="${esc(TRADE.effigy)}" target="_blank" rel="noopener">Sylvan's Effigy suchen</a><button class="btn main" data-mpob="zoo">PoB-Code vom Zoo kopieren</button></p>
+  <li><strong>Skeletal Cleric</strong> auf Level 13 (92 Intelligence).</li></ol>
+  <p class="row"><button class="btn" data-mpob="zoo">PoB-Code Level 78 kopieren</button></p>
   <p><strong>Vierte Trial:</strong> Spirit und danach Idolatry. Idolatry erst, wenn Idols statt Runes in deinen Sockets stecken, sonst verlierst du Resistances.</p>
   <h2>Ganzen Build ansehen</h2><p>Der Guide-Planer zeigt einen sehr ähnlichen Build für Level 62, 75, 88 und 96, aber ohne den Zoo. Oben im Planer wechselst du die Stufe. Den eigenen Plan kannst du in Path of Building importieren (Import/Export Build). Die Rares darin sind Platzhalter.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code vom Boss-Rudel kopieren</button><button class="btn" data-mpob="max">PoB-Code Vollausbau kopieren</button><a class="btn" href="https://maxroll.gg/poe2/planner/b6eggj08" target="_blank" rel="noopener">Planer Level 62 bis 96</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide (1.0)</a></p>
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code Zoo Level 70 kopieren</button><button class="btn" data-mpob="max">PoB-Code Vollausbau kopieren</button><a class="btn" href="https://maxroll.gg/poe2/planner/b6eggj08" target="_blank" rel="noopener">Planer Level 62 bis 96</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide (1.0)</a></p>
   <h2>Aufgaben</h2>${DATA.tasks.filter(t => t.link === "minions" && t.id !== M_TASK && t.id !== "huntress-mb-tree").map(taskHtml).join("")}`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
