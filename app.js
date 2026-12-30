@@ -100,18 +100,24 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <h2>Jetzt: mehr aushalten</h2><p>Du hast wenig Life und negative Cold und Lightning Resistance. Jeder Akt zieht dir weitere 10 % ab. Items helfen dir hier viel mehr als Passive-Punkte.</p>
-  <h3 class="stage">Items, in dieser Reihenfolge</h3><ol class="way">
-  <li><strong>Belt: Byrnabas</strong> statt Midnight Braid (etwa 0,12 Div). 30 bis 39 % Cold und 30 bis 40 % Lightning Resistance, Cannot be Shocked, Cannot be Chilled.</li>
-  <li><strong>Ring:</strong> den Cracklecreep ohne Intelligence gegen einen Rare Ring tauschen. Filter: maximum Life ab 50, Cold Resistance ab 25, Lightning Resistance ab 20.</li>
-  <li><strong>Body Armour:</strong> The Wanderer gegen eine Rare Body Armour tauschen. Filter: maximum Life ab 100, dazu Fire, Cold und Lightning Resistance, so viel du günstig bekommst. Requires Dexterity höchstens 75.</li></ol>
-  <p>Radiant Grief, Candlemaker, The Searing Touch und Beacon of Azis bleiben. Sie tragen deinen Damage.</p>
-  <h3 class="stage">Support</h3><p><strong>Loyalty</strong> (Uncut Support Level 2) in den Boar: 10 % vom Schaden jedes Treffers gehen auf ihn statt auf dich. Braucht 65 Intelligence, die bekommst du auf dem Weg unten.</p>
-  <h3 class="stage">Passive-Punkte bis zu den Maps</h3><ol class="way">
-  <li><strong>Lucidity (6 Punkte).</strong> 3 Attribut-Punkte (1 mal Intelligence, 2 mal Strength), 2 mal Damage from Mana, dann Lucidity. Zusammen gehen 16 % vom Schaden zuerst auf dein Mana, dazu gibt es 15 Intelligence.</li>
-  <li><strong>Damage und Companion Damage (1 Punkt).</strong></li><li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte, dann 4 mal 12 % Companion Damage.</li></ol>
-  <h3 class="stage">Beim Boss</h3><p>Incinerate hält dich an einer Stelle fest. Setz Solar Orb und Frost Bomb, lass die Beasts kämpfen und halte Incinerate nur direkt nach seinem großen Angriff.</p>
-  <h2>Wann du wieder etwas ändern musst</h2><p><strong>Nächster Check: Ende der Kampagne, vor deiner ersten Map.</strong> Schick dann deinen PoB-Link. Bis dahin einfach spielen.</p>
+  <h2>Jetzt: Lumerius, der Boss von Akt 5</h2><p>In Phase 1 trifft er vor allem mit Physical Damage, in Phase 2 mit Lightning und Fire. Fire Resistance hast du genug. Dir fehlen Lightning Resistance und Life.</p>
+  <h3 class="stage">1. Runes, zusammen etwa 10 Exalted</h3><ol class="way">
+  <li><strong>Enfolding Dawn (Body Armour):</strong> 2 Sockets mit Artificer's Orbs, dann 2 mal Greater Storm Rune. Zusammen 36 % Lightning Resistance.</li>
+  <li><strong>Candlemaker (Gloves):</strong> 1 Socket, dann Greater Body Rune für 75 maximum Life.</li></ol>
+  <h3 class="stage">2. Zwei Rare Items</h3><ol class="way">
+  <li><strong>Ring</strong> statt des Cracklecreep ohne Intelligence. Filter: maximum Life ab 50, Lightning Resistance ab 25, Cold Resistance ab 20.</li>
+  <li><strong>Boots</strong> statt Seven-League Step, denn die haben nur Movement Speed. Filter: Movement Speed ab 25, maximum Life ab 80, Lightning Resistance ab 15, Cold Resistance ab 25. In den Socket kommt noch eine Greater Body Rune.</li></ol>
+  <p>Alles andere bleibt. Enfolding Dawn nicht mehr tauschen: Ohne die 100 Spirit gehen deine Begleiter aus. Midnight Braid passt gut zu Lucidity, weil er dir Mana zurückgibt.</p>
+  <h3 class="stage">3. Passive Tree: 3 Punkte umsetzen</h3><p>Nimm die beiden Punkte mit 16 Evasion (oben am Start) und Presence Area and Companion Area zurück. Setz sie in 2 mal Damage from Mana und Lucidity. Den Weg dorthin hast du schon. 16 % vom Schaden gehen dann zuerst auf dein Mana.</p>
+  <h3 class="stage">4. Gems und Flasks</h3>${list(["Alchemist's Boon (Spirit Gem, 38 Spirit, du hast 52 frei): füllt deine Flasks ständig auf, in Phase 2 besonders wichtig.", "Boar: Minion Mastery gegen Loyalty tauschen. 10 % vom Schaden jedes Treffers gehen auf ihn statt auf dich.", "Life Flask: eine Transcendent Life Flask (ab Level 50) kaufen.", "Thawing Charm gegen einen Dousing Charm (gegen Ignite) tauschen. Den Grounding Charm behalten."])}
+  <h3 class="stage">5. Belohnungen aus Akt 5 nachholen</h3>${list(["The Cisterns: 5 % maximum Life. Du warst dort, also prüfen: Die Roach Nests am Wasserrad müssen weg sein, dann mit Elwynian im Hideaway reden und das Vial trinken.", "Den of Pleasure (über Fallen Estates oder The Undercroft): Armando gibt 2 Weapon Set Passive Points. Laut Log warst du noch nicht dort.", "Blighted Crypt (über The Hallowed Tombs): 40 Spirit. Laut Log warst du noch nicht dort. Für Lumerius nicht nötig, kann danach kommen."])}
+  <h3 class="stage">6. Der Kampf</h3><ol class="way">
+  <li><strong>Phase 1:</strong> vor oder neben ihm bleiben, seine Schläge nach hinten sind stärker. Incinerate nur nach einem großen Schlag halten.</li>
+  <li><strong>Phase 2, Beams:</strong> in den Beam hineinrollen, nicht mit ihm mitlaufen.</li>
+  <li><strong>Ring of Destruction:</strong> Er ist dabei immun. Nur ausweichen, nicht angreifen.</li>
+  <li><strong>"I need time!":</strong> Dein Schutz fällt kurz weg. Aufhören und ausweichen.</li>
+  <li>Flasks in Phase 1 sparen.</li></ol>
+  <h2>Wann du wieder etwas ändern musst</h2><p><strong>Nächster Check: nach Akt 6, vor deiner ersten Map.</strong> Schick dann deinen PoB-Link. Bis dahin einfach spielen.</p>
   ${list(["Nebenbei: freie Passive-Punkte nach der Liste unten setzen und die Gems von Silverfist und Boar hochleveln, wenn es geht.", "Früher melden, wenn du mehrmals am selben Schaden stirbst oder Bosse plötzlich zäh werden.", "Der große Umbau auf den Minion-Build kommt erst in den Maps, spätestens vor Tier 15."])}
   <h2>Jetzt: Supports für deine Minions</h2>
   <h3 class="stage">Zuerst Attribute umstellen</h3><p>Jeder Support braucht 5 Punkte seines Attributs. Dir fehlen gerade 2 Intelligence, du hast aber 16 Dexterity übrig.</p>
@@ -124,8 +130,8 @@ function huntress() {
   <h3 class="stage">Raging Spirits</h3><ol class="way">
   <li><strong>Feeding Frenzy II.</strong> Gegner greifen die Spirits nicht direkt an, der Nachteil stört also kaum.</li><li><strong>Rapid Attacks II.</strong></li><li><strong>Fire Attunement</strong> (ab 40 Strength): 25 % extra Fire Damage.</li><li><strong>Elemental Armament II</strong> (ab 50 Strength): 25 % more Elemental Damage.</li><li><strong>Minion Mastery</strong> (ab 70 Intelligence).</li></ol>
   <p>Kein Pure Brutality: Die Spirits machen vor allem Fire Damage. Sie erscheinen bei Incinerate und Solar Orb, nicht bei Radiance. Mit 63 Intelligence kannst du den Gem bis Level 9 nutzen.</p>
-  <h3 class="stage">Spirit</h3>${list(["Silverfist etwa 37, Boar etwa 24, Raging Spirits 38. Von 105 bleiben etwa 6.", "Enfolding Dawn (Body Armour, fast nichts) gibt 100 Spirit und 10 bis 20 % auf alle Elemental Resistances. Du verlierst The Wanderer mit Life und Experience-Bonus.", "Mit Enfolding Dawn passt Hulking Minions auch in den Boar. Gegen One-Shots hilft es nicht: Du verlierst etwa so viel durch weniger Life, wie du durch die Resistances gewinnst."])}
-  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 53, Akt 4 geschafft, mit Bär, Silverfist, Diretusk Boar, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
+  <h3 class="stage">Spirit</h3>${list(["Silverfist etwa 37, Boar etwa 24, Raging Spirits 38. Von 105 bleiben etwa 6.", "Mit Enfolding Dawn hast du 205 Spirit. 52 sind frei, davon gehen 38 an Alchemist's Boon."])}
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 58, vor Lumerius, mit Bär, Silverfist, Diretusk Boar, Radiant Grief und Candlemaker. Resistances und Life brauchst du jetzt.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
   <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
@@ -147,7 +153,7 @@ function huntress() {
   ${list(["Companions deal 12 bis 18 % increased Damage: zählt mit Inspiring Ally auch für dich.", "8 bis 12 % increased Magnitude of Ailments you inflict: stärkerer Ignite.", "Damaging Ailments deal damage 4 bis 6 % faster: schnellerer Ignite.", "Ersatz für einen der beiden ersten Werte: 8 bis 12 % increased Elemental Damage."])}
   <p><strong>Ohne Inspiring Ally</strong> nimm einen Sapphire mit Ignite Magnitude, Magnitude of Ailments und Damaging Ailments faster.</p>
   <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
-  <h2>Günstige Items</h2>${list(["Belt, Ring und Body Armour: siehe ganz oben.", "Solerai's Radiance nur, wenn dir Resistances egal sind. Byrnabas ist jetzt besser."])}
+  <h2>Günstige Items</h2>${list(["Runes, Ring und Boots: siehe ganz oben.", "Byrnabas lohnt sich nicht: Er hat nur Cold oder nur Lightning Resistance, nie beides."])}
   <h2>Deine Begleiter</h2><ol class="way">
   <li><strong>Jetzt:</strong> Bär, Mighty Silverfist und Diretusk Boar. Der Bär zählt nicht zum Companion-Limit.</li>
   <li><strong>Nur ein gezähmter Boss</strong> kann aktiv sein. Neben Silverfist muss es also ein Rare Beast sein.</li>
@@ -155,7 +161,7 @@ function huntress() {
   <h2>Resistances</h2><p>Vor Akt 4 waren es -28 % Cold und -9 % Lightning, jetzt vermutlich je 10 % weniger. Ziel vor den Maps: überall mindestens 60 %, dann weiter Richtung 75 %.</p>
   <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 12 und steigt mit deinem Charakter, bis höchstens Level 17.", "Dritte Trial: Spirit (+10) und Idolatry. Idolatry lohnt sich nur mit Idols in deinen Sockets. The Mórrigan's Balance bringt mit deinem Staff nichts, weil er keinen Weapon Damage hat.", "Spätestens in Tier-15-Maps: Umbau auf einen richtigen Minion-Build. Radiant Grief bringt dich nur schnell dorthin."])}
   ${areaTasks("huntress")}
-  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/i6jl9z0j" target="_blank" rel="noopener">Dein PoB</a></p>
+  <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/eyk8xt0j" target="_blank" rel="noopener">Dein PoB</a></p>
   <h1>Alternative: Speer</h1><p>Falls du doch wieder werfen willst: der bisherige Plan mit Speer und Buckler. Deine Begleiter kommen nach und nach dazu.</p><h2>Die Leitlinie</h2><ol class="way">
   <li><strong>Level 1 bis 5.</strong> Explosive Spear in den Gegner werfen und explodieren lassen. Übe an einzelnen Gegnern Parry und danach Disengage.</li>
   <li><strong>Ab Level 6.</strong> Lightning Spear wird dein Skill für Gruppen. Cull The Weak dazu nehmen, das gibt Frenzy Charges für stärkere Würfe.</li>
