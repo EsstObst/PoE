@@ -120,3 +120,7 @@ ol.way{padding-left:26px}ol.way li{margin:10px 0;padding-left:6px;max-width:70ch
 .msteps{list-style:none;padding:0;margin:0}.mstep{display:flex;gap:12px;border-left:5px solid var(--c);padding:8px 10px 10px 14px;margin:0 0 10px}.mstep.on{background:var(--stone)}.mstep.got strong{text-decoration:line-through}
 .mstep .row{margin-top:6px}.mstep .btn{padding:3px 10px;font-size:16px}
 @media(max-width:1080px){.mwrap{grid-template-columns:minmax(0,1fr)}.mview{position:static}#mtree{height:60vh}}
+.gems{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.gem{background:var(--deep);border:1px solid var(--edge);padding:16px 18px}.gem p{margin:8px 0 0}.gem h3+p{margin-top:2px}
+.gem ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}.gem ol li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--stone);counter-increment:s}.gem ol li::before{content:counter(s);color:var(--dim);width:12px}.gem ol li>:last-child{margin-left:auto;white-space:nowrap}
+.gout{color:#ff9d92}
