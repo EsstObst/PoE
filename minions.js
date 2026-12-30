@@ -50,7 +50,7 @@ function minions() {
   const beast = (n, where, dps, when) => `<tr><td><strong>${n}</strong></td><td>${where}</td><td class="num">${dps}</td><td>${when}</td></tr>`;
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
   return `<h1>Minion-Umbau</h1><p>Deine neuen Items sind richtig gut: Amulet, Helmet und Boots bleiben. Du hältst jetzt mehr als dreimal so viel aus wie vorher. Es fehlen noch <strong>der zweite Ring, zwei Sockets in The Fallen Formation und alle drei Jewels</strong>. Der größte Sprung kostet aber fast nichts: die Gems.</p>
-  <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
+  <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="auras">Auren</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage der Begleiter pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num">145.000</td><td class="num">5.800</td></tr>
   <tr><td>1. Gems und Tree, mit Skeletal Cleric und Wolf Pack</td><td class="num gain">439.000</td><td class="num">5.100</td></tr>
@@ -67,7 +67,7 @@ function minions() {
   <li><strong>Tree:</strong> 1 Punkt tauschen, 2 Attribut-Punkte umstellen. Das Intelligence brauchst du für den Cleric.</li>
   <li><strong>Crag Leaper und Feral Primate zähmen.</strong> Dein Spirit reicht für beide, auch mit Wolf Pack.</li>
   <li><strong>Alle Beast-Gems auf 20 % Quality, dann die Bloodthief Wasp zähmen.</strong> Lass in der Wasp erst einmal Heavy Swing und Minion Mastery weg: Für alle Supports brauchst du 80 Strength und 80 Intelligence, du hast 79 und 78. Danach bleiben etwa 19 Spirit frei.</li>
-  <li><strong>Resistances auf 75 % bringen.</strong> Dir fehlen 7 % Fire, 15 % Cold und <strong>56 % Lightning</strong>. The Fallen Formation: 2 Sockets, dann Greater Storm Rune und Greater Desert Rune. Den Rest bringt der zweite Ring: mindestens 38 % Lightning und 15 % Cold.</li>
+  <li><strong>Resistances auf 75 % bringen.</strong> Mit dem neuen Ring sind Fire und Cold voll. Es fehlen nur noch <strong>12 % Lightning</strong>: The Fallen Formation auf 2 Sockets bringen und eine Greater Storm Rune einsetzen.</li>
   <li><strong>Greater Body Rune in die Gloves</strong> statt der Greater Iron Rune: +75 Life.</li>
   <li><strong>Drei Jewels kaufen.</strong> Deine Sockets im Tree sind noch leer.</li>
   <li><strong>Danach Belt oder Diamond,</strong> je nachdem, was du günstiger bekommst.</li></ol>
@@ -121,6 +121,18 @@ function minions() {
   <p><a class="btn" href="${esc(TRADE.ring2)}" target="_blank" rel="noopener">Zweiten Minion-Ring suchen</a></p>
   <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots und Belt. Der Evergrasping Ring bleibt, bis du den Diamond kaufst.</p>
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag wäre nur etwa 2 % vom Gesamtschaden.</li></ol>
+  <h2 id="auras">Welches Beast bekommt welche Aura?</h2><p>Jede Aura brauchst du nur einmal. Eine Aura hilft allen Begleitern in der Nähe, <strong>Hasted</strong> dagegen nur dem Beast selbst.</p>
+  <div class="scroll"><table><tr><th>Beast</th><th>Das willst du</th><th>Auch gut</th></tr>
+  <tr><td>Diretusk Boar</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
+  <tr><td>Feral Primate</td><td><strong>Extra Physical Damage Aura</strong></td><td>Extra Crits, Hasted</td></tr>
+  <tr><td>Crag Leaper</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted. Haste Aura kann er nicht haben.</td></tr>
+  <tr><td>Zekoa</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted, Extra Physical Damage Aura</td></tr>
+  <tr><td>Mighty Silverfist</td><td>nichts zu suchen</td><td>Für Modifier brauchst du Zekoa und Tablets.</td></tr></table></div>
+  <ul class="plain"><li><strong>Was es bringt:</strong> Haste Aura etwa 13 % mehr Damage für alle, Extra Physical Damage Aura etwa 7 %. Extra Crits macht Zekoa rund 55 % stärker, die anderen Beasts gut 20 %.</li>
+  <li><strong>Boar mit Haste Aura:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Begleiter ausschalten, Boar ansehen. Passt der Modifier nicht: Boar leben lassen, Esc, Respawn at Checkpoint.</li>
+  <li><strong>Zekoa:</strong> Boss in Riverside und Rupture. Tablets mit „Unique Monsters have 1 additional Rare Modifier“ geben ihm die Modifier.</li>
+  <li>Mehr Modifier kosten laut Guide mehr Spirit. Ein oder zwei gute reichen.</li></ul>
+  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault.</p>
   <h2 id="zoo">Der Zoo</h2><p>Jedes weitere Beast ist reiner Gewinn, solange dein Spirit reicht.</p>
   <h3 class="stage">Deine Begleiter mit allen Items aus der Liste</h3><div class="scroll"><table><tr><th>Begleiter</th><th>Wo zähmen</th><th class="num">Damage</th><th>Wann</th></tr>
   ${beast("Bär", "Ascendancy", "165.000", "hast du")}
@@ -132,9 +144,9 @@ function minions() {
   ${beast("Wolf Pack (6 Wölfe)", "Uncut Spirit Gem, nicht zähmen", "111.000", "sofort")}
   ${beast("Bloodthief Wasp", "Sandswept Marsh (Akt 3), Maps", "101.000", "mit 20 % Quality auf den Beast-Gems")}
   ${beast("Bramble Ape", "Hunting Grounds (Akt 1), Maps", "107.000", "mit Diamond")}</table></div>
-  <ul class="plain"><li>Nur Rare Beasts lassen sich zähmen. Gut sind Hasted, extra Crits und Extra Damage. Ein Beast behält bis zu vier Modifier.</li>
+  <ul class="plain"><li>Nur Rare Beasts lassen sich zähmen. Welche Modifier gut sind, steht unter <a href="#minions" data-mgo="auras">Auren</a>. Ein Beast behält bis zu vier Modifier.</li>
   <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Genau die gibt dir Quality auf dem Gem. Mit Silverfist, Boar, Crag Leaper, Feral Primate und Wolf Pack bleiben etwa 42 Spirit frei.</li>
-  <li><strong>Zekoa brauchst du nicht.</strong> Er macht in Path of Building genauso viel Damage wie Silverfist.</li></ul>
+  <li><strong>Zekoa statt Silverfist:</strong> gleicher Grundschaden, aber Zekoa kann mit Tablets Rare Modifier haben. Mehr dazu unter <a href="#minions" data-mgo="auras">Auren</a>.</li></ul>
   <p><strong>Vierte Trial:</strong> Spirit und danach Idolatry. Idolatry erst, wenn Idols statt Runes in deinen Sockets stecken, sonst verlierst du Resistances.</p>
   <h2>Ganzen Build ansehen</h2><p>Der Guide-Planer zeigt einen sehr ähnlichen Build für Level 62, 75, 88 und 96, aber ohne den Zoo. Oben im Planer wechselst du die Stufe. Den eigenen Plan kannst du in Path of Building importieren (Import/Export Build). Die Rares darin sind Beispiele, und die Supports vom Azmerian Wolf fehlen.</p>
   <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Schritt 4 (mit Ring)</button><button class="btn" data-mpob="max">PoB-Code: Schritt 5 (mit Jewels)</button><button class="btn" data-mpob="zoo">PoB-Code: alles zusammen</button><a class="btn" href="https://maxroll.gg/poe2/planner/b6eggj08" target="_blank" rel="noopener">Planer Level 62 bis 96</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide (1.0)</a></p>
