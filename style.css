@@ -106,3 +106,17 @@ ol.way{padding-left:26px}ol.way li{margin:10px 0;padding-left:6px;max-width:70ch
  .focus{grid-template-columns:1fr;padding:22px 18px}.focus>img{width:70px;height:70px}.focus h2{font-size:29px}
  .task .body{padding-left:4px}.temple{padding:6px}.grid{gap:2px}
 }
+/* Minion-Umbau */
+.mwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:28px;margin-top:16px}
+.mview{position:sticky;top:16px;align-self:start}
+#mcanvas{background:var(--deep);border:1px solid var(--edge);margin:10px 0}
+#mtree{display:block;width:100%;height:min(74vh,720px);touch-action:none;cursor:grab;user-select:none}
+#minfo{min-height:84px}
+.mlegend{font-size:16px;gap:6px 18px}.mlegend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#mtree .e{stroke:#2a5650;stroke-width:14}#mtree .e.keep{stroke:#a9853a;stroke-width:34}#mtree .e.out{stroke:#a3453b;stroke-width:26;stroke-dasharray:70 50}#mtree .e.new{stroke:#4fae67;stroke-width:38}#mtree .e.later{stroke:#8a6bb5;stroke-width:24;stroke-dasharray:30 40}
+#mtree .n{fill:#2f5f58;cursor:pointer}#mtree .n.keep{fill:#e2b04a}#mtree .n.out{fill:#0f2b2a;stroke:#ff6b5c;stroke-width:30}#mtree .n.new{fill:#6fe08a}#mtree .n.attr{fill:#7cc4ff}#mtree .n.later{fill:#0f2b2a;stroke:#c79bff;stroke-width:26}#mtree .n.start{fill:#f0e6cb}
+#mtree .n.got{opacity:.45}#mtree .n.off{opacity:.18}#mtree .n.sel{stroke:#fff;stroke-width:36}
+#mtree text{font:600 210px Grenze,serif;fill:var(--bone);text-anchor:middle;paint-order:stroke;stroke:#0f2b2a;stroke-width:50;pointer-events:none}#mtree text.out{fill:#ff9d92}#mtree text.new{fill:#a5f0b7}#mtree text.later{fill:#dcc4ff}#mtree text.off{display:none}#mtree.wide text{font-size:290px}#mtree.wide text:not(.new):not(.start){display:none}
+.msteps{list-style:none;padding:0;margin:0}.mstep{display:flex;gap:12px;border-left:5px solid var(--c);padding:8px 10px 10px 14px;margin:0 0 10px}.mstep.on{background:var(--stone)}.mstep.got strong{text-decoration:line-through}
+.mstep .row{margin-top:6px}.mstep .btn{padding:3px 10px;font-size:16px}
+@media(max-width:1080px){.mwrap{grid-template-columns:minmax(0,1fr)}.mview{position:static}#mtree{height:60vh}}
