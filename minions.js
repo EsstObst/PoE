@@ -50,7 +50,7 @@ function minions() {
   const beast = (n, where, dps, when) => `<tr><td><strong>${n}</strong></td><td>${where}</td><td class="num">${dps}</td><td>${when}</td></tr>`;
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
   return `<h1>Minion-Umbau</h1><p>Deine neuen Items sind richtig gut: Amulet, Helmet und Boots bleiben. Du hältst jetzt mehr als dreimal so viel aus wie vorher. Es fehlen noch <strong>der zweite Ring, zwei Sockets in The Fallen Formation und alle drei Jewels</strong>. Der größte Sprung kostet aber fast nichts: die Gems.</p>
-  <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="auras">Auren</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
+  <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="auras">Auren</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage der Begleiter pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num">145.000</td><td class="num">5.800</td></tr>
   <tr><td>1. Gems und Tree, mit Skeletal Sniper und Wolf Pack</td><td class="num gain">439.000</td><td class="num">5.100</td></tr>
@@ -121,19 +121,34 @@ function minions() {
   <p><a class="btn" href="${esc(TRADE.ring2)}" target="_blank" rel="noopener">Zweiten Minion-Ring suchen</a></p>
   <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots und Belt. Der Evergrasping Ring bleibt, bis du den Diamond kaufst.</p>
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag wäre nur etwa 2 % vom Gesamtschaden.</li></ol>
-  <h2 id="auras">Welches Beast, wo und mit welchem Modifier?</h2><p>Jede Aura brauchst du nur einmal. Eine Aura hilft allen Begleitern in der Nähe, <strong>Hasted</strong> dagegen nur dem Beast selbst.</p>
+  <h2 id="auras">Welches Beast, wo und mit welchem Modifier?</h2><p>Team-Modifier helfen allen Begleitern, du brauchst jeden nur einmal. Auf welchem Beast sie sitzen, ist egal. <strong>Hasted</strong> hilft dagegen nur dem Beast selbst.</p>
   <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Bester Modifier</th><th>Auch gut</th></tr>
   <tr><td>Diretusk Boar</td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Maps: Steppe, Sump</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
   <tr><td>Zekoa</td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
   <tr><td>Crag Leaper</td><td>Vastiri Outskirts (Akt 2)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
-  <tr><td>Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td><strong>Extra Physical Damage Aura</strong></td><td>Extra Crits, Hasted</td></tr>
+  <tr><td>Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td><strong>All Damage Shocks oder Breaks Armour</strong></td><td>Extra Physical Damage Aura, Extra Crits</td></tr>
   <tr><td>Bloodthief Wasp</td><td>Sandswept Marsh (Akt 3)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr></table></div>
   <ul class="plain"><li><strong>Was es bringt:</strong> Haste Aura etwa 13 % mehr Damage für alle, Extra Physical Damage Aura etwa 7 %. Extra Crits macht Zekoa rund 55 % stärker, die anderen Beasts gut 20 %.</li>
   <li><strong>Boar mit Haste Aura:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Begleiter ausschalten, Boar ansehen. Passt der Modifier nicht: Boar leben lassen, Esc, Respawn at Checkpoint.</li>
   <li><strong>Zekoa:</strong> Boss in Riverside und Rupture. Tablets mit „Unique Monsters have 1 additional Rare Modifier“ geben ihm die Modifier.</li>
   <li><strong>Mighty Silverfist</strong> behältst du, bis du Zekoa hast. Nur ein Unique Beast geht gleichzeitig. Haste Aura können Crag Leaper und Wasp laut Guide nicht haben.</li>
   <li>Mehr Modifier kosten laut Guide mehr Spirit. Ein oder zwei gute reichen.</li></ul>
-  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault.</p>
+  <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
+  <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
+  <tr><td><strong>S</strong></td><td>Haste Aura</td><td>alle +13 bis 16 %</td></tr>
+  <tr><td><strong>S</strong></td><td>Breaks Armour</td><td>alle etwa +14 %, sobald die Armour ganz gebrochen ist</td></tr>
+  <tr><td><strong>A</strong></td><td>Extra Physical Damage Aura</td><td>alle +7 %</td></tr>
+  <tr><td><strong>A</strong></td><td>Extra Crits</td><td>nur das Beast: +21 bis 26 %, Zekoa +56 %</td></tr>
+  <tr><td><strong>A</strong></td><td>Enraged</td><td>nur das Beast: +22 bis 24 %, hält auch mehr aus</td></tr>
+  <tr><td><strong>B</strong></td><td>Hasted</td><td>nur das Beast: +17 bis 19 %</td></tr>
+  <tr><td><strong>B</strong></td><td>Extra Chaos Damage</td><td>nur das Beast: +15 bis 18 %</td></tr>
+  <tr><td><strong>B</strong></td><td>Trail of Lightning, All Damage Impales, Periodically Enrages</td><td>gut, aber nicht genau berechnet</td></tr>
+  <tr><td><strong>C</strong></td><td>Extra Fire, Cold oder Lightning Damage</td><td>nur das Beast: +3 bis 5 % gegen Bosse</td></tr>
+  <tr><td><strong>C</strong></td><td>All Damage Ignites, Always Poisons, Always Bleeds</td><td>kleiner Bonus</td></tr>
+  <tr><td><strong>C</strong></td><td>Energy Shield Aura, Temporal Bubble, Hinder Aura, Heals Allies</td><td>hilft beim Überleben</td></tr>
+  <tr><td><strong>D</strong></td><td>Resistances, Accurate, Evasive, Siphons, Volatile, Explosionen, Minion-Modifier</td><td>egal</td></tr></table></div>
+  <p><strong>Faustregel:</strong> Ein Modifier aus S reicht zum Zähmen. S plus A oder B ist ein Beast zum Behalten.</p>
+  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault, Path of Muffins.</p>
   <h2 id="zoo">Der Zoo</h2><p>Jedes weitere Beast ist reiner Gewinn, solange dein Spirit reicht.</p>
   <h3 class="stage">Deine Begleiter mit allen Items aus der Liste</h3><div class="scroll"><table><tr><th>Begleiter</th><th>Wo zähmen</th><th class="num">Damage</th><th>Wann</th></tr>
   ${beast("Bär", "Ascendancy", "165.000", "hast du")}
