@@ -100,6 +100,17 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
+  <h2>Jetzt: mehr aushalten</h2><p>Du hast wenig Life und negative Cold und Lightning Resistance. Jeder Akt zieht dir weitere 10 % ab. Items helfen dir hier viel mehr als Passive-Punkte.</p>
+  <h3 class="stage">Items, in dieser Reihenfolge</h3><ol class="way">
+  <li><strong>Belt: Byrnabas</strong> statt Midnight Braid (etwa 0,12 Div). 30 bis 39 % Cold und 30 bis 40 % Lightning Resistance, Cannot be Shocked, Cannot be Chilled.</li>
+  <li><strong>Ring:</strong> den Cracklecreep ohne Intelligence gegen einen Rare Ring tauschen. Filter: maximum Life ab 50, Cold Resistance ab 25, Lightning Resistance ab 20.</li>
+  <li><strong>Body Armour:</strong> The Wanderer gegen eine Rare Body Armour tauschen. Filter: maximum Life ab 100, dazu Fire, Cold und Lightning Resistance, so viel du günstig bekommst. Requires Dexterity höchstens 75.</li></ol>
+  <p>Radiant Grief, Candlemaker, The Searing Touch und Beacon of Azis bleiben. Sie tragen deinen Damage.</p>
+  <h3 class="stage">Support</h3><p><strong>Loyalty</strong> (Uncut Support Level 2) in den Boar: 10 % vom Schaden jedes Treffers gehen auf ihn statt auf dich. Braucht 65 Intelligence, die bekommst du auf dem Weg unten.</p>
+  <h3 class="stage">Passive-Punkte bis zu den Maps</h3><ol class="way">
+  <li><strong>Lucidity (6 Punkte).</strong> 3 Attribut-Punkte (1 mal Intelligence, 2 mal Strength), 2 mal Damage from Mana, dann Lucidity. Zusammen gehen 16 % vom Schaden zuerst auf dein Mana, dazu gibt es 15 Intelligence.</li>
+  <li><strong>Damage und Companion Damage (1 Punkt).</strong></li><li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte, dann 4 mal 12 % Companion Damage.</li></ol>
+  <h3 class="stage">Beim Boss</h3><p>Incinerate hält dich an einer Stelle fest. Setz Solar Orb und Frost Bomb, lass die Beasts kämpfen und halte Incinerate nur direkt nach seinem großen Angriff.</p>
   <h2>Wann du wieder etwas ändern musst</h2><p><strong>Nächster Check: Ende der Kampagne, vor deiner ersten Map.</strong> Schick dann deinen PoB-Link. Bis dahin einfach spielen.</p>
   ${list(["Nebenbei: freie Passive-Punkte nach der Liste unten setzen und die Gems von Silverfist und Boar hochleveln, wenn es geht.", "Früher melden, wenn du mehrmals am selben Schaden stirbst oder Bosse plötzlich zäh werden.", "Der große Umbau auf den Minion-Build kommt erst in den Maps, spätestens vor Tier 15."])}
   <h2>Jetzt: Supports für deine Minions</h2>
@@ -113,8 +124,8 @@ function huntress() {
   <h3 class="stage">Raging Spirits</h3><ol class="way">
   <li><strong>Feeding Frenzy II.</strong> Gegner greifen die Spirits nicht direkt an, der Nachteil stört also kaum.</li><li><strong>Rapid Attacks II.</strong></li><li><strong>Fire Attunement</strong> (ab 40 Strength): 25 % extra Fire Damage.</li><li><strong>Elemental Armament II</strong> (ab 50 Strength): 25 % more Elemental Damage.</li><li><strong>Minion Mastery</strong> (ab 70 Intelligence).</li></ol>
   <p>Kein Pure Brutality: Die Spirits machen vor allem Fire Damage. Sie erscheinen bei Incinerate und Solar Orb, nicht bei Radiance. Mit 63 Intelligence kannst du den Gem bis Level 9 nutzen.</p>
-  <h3 class="stage">Spirit</h3>${list(["Silverfist etwa 37, Boar etwa 24, Raging Spirits 38. Von 105 bleiben etwa 6.", "Enfolding Dawn (Body Armour, fast nichts) gibt 100 Spirit und 10 bis 20 % auf alle Elemental Resistances. Du verlierst The Wanderer mit Life und Experience-Bonus.", "Mit Enfolding Dawn passt Hulking Minions auch in den Boar, statt Minion Mastery. Das eilt nicht: Hol es am Ende der Kampagne oder wenn du an Elemental Damage stirbst."])}
-  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 46 mit Bär, Silverfist, Diretusk Boar, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
+  <h3 class="stage">Spirit</h3>${list(["Silverfist etwa 37, Boar etwa 24, Raging Spirits 38. Von 105 bleiben etwa 6.", "Enfolding Dawn (Body Armour, fast nichts) gibt 100 Spirit und 10 bis 20 % auf alle Elemental Resistances. Du verlierst The Wanderer mit Life und Experience-Bonus.", "Mit Enfolding Dawn passt Hulking Minions auch in den Boar. Gegen One-Shots hilft es nicht: Du verlierst etwa so viel durch weniger Life, wie du durch die Resistances gewinnst."])}
+  <h2>Dein Weg: Feuer und Begleiter</h2><p>Stand: Level 53, Akt 4 geschafft, mit Bär, Silverfist, Diretusk Boar, Radiant Grief und Candlemaker. Du gehst voll auf Damage, Resistances kommen erst, wenn du sie brauchst.</p>
   <h3 class="stage">Diese drei Teile tragen den Build</h3><ol class="nodes gear">${FIRE_GEAR.map(([n, note, why]) => `<li><img src="img/uniques/${slug(n)}.png" alt=""><div><strong>${esc(n)}</strong><br>${esc(why)}</div><span class="num dim">${note}</span></li>`).join("")}</ol>
   <h2>So tötest du Bosse</h2><ol class="way">
   <li><strong>Solar Orb</strong> neben den Boss setzen. Der Skill steckt in deinem Staff und kostet kein Mana.</li>
@@ -128,8 +139,7 @@ function huntress() {
   <h2>Ignite oder Flammability?</h2>${list(["Ignite Magnitude: wie stark der Gegner brennt. Das willst du.", "Flammability Magnitude: wie leicht ein Hit den Gegner anzündet. Radiance und Incinerate zünden von selbst an, dafür brauchst du sie nicht."])}
   <h2>Passive Tree</h2><p>Schon erledigt: Inspiring Ally, Easy Going, Trusted Kinship, Nature's Bite und beide Jewel Sockets.</p>
   <h3 class="stage">Reihenfolge für freie Punkte</h3><ol class="way">
-  <li><strong>Damage und Companion Damage (1 Punkt).</strong> 12 % für die Companions, 10 % für dich.</li>
-  <li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte auf dem Weg: 2 mal Strength, 1 mal Intelligence, genau das brauchen deine Supports. Dann 4 Punkte mit je 12 % Companion Damage.</li>
+  <li><strong>Zuerst</strong> Lucidity und die Companion-Gruppe, siehe ganz oben.</li>
   <li><strong>Fast Acting Toxins (9 Punkte).</strong> Deine Ignites wirken 22 % schneller und 10 % stärker. Der Name täuscht, das gilt für alle Damaging Ailments.</li>
   <li><strong>Stopping Power (10 Punkte).</strong> Noch schnellere Ignites, weiter links im Tree. Eher für die Maps.</li></ol>
   <p><strong>Auslassen:</strong> Flammability Magnitude und Fire Penetration. Penetration hilft nur Hits, nicht deinem Ignite.</p>
@@ -137,12 +147,12 @@ function huntress() {
   ${list(["Companions deal 12 bis 18 % increased Damage: zählt mit Inspiring Ally auch für dich.", "8 bis 12 % increased Magnitude of Ailments you inflict: stärkerer Ignite.", "Damaging Ailments deal damage 4 bis 6 % faster: schnellerer Ignite.", "Ersatz für einen der beiden ersten Werte: 8 bis 12 % increased Elemental Damage."])}
   <p><strong>Ohne Inspiring Ally</strong> nimm einen Sapphire mit Ignite Magnitude, Magnitude of Ailments und Damaging Ailments faster.</p>
   <p><strong>Luxus:</strong> Heart of the Well (Diamond, im Schnitt etwa 0,8 Div) mit Extra Fire Damage und Damage while your Companion is in your Presence. Die Werte sind zufällig, also genau hinschauen.</p>
-  <h2>Günstige Items</h2>${list(["Enfolding Dawn statt The Wanderer: siehe Spirit ganz oben.", "Solerai's Radiance statt Midnight Braid (Belt, ab Level 45, etwa 0,06 Div): 10 bis 20 % Light Radius und 30 bis 50 % Fire Resistance. Du verlierst dabei 10 bis 15 % auf alle Elemental Resistances."])}
+  <h2>Günstige Items</h2>${list(["Belt, Ring und Body Armour: siehe ganz oben.", "Solerai's Radiance nur, wenn dir Resistances egal sind. Byrnabas ist jetzt besser."])}
   <h2>Deine Begleiter</h2><ol class="way">
   <li><strong>Jetzt:</strong> Bär, Mighty Silverfist und Diretusk Boar. Der Bär zählt nicht zum Companion-Limit.</li>
   <li><strong>Nur ein gezähmter Boss</strong> kann aktiv sein. Neben Silverfist muss es also ein Rare Beast sein.</li>
   <li><strong>Ab Level 52:</strong> Yriel's Fostering (Body Armour, fast nichts) erlaubt zwei Companions ohne Trusted Kinship.</li></ol>
-  <h2>Resistances</h2><p>Deine Cold Resistance liegt bei -28 %, Lightning bei -9 %. Stirbst du an Cold Damage, ist das der erste Wert zum Nachziehen.</p>
+  <h2>Resistances</h2><p>Vor Akt 4 waren es -28 % Cold und -9 % Lightning, jetzt vermutlich je 10 % weniger. Ziel vor den Maps: überall mindestens 60 %, dann weiter Richtung 75 %.</p>
   <h2>Später</h2>${list(["Alle paar Level prüfen, ob dein Radiant Grief mitwächst. Radiance hat bei dir jetzt Level 12 und steigt mit deinem Charakter, bis höchstens Level 17.", "Dritte Trial: Spirit (+10) und Idolatry. Idolatry lohnt sich nur mit Idols in deinen Sockets. The Mórrigan's Balance bringt mit deinem Staff nichts, weil er keinen Weapon Damage hat.", "Spätestens in Tier-15-Maps: Umbau auf einen richtigen Minion-Build. Radiant Grief bringt dich nur schnell dorthin."])}
   ${areaTasks("huntress")}
   <p class="row"><a class="btn" href="https://gamerblurb.com/articles/poe-2-radiant-grief-build-guide-10" target="_blank" rel="noopener">Radiant-Grief-Guide</a><a class="btn" href="https://maxroll.gg/poe2/pob/i6jl9z0j" target="_blank" rel="noopener">Dein PoB</a></p>
