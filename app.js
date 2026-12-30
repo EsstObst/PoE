@@ -101,7 +101,7 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <p><strong>Du bist Level 70 und in den Maps.</strong> Der aktuelle Plan steht auf der Seite Minion-Umbau.</p><p class="row"><a class="btn main" href="#minions">Minion-Umbau öffnen</a></p><h1 class="stage">Archiv: Kampagne</h1><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
+  <p><strong>Du bist Level 72 und in den Maps.</strong> Der aktuelle Plan steht auf der Seite Minion-Umbau.</p><p class="row"><a class="btn main" href="#minions">Minion-Umbau öffnen</a></p><h1 class="stage">Archiv: Kampagne</h1><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
   <h3 class="stage">Deine 10 Passive-Punkte</h3><ol class="way">
   <li><strong>Staunching (2 Punkte).</strong> Erst Life Flask Recovery, dann Staunching. Deine Life Flask füllt sich ständig von selbst auf, dazu 10 Strength.</li>
   <li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte, alle auf Strength. Dann 4 mal Companion Damage. Mit Inspiring Ally zählt das auch für dich.</li>
