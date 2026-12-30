@@ -23,7 +23,7 @@ async function copy(text, ok) {
 
 // ---------- Aufgaben ----------
 const allTasks = () => [...DATA.tasks, ...state.own.map(o => ({ ...o, when: "later", steps: [], own: true }))];
-const isDone = t => t.steps.length ? t.steps.every((_, i) => state.done[`${t.id}:${i}`]) : !!state.done[t.id];
+const isDone = t => t.done || (t.steps.length ? t.steps.every((_, i) => state.done[`${t.id}:${i}`]) : !!state.done[t.id]);
 const count = t => t.steps.filter((_, i) => state.done[`${t.id}:${i}`]).length;
 const focusTask = () => {
   const open = allTasks().filter(t => !isDone(t));
@@ -32,7 +32,7 @@ const focusTask = () => {
 const icon = t => DATA.areas[t.area].icon;
 function stepsHtml(t) {
   if (!t.steps.length) return `<ul class="steps"><li><label><input type="checkbox" data-done="${esc(t.id)}" ${state.done[t.id] ? "checked" : ""}><span>Erledigt</span></label></li></ul>`;
-  return `<ul class="steps">${t.steps.map((s, i) => `<li><label><input type="checkbox" data-done="${esc(t.id)}:${i}" ${state.done[`${t.id}:${i}`] ? "checked" : ""}><span>${esc(s)}</span></label></li>`).join("")}</ul>`;
+  return `<ul class="steps">${t.steps.map((s, i) => `<li><label><input type="checkbox" data-done="${esc(t.id)}:${i}" ${t.done || state.done[`${t.id}:${i}`] ? "checked" : ""}><span>${esc(s)}</span></label></li>`).join("")}</ul>`;
 }
 const linkHtml = t => t.link ? `<a class="btn" href="#${t.link}">${esc(PAGES[t.link].name)} öffnen</a>` : "";
 const openTasks = new Set();
