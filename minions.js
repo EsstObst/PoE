@@ -84,7 +84,7 @@ function minions() {
   <h2 id="shop">Einkaufsliste</h2><p>„Muss“ steckt meist schon im Filter. „Auch gut“ ist Bonus: Hast du zwei ähnliche Items zur Auswahl, nimm das mit mehr davon. Keine Treffer? Dann im Filter zuerst Life oder Resistance senken.</p>
   <h3 class="stage">1. Die leeren Plätze</h3><ul class="plain">
   ${rare("Amulet", "amulet", "+3 to Level of all Minion Skills, Life. Danach <strong>Warlord Leader anointen</strong>: 2 mal Concentrated Liquid Fear, 1 mal Liquid Paranoia.", "increased Evasion Rating, Resistances, Strength oder Intelligence.", "Mana, Accuracy, eigener Damage.")}
-  ${rare("Helmet (Evasion)", "helmet", "+2 to Level of all Minion Skills, Life, zwei Resistances.", "Evasion Rating, Deflection Rating equal to % of Evasion Rating, Chaos Resistance, Intelligence.", "Critical Hit Chance, Accuracy, Mana.")}
+  ${rare("Helmet (Evasion)", "helmet", "+2 to Level of all Minion Skills, Life, zwei Resistances.", "Evasion Rating, Deflection Rating equal to % of Evasion Rating, Chaos Resistance, Intelligence. In den Socket später <strong>Idol of Ralakesh</strong> (etwa 15 Div, nur eins erlaubt): 8 % increased Reservation Efficiency of Minion Skills. Damit passt die Bloodthief Wasp schon ohne Diamond hinein. Rechnerisch 787.000 statt 692.000 Damage. Die Resistance Rune im Helmet fällt dafür weg.", "Critical Hit Chance, Accuracy, Mana.")}
   ${rare("Boots (Evasion)", "boots", "30 % oder mehr Movement Speed, Life, zwei bis drei Resistances.", "Evasion Rating, Deflection Rating, Chaos Resistance.", "")}
   ${rare("Belt", "belt", "Life, zwei Resistances und <strong>+2 to Level of all Minion Skills</strong>. Diese Zeile gibt es nur auf Belts aus dem Genesis Tree (Breach). Zu teuer? Dann ein normaler Belt mit viel Life und drei Resistances.", "Strength, mehr Life.", "Flask- und Charm-Werte.")}
   ${rare("Zweiter Ring", "ring", "Minions deal 20 % oder mehr increased Damage, Life, Resistances. Auch diese Zeile kommt aus dem Genesis Tree.", "Minions have increased Attack and Cast Speed (fast so gut wie Damage), Minions have increased maximum Life, Chaos Resistance.", "Damage für dich selbst, Mana, Cast Speed.")}</ul>
@@ -100,6 +100,7 @@ function minions() {
   ${gear("Pale Sovereign's Demand", "pale-sovereigns-demand", "ab ca. 35 Div", "Ersetzt einen der beiden Sapphires. Etwa 10 % mehr Damage und 10 % mehr Effective Hit Pool.", "diamond", "<strong>Lesser Leadership, Moderate Bond und Greater Vitae.</strong> Die Namen müssen genau stimmen. Der Preis gilt für irgendeine Kombination, deine kann mehr kosten.", "alle anderen Affinities.")}</ol>
   <ul class="plain"><li><strong>Moderate Bond</strong> braucht 4 Items mit einer Minion-Zeile: Helmet, Amulet, Belt und Ring. Dann kosten Begleiter weniger Spirit, und ein weiteres Beast passt hinein (Bloodthief Wasp).</li>
   <li><strong>Greater Vitae</strong> braucht Life auf 7 Items. The Fallen Formation und Sylvan's Effigy zählen schon, dazu Helmet, Boots, Belt, Ring und Amulet mit Life. Beim siebten: volle Heilung, wenn du auf Low Life fällst, höchstens alle 30 Sekunden. Path of Building rechnet das nicht mit, du bist dann also haltbarer als in der Tabelle.</li>
+  <li><strong>Mit Idol of Ralakesh im Helmet</strong> reicht dein Spirit zusammen mit dem Diamond für noch ein Beast (Bramble Ape): rechnerisch 856.000 Damage, nur 9 Spirit frei.</li>
   <li>Jewels, Flasks, Charms und Runes zählen nicht als Items.</li>
   <li><strong>Lieber noch mehr Tank:</strong> Lesser Elusion, Moderate Elusion, Greater Vitae. Effective Hit Pool 10.400, dafür etwa 14 % weniger Damage als mit der ersten Kombination. <a class="btn" href="${esc(TRADE.diamondtank)}" target="_blank" rel="noopener">Tank-Version suchen</a></li></ul>
   <h3 class="stage">Das hast du schon</h3><ul class="plain"><li><strong>The Hammer of Faith, Treefingers, Sylvan's Effigy, Evergrasping Ring:</strong> alle behalten. Marohi Erqi brauchst du nicht mehr.</li>
@@ -124,9 +125,9 @@ function minions() {
   ${beast("Crag Leaper", "Vastiri Outskirts (Akt 2), Maps", "105.000", "als Nächstes zähmen")}
   ${beast("Feral Primate", "Jungle Ruins (Akt 3), Maps", "95.000", "als Nächstes zähmen")}
   ${beast("Azmerian Wolf", "steckt in Sylvan's Effigy", "67.000", "hast du")}
-  ${beast("Bloodthief Wasp", "Sandswept Marsh (Akt 3), Maps", "92.000", "erst mit dem Diamond")}</table></div>
+  ${beast("Bloodthief Wasp", "Sandswept Marsh (Akt 3), Maps", "92.000", "mit Idol of Ralakesh oder Diamond")}</table></div>
   <ul class="plain"><li>Nur Rare Beasts lassen sich zähmen. Gut sind Hasted, extra Crits und Extra Damage. Ein Beast behält bis zu vier Modifier.</li>
-  <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Mit fünf Beasts und dem Bär bleiben etwa 30 Spirit frei, für ein weiteres reicht es erst mit dem Diamond.</li>
+  <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Mit fünf Beasts und dem Bär bleiben etwa 30 Spirit frei, für ein weiteres brauchst du Idol of Ralakesh oder den Diamond.</li>
   <li><strong>Zekoa brauchst du nicht.</strong> Er macht in Path of Building genauso viel Damage wie Silverfist.</li></ul>
   <p><strong>Vierte Trial:</strong> Spirit und danach Idolatry. Idolatry erst, wenn Idols statt Runes in deinen Sockets stecken, sonst verlierst du Resistances.</p>
   <h2>Ganzen Build ansehen</h2><p>Der Guide-Planer zeigt einen sehr ähnlichen Build für Level 62, 75, 88 und 96, aber ohne den Zoo. Oben im Planer wechselst du die Stufe. Den eigenen Plan kannst du in Path of Building importieren (Import/Export Build). Die Rares darin sind Beispiele.</p>
