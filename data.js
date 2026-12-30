@@ -287,7 +287,7 @@ const GEMS = [
   { name: "Pain Offering", meta: "drückst du selbst", sup: [["Prolonged Duration II", 1]],
     why: "Macht alle Begleiter schneller und stärker, etwa ein Drittel mehr Damage. Funktioniert nur, wenn ein Skelett in der Nähe ist.", corrupt: 0 },
   { name: "Skeletal Cleric", meta: "fehlt dir noch, Level 11", sup: [],
-    why: "Keine Supports nötig. Er ist nur das Skelett für Pain Offering. Braucht 74 Intelligence.", corrupt: 0 },
+    why: "Keine Supports nötig. Pain Offering opfert nur Skelette, Wölfe und Beasts gehen nicht. Er kostet etwa 24 Spirit, und Pain Offering bringt etwa 38 % mehr Damage. Braucht 74 Intelligence.", corrupt: 0 },
   { name: "Sniper's Mark", meta: "drückst du selbst", sup: [],
     why: "Keine Supports nötig. Auf Bosse und starke Rares setzen: Sylvan's Effigy gibt den großen Bonus nur gegen markierte Ziele.", corrupt: 0 },
 ];

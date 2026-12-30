@@ -64,10 +64,10 @@ function minions() {
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Effective Hit Pool heißt: so viel Damage hältst du im Schnitt aus. Items, die du noch nicht hast, sind Beispiele. Annahme: The Fallen Formation und The Mórrigan's Balance zählen im Spiel beide. Wolf Pack ist mit 6 Wölfen gerechnet, der Azmerian Wolf mit 5 Supports.</p>
   <h2 id="next">So geht es weiter</h2><ol class="way">
   <li><strong>Gems umstellen (heute, etwa 1,5 Div).</strong> Die Liste steht direkt hier drunter. Discipline ausschalten, du brauchst den Spirit für die Beasts.</li>
-  <li><strong>Tree:</strong> 1 Punkt tauschen, 2 Attribut-Punkte umstellen. Das Intelligence brauchst du für den Cleric.</li>
+  <li><strong>Tree:</strong> Der Punkt ist getauscht. Jetzt noch 2 Attribut-Punkte von Strength auf Intelligence. Das Intelligence brauchst du für den Cleric.</li>
   <li><strong>Crag Leaper und Feral Primate zähmen.</strong> Dein Spirit reicht für beide, auch mit Wolf Pack.</li>
   <li><strong>Alle Beast-Gems auf 20 % Quality, dann die Bloodthief Wasp zähmen.</strong> Lass in der Wasp erst einmal Heavy Swing und Minion Mastery weg: Für alle Supports brauchst du 80 Strength und 80 Intelligence, du hast 79 und 78. Danach bleiben etwa 19 Spirit frei.</li>
-  <li><strong>Resistances auf 75 % bringen.</strong> Mit dem neuen Ring sind Fire und Cold voll. Es fehlen nur noch <strong>12 % Lightning</strong>: The Fallen Formation auf 2 Sockets bringen und eine Greater Storm Rune einsetzen.</li>
+  <li><strong>Resistances: erledigt.</strong> Fire, Cold und Lightning stehen bei 75 %.</li>
   <li><strong>Greater Body Rune in die Gloves</strong> statt der Greater Iron Rune: +75 Life.</li>
   <li><strong>Drei Jewels kaufen.</strong> Deine Sockets im Tree sind noch leer.</li>
   <li><strong>Danach Belt oder Diamond,</strong> je nachdem, was du günstiger bekommst.</li></ol>
@@ -121,16 +121,17 @@ function minions() {
   <p><a class="btn" href="${esc(TRADE.ring2)}" target="_blank" rel="noopener">Zweiten Minion-Ring suchen</a></p>
   <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots und Belt. Der Evergrasping Ring bleibt, bis du den Diamond kaufst.</p>
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag wäre nur etwa 2 % vom Gesamtschaden.</li></ol>
-  <h2 id="auras">Welches Beast bekommt welche Aura?</h2><p>Jede Aura brauchst du nur einmal. Eine Aura hilft allen Begleitern in der Nähe, <strong>Hasted</strong> dagegen nur dem Beast selbst.</p>
-  <div class="scroll"><table><tr><th>Beast</th><th>Das willst du</th><th>Auch gut</th></tr>
-  <tr><td>Diretusk Boar</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
-  <tr><td>Feral Primate</td><td><strong>Extra Physical Damage Aura</strong></td><td>Extra Crits, Hasted</td></tr>
-  <tr><td>Crag Leaper</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted. Haste Aura kann er nicht haben.</td></tr>
-  <tr><td>Zekoa</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted, Extra Physical Damage Aura</td></tr>
-  <tr><td>Mighty Silverfist</td><td>nichts zu suchen</td><td>Für Modifier brauchst du Zekoa und Tablets.</td></tr></table></div>
+  <h2 id="auras">Welches Beast, wo und mit welchem Modifier?</h2><p>Jede Aura brauchst du nur einmal. Eine Aura hilft allen Begleitern in der Nähe, <strong>Hasted</strong> dagegen nur dem Beast selbst.</p>
+  <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Bester Modifier</th><th>Auch gut</th></tr>
+  <tr><td>Diretusk Boar</td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Maps: Steppe, Sump</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
+  <tr><td>Zekoa</td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
+  <tr><td>Crag Leaper</td><td>Vastiri Outskirts (Akt 2)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
+  <tr><td>Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td><strong>Extra Physical Damage Aura</strong></td><td>Extra Crits, Hasted</td></tr>
+  <tr><td>Bloodthief Wasp</td><td>Sandswept Marsh (Akt 3)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr></table></div>
   <ul class="plain"><li><strong>Was es bringt:</strong> Haste Aura etwa 13 % mehr Damage für alle, Extra Physical Damage Aura etwa 7 %. Extra Crits macht Zekoa rund 55 % stärker, die anderen Beasts gut 20 %.</li>
   <li><strong>Boar mit Haste Aura:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Begleiter ausschalten, Boar ansehen. Passt der Modifier nicht: Boar leben lassen, Esc, Respawn at Checkpoint.</li>
   <li><strong>Zekoa:</strong> Boss in Riverside und Rupture. Tablets mit „Unique Monsters have 1 additional Rare Modifier“ geben ihm die Modifier.</li>
+  <li><strong>Mighty Silverfist</strong> behältst du, bis du Zekoa hast. Nur ein Unique Beast geht gleichzeitig. Haste Aura können Crag Leaper und Wasp laut Guide nicht haben.</li>
   <li>Mehr Modifier kosten laut Guide mehr Spirit. Ein oder zwei gute reichen.</li></ul>
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault.</p>
   <h2 id="zoo">Der Zoo</h2><p>Jedes weitere Beast ist reiner Gewinn, solange dein Spirit reicht.</p>
