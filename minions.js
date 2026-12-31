@@ -126,12 +126,13 @@ function minions() {
   <tr><td>Diretusk Boar</td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Maps: Steppe, Sump</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
   <tr><td>Zekoa</td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
   <tr><td>Crag Leaper</td><td>Vastiri Outskirts (Akt 2)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
-  <tr><td>Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td><strong>All Damage Shocks oder Breaks Armour</strong></td><td>Extra Physical Damage Aura, Extra Crits</td></tr>
+  <tr><td>Bramble Ape (statt Feral Primate)</td><td>Hunting Grounds (Akt 1), Map: Untainted Paradise</td><td><strong>Haste Aura, falls der Boar keine hat</strong></td><td>All Damage Shocks, Breaks Armour, Extra Physical Damage Aura</td></tr>
   <tr><td>Bloodthief Wasp</td><td>Sandswept Marsh (Akt 3)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr></table></div>
   <ul class="plain"><li><strong>Was es bringt:</strong> Haste Aura etwa 13 % mehr Damage für alle, Extra Physical Damage Aura etwa 7 %. Extra Crits macht Zekoa rund 55 % stärker, die anderen Beasts gut 20 %.</li>
   <li><strong>Boar mit Haste Aura:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Begleiter ausschalten, Boar ansehen. Passt der Modifier nicht: Boar leben lassen, Esc, Respawn at Checkpoint.</li>
   <li><strong>Zekoa:</strong> Boss in Riverside und Rupture. Tablets mit „Unique Monsters have 1 additional Rare Modifier“ geben ihm die Modifier.</li>
   <li><strong>Mighty Silverfist</strong> behältst du, bis du Zekoa hast. Nur ein Unique Beast geht gleichzeitig. Haste Aura können Crag Leaper und Wasp laut Guide nicht haben.</li>
+  <li><strong>Bramble Ape statt Feral Primate:</strong> gleicher Damage, fast gleiche Spirit-Kosten. Der Feral Primate ist ein schnelles Beast und kann Haste Aura wohl nicht haben. Hast du schon einen guten, behalte ihn.</li>
   <li>Mehr Modifier kosten laut Guide mehr Spirit. Ein oder zwei gute reichen.</li></ul>
   <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
   <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
