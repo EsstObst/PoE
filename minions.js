@@ -78,15 +78,15 @@ function minions() {
   <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Danach suchen</th><th>Welcher Gem</th></tr>
   <tr><td><strong>1. Crag Leaper</strong></td><td>Vastiri Outskirts (Akt 2)</td><td><strong>All Damage Shocks oder Breaks Armour</strong>, sonst Extra Crits, Enraged</td><td>mit +1, falls du noch einen hast</td></tr>
   <tr><td><strong>2. Zekoa</strong></td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong>, dazu Enraged oder Hasted</td><td>der mit 23 % Quality und +1</td></tr>
-  <tr><td><strong>3. Bramble Ape</strong></td><td>Hunting Grounds (Akt 1), Map: Untainted Paradise</td><td><strong>Haste Aura</strong>, weil er den Hulk ersetzt</td><td>normal</td></tr>
+  <tr><td><strong>3. Boar mit Haste Aura</strong></td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp</td><td><strong>Haste Aura</strong>, damit du den Hulk ersetzen kannst</td><td>mit +1, wenn möglich</td></tr>
   <tr><td><strong>4. Bloodthief Wasp</strong></td><td>Sandswept Marsh (Akt 3)</td><td>den Team-Modifier, der noch fehlt, sonst Extra Crits</td><td>normal</td></tr>
-  <tr><td>5. Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td>Extra Crits oder Enraged</td><td>normal, erst mit dem Diamond</td></tr></table></div>
+  <tr><td><strong>5. Feral Primate oder Bramble Ape</strong></td><td>Jungle Ruins (Akt 3) oder Hunting Grounds (Akt 1)</td><td>Extra Crits oder Enraged</td><td>normal</td></tr></table></div>
   <h3 class="stage">So zähmst du</h3><ol class="way">
   <li><strong>Alle Begleiter ausschalten,</strong> auch Bär und Azmerian Wolf. Sonst töten sie das Beast.</li>
   <li><strong>Modifier ansehen.</strong> Passt nichts: leben lassen, Esc, Respawn at Checkpoint. Oder am Waypoint mit Strg+Klick eine neue Instanz öffnen.</li>
   <li><strong>Fast tot schlagen, Tame Beast wirken, selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
   <li><strong>Spirit prüfen.</strong> Mehr Modifier kosten laut Guide mehr Spirit.</li></ol>
-  <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis du sie auf einem Ape hast.</li>
+  <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis ein anderes Beast sie hat. In den Hunting Grounds hast du als Rare bisher nur den großen Hulk gesehen, der kleine Ape ist dort wohl selten Rare. Such ihn nicht gezielt.</li>
   <li><strong>Nur ein Unique Beast geht gleichzeitig,</strong> also Silverfist oder Zekoa. Zekoa ist gleich stark, kann aber Rare Modifier haben.</li>
   <li><strong>Das +1 bleibt beim Zähmen.</strong> Dein Boar und dein Hulk haben es laut Path of Building behalten.</li>
   <li><strong>Boar mit besseren Modifiern:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Nur nebenbei, dein Boar ist fertig ausgebaut.</li></ul>
