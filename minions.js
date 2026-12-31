@@ -6,7 +6,7 @@ const M_WHY = [
   "Bond of the Owl und 3 kleine Punkte. Zusammen bringen sie nur etwa 2 % Damage.",
   "Gegner mit Sniper's Mark nehmen 10 % mehr Damage, und zwar von allen Begleitern. Dazu treffen sie dich seltener.",
   "2 mal Strength auf Intelligence, weil Bond of the Owl dir 10 Intelligence gibt. Danach hast du 94 Strength und 78 Intelligence.",
-  "2 Punkte, etwa 3 % mehr Effective Hit Pool. Abgelenkte Treffer machen dir kein Bleeding und kein Maim mehr. Die ersten 2 Punkte dorthin hast du schon.",
+  "Nur noch 1 Punkt, etwa 2 % mehr Effective Hit Pool. Abgelenkte Treffer machen dir kein Bleeding und kein Maim mehr.",
   "3 Punkte, etwa 6 % mehr Effective Hit Pool. Im Laufen noch mehr Evasion.",
 ];
 let mBox = null, mStep = -1, mNode = null, mDrag = null;
@@ -49,19 +49,18 @@ function minions() {
   const gem = g => `<li class="gem"><h3>${esc(g.name)}</h3><p class="dim">${esc(g.meta)}</p><p>${esc(g.todo)}</p>${g.sup.length ? `<ol>${g.sup.map(([n, has]) => `<li><span>${esc(n)}</span>${has ? `<span class="dim">hast du</span>` : `<strong class="gain">einsetzen</strong>`}</li>`).join("")}</ol>` : ""}</li>`;
   const open = GEMS.filter(g => g.todo), ready = GEMS.filter(g => !g.todo);
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
-  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Ohne Pain Offering sind das etwa <strong class="gain">687.000 Damage</strong>, und die Team-Modifier kommen noch obendrauf. Jetzt geht es darum, genau das stärker zu machen.</p>
+  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Mit dem neuen Hammer und dem neuen Belt sind das etwa <strong class="gain">930.000 Damage</strong> statt 687.000, und die Team-Modifier kommen noch obendrauf.</p>
   <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
   <h2 id="next">Deine nächsten To-dos</h2><p>Von oben nach unten. Aufklappen zeigt die Schritte zum Abhaken.</p>
   ${DATA.tasks.filter(t => t.link === "minions" && !t.old).map(taskHtml).join("")}
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
-  <tr><td>Jetzt, ohne Pain Offering</td><td class="num">687.000</td><td class="num">11.600</td></tr>
-  <tr><td>1. Marohi Erqi</td><td class="num gain">811.000</td><td class="num">11.300</td></tr>
-  <tr><td>2. Gems</td><td class="num gain">918.000</td><td class="num">11.800</td></tr>
-  <tr><td>3. Marked for Sickness im Tree</td><td class="num gain">992.000</td><td class="num">12.700</td></tr>
-  <tr><td>4. Megalomaniac mit Lord of Horrors und ein kleines Beast</td><td class="num gain">1.133.000</td><td class="num">12.700</td></tr>
-  <tr><td>5. Kleines Beast mit Shocks statt Werewolf Prowler</td><td class="num gain">1.201.000</td><td class="num">12.700</td></tr>
-  <tr><td>6. Belt mit +2 Minion Skills</td><td class="num gain">1.377.000</td><td class="num">10.900</td></tr></table></div>
-  <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 7 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Die Zahlen sind kleiner als beim letzten Mal, weil Pain Offering nicht mehr mitzählt. Der Beispiel-Belt hat weniger Resistances als deiner. Summe aller Begleiter, wenn alle treffen. Die Modifier deiner Beasts, auch Haste Aura, sind nirgends mitgerechnet, sie kommen obendrauf. Gerechnet auf Gegner mit Sniper's Mark. Wolf Pack ist mit 6 Wölfen gerechnet. Items, die du noch nicht hast, sind Beispiele.</p>
+  <tr><td>Jetzt, mit neuem Hammer und Belt</td><td class="num">930.000</td><td class="num">11.000</td></tr>
+  <tr><td>1. Restliche Gems</td><td class="num gain">1.025.000</td><td class="num">11.700</td></tr>
+  <tr><td>2. Marked for Sickness im Tree</td><td class="num gain">1.108.000</td><td class="num">12.300</td></tr>
+  <tr><td>3. Megalomaniac</td><td class="num gain">1.177.000</td><td class="num">12.300</td></tr>
+  <tr><td>4. Kleines Beast mit Shocks statt Werewolf Prowler</td><td class="num gain">1.245.000</td><td class="num">12.300</td></tr>
+  <tr><td>5. Bloodthief Wasp dazu</td><td class="num gain">1.392.000</td><td class="num">12.300</td></tr></table></div>
+  <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 8 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Dein Hammer ist mit 350 % und 20 % Quality gerechnet, im PoB fehlte er. Summe aller Begleiter, wenn alle treffen. Die Modifier deiner Beasts, auch Haste Aura, sind nirgends mitgerechnet, sie kommen obendrauf. Gerechnet auf Gegner mit Sniper's Mark. Wolf Pack ist mit 6 Wölfen gerechnet. Items, die du noch nicht hast, sind Beispiele.</p>
 
   <h2 id="gems">Gems: das ist noch zu tun</h2><ul class="gems">${open.filter(g => !g.later).map(gem).join("")}</ul>
   <h3 class="stage">Für dein nächstes Beast</h3><ul class="gems">${open.filter(g => g.later).map(gem).join("")}</ul>
@@ -73,7 +72,7 @@ function minions() {
   <li><strong>Rapid Attacks II:</strong> 20 % increased Attack Speed.</li>
   <li><strong>Heavy Swing:</strong> 35 % more Physical Damage für 10 % less Attack Speed. Unterm Strich ein klares Plus.</li>
   <li><strong>Minion Mastery:</strong> +1 Gem-Level, etwa 7 % mehr Damage. Heft ist etwas besser, braucht aber Strength.</li>
-  <li><strong>Heft:</strong> 30 % more maximum Physical Damage. Bringt etwa 6 % mehr als Minion Mastery. Drei Stück passen zu deiner Strength: Boar, Zekoa und Wolf Pack.</li>
+  <li><strong>Heft:</strong> 30 % more maximum Physical Damage. Bringt etwa 6 % mehr als Minion Mastery. Es sitzt bei dir schon in allen großen Beasts und im Bären.</li>
   <li><strong>Hulking Minions:</strong> 10 % mehr Damage und mehr Life, kostet sonst aber 30 % mehr Spirit. Darum nur bei Bär und Azmerian Wolf, die kosten kein Spirit.</li>
   </ul></details>
 
@@ -84,7 +83,7 @@ function minions() {
   <li><strong>Nur Hasted oder Extra Chaos Damage?</strong> Nur als Übergang, wenn du gerade einen freien Platz hast.</li>
   <li><strong>Nichts davon?</strong> Töten und weiter.</li></ol>
   <p><strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks hast du schon.</strong> Jeder zählt nur einmal, von den großen fehlt dir nur noch <strong>Breaks Armour</strong>. Ein Beast mit einem davon lohnt sich trotzdem, wenn es ein schwächeres mit demselben Modifier ersetzt. Von jeder Art geht nur eins.</p>
-  <h3 class="stage">Kleine Beasts</h3><p>Du hast jetzt nur etwa <strong>4 % Spirit frei</strong>, mit 20 % Quality auf Zekoa 6 %. Ein kleines Beast passt darum auf zwei Wegen: mit <strong>Lord of Horrors</strong> auf einem Megalomaniac dazu, oder mit <strong>All Damage Shocks</strong> statt dem Werewolf Prowler.</p>
+  <h3 class="stage">Kleine Beasts</h3><p>Du hast jetzt nur etwa <strong>4 % Spirit frei</strong>, mit 20 % Quality auf Zekoa 6 %. Ein kleines Beast passt darum nur im Tausch: <strong>mit All Damage Shocks statt dem Werewolf Prowler.</strong> Danach sind etwa 12 % frei, das reicht genau für eine <strong>Bloodthief Wasp</strong> dazu. Ein Beast mit <strong>Breaks Armour</strong> kann auch Wolf Pack ersetzen.</p>
     <div class="scroll"><table><tr><th>Beast</th><th>Maps</th><th class="num">Spirit</th><th class="num">Damage gegen Hulk</th><th>Haste Aura möglich?</th></tr>
   <tr><td><strong>Crag Leaper</strong></td><td>keine feste bekannt</td><td class="num">12 %</td><td class="num">+26 %</td><td>nein</td></tr>
   <tr><td><strong>Rasp Scavenger</strong> (kleinste Größe)</td><td>Confluence</td><td class="num">14 %</td><td class="num">+17 %</td><td>ja</td></tr>
@@ -116,13 +115,13 @@ function minions() {
   <li><strong>Mit den Begleitern auf etwa 15 % Life bringen,</strong> dann alle ausschalten, auch Bär und Azmerian Wolf. Sonst töten sie das Beast.</li>
   <li><strong>Tame Beast wirken und selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
   <li><strong>Spirit prüfen.</strong> Laut einem Guide kosten mehr Modifier mehr Spirit.</li></ol>
-  <h3 class="stage" id="zekoa">Zekoa neu fangen?</h3><p>Ja, wenn deiner weder Extra Crits noch Enraged hat. Mit Extra Crits macht er etwa 56 % mehr Damage, das sind rund 7 % für das ganze Team.</p>
+  <h3 class="stage" id="zekoa">Zekoa neu fangen?</h3><p>Ja, wenn deiner weder Extra Crits noch Enraged hat. Mit Extra Crits macht er etwa 56 % mehr Damage, das sind rund 8 % für das ganze Team.</p>
   <details open><summary>So bekommst du Zekoa mit guten Modifiern</summary><ol class="way">
   <li><strong>3 Rare Tablets</strong> mit dem Suffix <strong>Unique Monsters have 1 additional Rare Modifier</strong> und eine Waystone mit mindestens 6 Modifiers. Die Tier ist egal.</li>
   <li><strong>Riverside oder Rupture</strong> über die Atlas-Suche finden: Zekoa eintippen, mit Enter weiterspringen.</li>
   <li><strong>Vor dem Boss deinen jetzigen Zekoa ausschalten,</strong> es geht nur ein Unique Beast gleichzeitig.</li>
   <li><strong>Nur bei Extra Crits oder Enraged zähmen,</strong> sonst töten.</li></ol></details>
-  <h3 class="stage" id="spirit">Brauchst du mehr Spirit?</h3><p>Nein, kauf keinen dazu. Beasts kosten Prozent, für sie ist die Menge fast egal. Fest kostet nur noch Wolf Pack (33). Besser ist Reservation Efficiency, zum Beispiel Lord of Horrors.</p>
+  <h3 class="stage" id="spirit">Brauchst du mehr Spirit?</h3><p>Nein, kauf keinen dazu. Beasts kosten Prozent, für sie ist die Menge fast egal. Fest kostet nur noch Wolf Pack (33). Besser ist Reservation Efficiency.</p>
 
   <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
   <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
@@ -141,16 +140,12 @@ function minions() {
   <p><strong>Faustregel:</strong> Ein Modifier aus S reicht zum Zähmen. S plus A oder B ist ein Beast zum Behalten.</p>
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault, Path of Muffins.</p>
 
-  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">1. Marohi Erqi</h3><ol class="nodes gear">
-  ${gear("Marohi Erqi", "marohi-erqi", "ab 0,15 Div", "Waffe. Ersetzt The Hammer of Faith. Etwa 18 % mehr Damage, weil sie mit 20 % Quality rund 30 % mehr Physical Damage hat als dein Hammer.", "marohi", "mindestens 670 % increased Physical Damage, nicht corrupted. Dank Treefingers ist die hohe Strength egal.", "Stun Buildup, Accuracy und Attack Speed. Das betrifft nur deinen eigenen Schlag.")}</ol>
-  <p>Du verlierst dabei 10 % Fire, Cold und Lightning Resistance. Eine Greater Glacial Rune in Treefingers holt Cold zurück. <strong>Willst du nichts umbauen:</strong> Ein anderer Hammer of Faith mit 350 % und 20 % Quality (ab 0,44 Div) bringt auch schon 12 %.</p>
-  <h3 class="stage">2. Megalomaniac mit Lord of Horrors</h3><ol class="nodes gear">
-  ${gear("Megalomaniac", "megalomaniac", "Preis prüfen", "Jewel. Ersetzt den Sapphire Phoenix Curio. Lord of Horrors senkt die Spirit-Kosten so weit, dass ein kleines Beast dazupasst.", "megalord", "Lord of Horrors. Dazu am besten Relentless Fallen oder Armed Force.", "Warlord Leader hast du schon auf dem Amulet. Emboldening Lead wirkt nur, wenn du selbst triffst.")}</ol>
-  <p>Die billigsten Megalomaniacs kosten 0,7 Div, mit Lord of Horrors wohl mehr. Zu teuer? Dann <a href="${esc(TRADE.mega)}" target="_blank" rel="noopener">Armed Force und Relentless Fallen</a>: etwa 6 % mehr Damage, ohne zusätzliches Beast.</p>
-  <h3 class="stage">3. Belt mit +2 Minion Skills</h3><p>Der stärkste Kauf: etwa 15 % mehr Damage. Er ist kein Muss, schau ab und zu nach dem Preis.</p><ul class="plain">
-  ${rare("Belt", "belt", "+2 to Level of all Minion Skills, Life, mindestens 52 % Fire und 45 % Cold Resistance. So viel verlierst du mit deinem jetzigen Belt.", "Chaos Resistance, Strength.", "Flask- und Charm-Werte.")}</ul>
-  <h3 class="stage" id="diamond">Pale Sovereign's Demand: erst mal nicht</h3><p>Der Diamond kostet ab 39 Div und macht dich nur zäher, solange kein weiteres Beast dazukommt. Dafür fehlt dir dann Intelligence. Nimm das Div lieber für den Belt.</p>
-  <h3 class="stage">Das bleibt</h3><p>Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots, der Minion-Ring und der Emerald mit Companion Damage. <strong>Idol of Ralakesh</strong> brauchst du nicht.</p>
+  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">Megalomaniac</h3><ol class="nodes gear">
+  ${gear("Megalomaniac", "megalomaniac", "ab 0,7 Div", "Jewel. Ersetzt den Sapphire Phoenix Curio. Etwa 6 % mehr Damage.", "mega", "zwei davon: Relentless Fallen, Armed Force, Entropic Incarnation, Bringer of Order oder Mass Hysteria. Die ersten beiden sind am besten.", "Warlord Leader hast du schon auf dem Amulet. Emboldening Lead wirkt nur, wenn du selbst triffst.")}</ol>
+  <p>Mein Tipp mit <strong>Lord of Horrors</strong> ist gestrichen, den gibt es auf dem Markt nicht. Als Anoint auf dem Amulet kostet er rund 7 Div und verdrängt Warlord Leader. Das lohnt sich nicht.</p>
+  <h3 class="stage">Später: mehr Chaos Resistance</h3><p>Der neue Belt hat dich 20 % Chaos Resistance gekostet, du bist bei 50 %. Wenn du mal ein Rare tauschst, achte darauf. Fire, Cold und Lightning sind mit dem Hammer voll.</p>
+  <h3 class="stage" id="diamond">Pale Sovereign's Demand: erst mal nicht</h3><p>Der Diamond kostet ab 39 Div und macht dich nur zäher, solange kein weiteres Beast dazukommt. Dafür fehlt dir dann Intelligence. </p>
+  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der neue Belt, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots, der Minion-Ring und der Emerald mit Companion Damage. <strong>Idol of Ralakesh</strong> brauchst du nicht.</p>
 
   <h2 id="tree">Der Tree</h2><p>Offen ist noch <strong>ein Tausch von 4 Punkten</strong> für etwa 8 % mehr Damage und 7 % mehr Effective Hit Pool. Rot kommt raus, Grün rein. Die lila Punkte sind für die nächsten Level.</p>
   <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
@@ -165,7 +160,7 @@ function minions() {
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark. Das ist dein einziger Pflicht-Button.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag macht kaum Damage.</li></ol>
   <p><strong>Vierte Trial:</strong> Eilt nicht. Der erste Punkt gibt nur 10 Spirit. Idolatry danach bringt etwa 4 % Damage, kostet dich mit deinen vielen Runes aber je 24 % Fire, Cold und Lightning Resistance.</p>
   <h2>Ganzen Build ansehen</h2><p>In Path of Building unter Import/Export Build einfügen. Gekaufte Rares darin sind Beispiele.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Waffe, Gems und Tree</button><button class="btn" data-mpob="max">PoB-Code: dazu Megalomaniac und kleines Beast</button><button class="btn" data-mpob="zoo">PoB-Code: alles mit Belt</button><a class="btn" href="https://maxroll.gg/poe2/pob/2e8va90e" target="_blank" rel="noopener">Dein Stand vom 31.12.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Gems und Tree</button><button class="btn" data-mpob="max">PoB-Code: dazu Megalomaniac</button><button class="btn" data-mpob="zoo">PoB-Code: alles mit zwei kleinen Beasts</button><a class="btn" href="https://maxroll.gg/poe2/pob/kb8wai0e" target="_blank" rel="noopener">Dein Stand vom 31.12.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
 function mZoom(f, cx = 0.5, cy = 0.5) {
