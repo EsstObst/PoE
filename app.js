@@ -22,7 +22,7 @@ async function copy(text, ok) {
 }
 
 // ---------- Aufgaben ----------
-const allTasks = () => [...DATA.tasks, ...state.own.map(o => ({ ...o, when: "later", steps: [], own: true }))];
+const allTasks = () => [...DATA.tasks.filter(t => !t.old), ...state.own.map(o => ({ ...o, when: "later", steps: [], own: true }))];
 const isDone = t => t.done || (t.steps.length ? t.steps.every((_, i) => state.done[`${t.id}:${i}`]) : !!state.done[t.id]);
 const count = t => t.steps.filter((_, i) => state.done[`${t.id}:${i}`]).length;
 const focusTask = () => {
@@ -46,7 +46,7 @@ const PAGES = {
   tasks: { name: "Alle Aufgaben", icon: "img/medallions/quipolatl.webp", render: tasksPage },
   mercy: { name: "EsstMercy", icon: DATA.areas.mercy.icon, render: mercy },
   huntress: { name: "Huntress", icon: DATA.areas.huntress.icon, render: huntress },
-  minions: { name: "Minion-Umbau", icon: "img/uniques/treefingers.png", render: minions },
+  minions: { name: "Minion-Zoo", icon: "img/uniques/treefingers.png", render: minions },
   temple: { name: "Vaal Temple", icon: DATA.areas.temple.icon, render: temple },
   expedition: { name: "Expedition", icon: "img/boons/vorana.webp", render: expedition },
   abyss: { name: "Abyss", icon: "img/atlas/dark-depths.webp", render: abyss },
@@ -77,7 +77,7 @@ function tasksPage() {
   <select name="area" aria-label="Bereich">${Object.entries(DATA.areas).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join("")}</select><button class="btn main">Hinzufügen</button></form>`;
 }
 
-const areaTasks = a => `<h2>Offen</h2>${DATA.tasks.filter(t => t.area === a && !isDone(t)).map(taskHtml).join("") || "<p>Alles erledigt.</p>"}`;
+const areaTasks = a => `<h2>Offen</h2>${DATA.tasks.filter(t => !t.old && t.area === a && !isDone(t)).map(taskHtml).join("") || "<p>Alles erledigt.</p>"}`;
 const list = a => `<ul class="plain">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
 function mercy() {
@@ -101,7 +101,7 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <p><strong>Du bist Level 72 und in den Maps.</strong> Der aktuelle Plan steht auf der Seite Minion-Umbau.</p><p class="row"><a class="btn main" href="#minions">Minion-Umbau öffnen</a></p><h1 class="stage">Archiv: Kampagne</h1><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
+  <p><strong>Du bist Level 72 und in den Maps.</strong> Dein Zoo macht in Path of Building etwa 622.000 Damage pro Sekunde, gestern Abend waren es noch 145.000. Alle Resistances stehen bei 70 % oder mehr.</p><p class="row"><a class="btn main" href="#minions">Minion-Zoo öffnen</a></p>${areaTasks("huntress")}<h2>Archiv</h2><details><summary>Kampagne und Feuer-Build (nicht mehr aktuell)</summary><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
   <h3 class="stage">Deine 10 Passive-Punkte</h3><ol class="way">
   <li><strong>Staunching (2 Punkte).</strong> Erst Life Flask Recovery, dann Staunching. Deine Life Flask füllt sich ständig von selbst auf, dazu 10 Strength.</li>
   <li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte, alle auf Strength. Dann 4 mal Companion Damage. Mit Inspiring Ally zählt das auch für dich.</li>
@@ -178,7 +178,7 @@ function huntress() {
   <h2>Was Spaß machen könnte</h2>${list(["Beasts sammeln: Tame Beast behält bis zu vier Modifier des Rare Beasts. Such dir eins mit Haste Aura.", "Bosse durchprobieren: Neben Silverfist gehen laut Guide auch die drei Bosse am Ende der Trial of Chaos.", "Blitz-Kombi: Skysliver, Levinstone, Lightning Spear und Herald of Thunder. Damit springen die Blitze durch die ganze Gruppe."])}
   <h2>So zähmst du</h2><p>Tame Beast hüllt das Beast für kurze Zeit in Wisps. Stirbt es in dieser Zeit, sitzt es im Gem und du kannst es rufen. Spar dir den Skill beim Boss also für den Schluss auf. Zum Wechseln lässt du den Gem beim Händler entzaubern.</p>
   <p>Ein gezähmter Boss kann gleichzeitig aktiv sein. Mit <strong>Trusted Kinship</strong> im Passive Tree sind zwei verschiedene Companions möglich.</p>
-  <p class="row"><a class="btn" href="https://poe2source.com/build-guides/twister-huntress" target="_blank" rel="noopener">Speer-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Begleiter im Endgame</a></p>`;
+  <p class="row"><a class="btn" href="https://poe2source.com/build-guides/twister-huntress" target="_blank" rel="noopener">Speer-Guide</a><a class="btn" href="https://rankedboost.com/path-of-exile-2/builds/tame-beast-spirit-walker/" target="_blank" rel="noopener">Begleiter im Endgame</a></p></details>`;
 }
 
 const linkTasks = l => `<h2>Aufgaben</h2>${DATA.tasks.filter(t => t.link === l).map(taskHtml).join("")}`;

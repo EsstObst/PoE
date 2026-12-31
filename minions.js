@@ -1,11 +1,9 @@
 "use strict";
-// Seite "Minion-Umbau" mit zoombarem Passive Tree. Daten: tree-minions.js, Haken: Aufgabe "huntress-mb-tree4".
-const M_TASK = "huntress-mb-tree4";
+// Seite "Minion-Zoo" mit zoombarem Passive Tree. Daten: tree-minions.js. Der Haken für Schritt 0 ist der erste Schritt der Aufgabe "huntress-z1-today".
+const M_TASK = "huntress-z1-today";
 const M_STATE = { keep: ["Behalten", "#e2b04a"], out: ["Zurücknehmen", "#ff6b5c"], new: ["Neu nehmen", "#6fe08a"], attr: ["Attribut umstellen", "#7cc4ff"], later: ["Später", "#c79bff"], start: ["Start", "#f0e6cb"] };
 const M_WHY = [
-  "+25 Dexterity. Du hast danach noch 130 und brauchst höchstens 126.",
-  "Companions deal 12% increased Damage. Ein kleiner Punkt neben Lifelong Friend, bitte im Tree zeigen lassen.",
-  "2 mal Strength auf Intelligence. Wolf Pack auf Level 17 braucht 70 Intelligence, du hättest sonst 68.",
+  "2 mal Strength auf Intelligence. Danach hast du 79 Strength und 78 Intelligence. Wolf Pack auf Level 17 braucht je 70.",
   "Je Punkt: 10% increased Armour, Evasion and Energy Shield und mehr Life für die Begleiter. Zusammen etwa 7 % mehr Effective Hit Pool.",
   "Mehr Damage und Schutz: Sturdy Ally, Captivating Companionship und die Punkte dorthin.",
 ];
@@ -13,7 +11,7 @@ let mBox = null, mStep = -1, mNode = null, mDrag = null;
 const mNodes = new Map(MINION_TREE.nodes.map(n => [n[0], n]));
 const mBounds = (p, m) => { const xs = p.map(n => n[1]), ys = p.map(n => n[2]), x = Math.min(...xs) - m, y = Math.min(...ys) - m; return [x, y, Math.max(...xs) + m - x, Math.max(...ys) + m - y]; };
 const mHome = () => mBounds(MINION_TREE.nodes.filter(n => ["keep", "new", "start"].includes(n[4])), 500);
-const mKey = i => `${M_TASK}:${i}`;
+const mKey = i => i === 0 ? `${M_TASK}:0` : "";
 
 function mTree() {
   const R = [42, 78, 105, 62];
@@ -46,94 +44,52 @@ function mStepRow([kind, name, count], i) {
 }
 function minions() {
   const gear = (n, img, price, why, key, want, skip) => `<li><img src="img/uniques/${img}.png" alt=""><div><strong>${n}</strong><br>${why}<br><strong>Darauf achten:</strong> ${want}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Mit diesen Werten suchen</a></div><span class="num dim">${price}</span></li>`;
-  const gem = g => `<li class="gem"><h3>${esc(g.name)}</h3><p class="dim">${esc(g.meta)}</p>${g.sup.length ? `<ol>${g.sup.map(([n, has, note]) => `<li><span>${esc(n)}${note ? ` <span class="dim">(${esc(note)})</span>` : ""}</span>${has ? `<span class="dim">hast du</span>` : `<strong class="gain">einsetzen</strong>`}</li>`).join("")}</ol>` : ""}${g.out ? `<p><strong class="gout">Raus:</strong> ${esc(g.out)}</p>` : ""}${g.why ? `<p>${esc(g.why)}</p>` : ""}${g.corrupt ? `<p class="dim">Corrupten lohnt sich, siehe unten.</p>` : ""}</li>`;
-  const beast = (n, where, dps, when) => `<tr><td><strong>${n}</strong></td><td>${where}</td><td class="num">${dps}</td><td>${when}</td></tr>`;
+  const gem = g => `<li class="gem"><h3>${esc(g.name)}</h3><p class="dim">${esc(g.meta)}</p><p>${esc(g.todo)}</p>${g.sup.length ? `<ol>${g.sup.map(([n, has]) => `<li><span>${esc(n)}</span>${has ? `<span class="dim">hast du</span>` : `<strong class="gain">einsetzen</strong>`}</li>`).join("")}</ol>` : ""}</li>`;
+  const open = GEMS.filter(g => g.todo), ready = GEMS.filter(g => !g.todo);
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
-  return `<h1>Minion-Umbau</h1><p>Deine neuen Items sind richtig gut: Amulet, Helmet und Boots bleiben. Du hältst jetzt mehr als dreimal so viel aus wie vorher. Es fehlen noch <strong>der zweite Ring, zwei Sockets in The Fallen Formation und alle drei Jewels</strong>. Der größte Sprung kostet aber fast nichts: die Gems.</p>
-  <p class="row"><a class="btn" href="#minions" data-mgo="next">So geht es weiter</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a><a class="btn" href="#minions" data-mgo="auras">Auren</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="zoo">Deine Begleiter</a></p>
-  <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage der Begleiter pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
-  <tr><td>Jetzt</td><td class="num">145.000</td><td class="num">5.800</td></tr>
-  <tr><td>1. Gems und Tree, mit Skeletal Sniper und Wolf Pack</td><td class="num gain">439.000</td><td class="num">5.100</td></tr>
-  <tr><td>2. Crag Leaper und Feral Primate</td><td class="num gain">575.000</td><td class="num">5.100</td></tr>
-  <tr><td>3. 20 % Quality auf alle Beast-Gems, dazu die Bloodthief Wasp</td><td class="num gain">626.000</td><td class="num">5.100</td></tr>
-  <tr><td>4. Zweiter Ring mit Minion Damage, Runes in Body Armour und Gloves</td><td class="num gain">721.000</td><td class="num gain">8.000</td></tr>
-  <tr><td>5. 2 Sapphires und Megalomaniac</td><td class="num gain">898.000</td><td class="num">8.000</td></tr>
-  <tr><td>6a. Belt mit +2 Minion Skills</td><td class="num gain">1.045.000</td><td class="num">7.200</td></tr>
-  <tr><td>6b. Oder ohne diesen Belt: Diamond, zweiter Minion-Ring, Bramble Ape</td><td class="num gain">966.000</td><td class="num gain">9.200</td></tr>
-  <tr><td>Alles zusammen</td><td class="num gain">1.119.000</td><td class="num gain">8.800</td></tr></table></div>
-  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Effective Hit Pool heißt: so viel Damage hältst du im Schnitt aus. Items, die du noch nicht hast, sind Beispiele. Annahme: The Fallen Formation und The Mórrigan's Balance zählen im Spiel beide. Wolf Pack ist mit 6 Wölfen gerechnet, der Azmerian Wolf mit 5 Supports.</p>
-  <h2 id="next">So geht es weiter</h2><ol class="way">
-  <li><strong>Gems umstellen (heute, etwa 1,5 Div).</strong> Die Liste steht direkt hier drunter. Discipline ausschalten, du brauchst den Spirit für die Beasts.</li>
-  <li><strong>Tree:</strong> Der Punkt ist getauscht. Jetzt noch 2 Attribut-Punkte von Strength auf Intelligence. Das Intelligence brauchst du für Wolf Pack auf Level 17.</li>
-  <li><strong>Crag Leaper und Feral Primate zähmen.</strong> Dein Spirit reicht für beide, auch mit Wolf Pack.</li>
-  <li><strong>Alle Beast-Gems auf 20 % Quality, dann die Bloodthief Wasp zähmen.</strong> Lass in der Wasp erst einmal Heavy Swing und Minion Mastery weg: Für alle Supports brauchst du 80 Strength und 80 Intelligence, du hast 79 und 78. Danach bleiben etwa 19 Spirit frei.</li>
-  <li><strong>Resistances: erledigt.</strong> Fire, Cold und Lightning stehen bei 75 %.</li>
-  <li><strong>Greater Body Rune in die Gloves</strong> statt der Greater Iron Rune: +75 Life.</li>
-  <li><strong>Drei Jewels kaufen.</strong> Deine Sockets im Tree sind noch leer.</li>
-  <li><strong>Danach Belt oder Diamond,</strong> je nachdem, was du günstiger bekommst.</li></ol>
-  <p><strong>Idol of Ralakesh (etwa 16 Div) kannst du dir sparen.</strong> Das hatte ich dir für die Wasp empfohlen. Mit Quality auf den Gems und ohne Hulking Minions im Silverfist passt sie auch so.</p>
-  <h2 id="gems">Gems</h2><p>Die Supports sind nach Wirkung sortiert. Hast du weniger Sockets, lass die unteren weg. Den gleichen Support darfst du in mehreren Skills benutzen.</p>
-  <ul class="gems">${GEMS.map(gem).join("")}</ul>
-  <h3 class="stage">Warum diese Supports?</h3><ul class="plain">
+  return `<h1>Dein Minion-Zoo</h1><p>Dein Zoo macht jetzt etwa <strong class="gain">622.000 Damage</strong>, gestern Abend waren es 145.000. Fire, Cold und Lightning Resistance sind voll, die Supports sitzen. Jetzt fehlen vor allem noch <strong>ein weiteres Beast und ein paar Gem-Level</strong>.</p>
+  <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
+  <h2 id="next">Deine nächsten To-dos</h2><p>Von oben nach unten. Aufklappen zeigt die Schritte zum Abhaken.</p>
+  ${DATA.tasks.filter(t => t.link === "minions" && !t.old).map(taskHtml).join("")}
+  <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
+  <tr><td>Jetzt</td><td class="num">622.000</td><td class="num">7.800</td></tr>
+  <tr><td>1. Kleine Upgrades von heute</td><td class="num gain">684.000</td><td class="num gain">8.500</td></tr>
+  <tr><td>2. Crag Leaper</td><td class="num gain">794.000</td><td class="num">8.500</td></tr>
+  <tr><td>3. Megalomaniac</td><td class="num gain">839.000</td><td class="num">8.500</td></tr>
+  <tr><td>4. Zekoa mit Extra Crits statt Silverfist</td><td class="num gain">916.000</td><td class="num">8.500</td></tr>
+  <tr><td>5. Bramble Ape und Wasp statt Bramble Hulk</td><td class="num gain">1.018.000</td><td class="num">8.500</td></tr>
+  <tr><td>6. Belt mit +2 Minion Skills</td><td class="num gain">1.195.000</td><td class="num">7.300</td></tr>
+  <tr><td>7. Diamond, zweiter Minion-Ring, Feral Primate</td><td class="num gain">1.310.000</td><td class="num gain">8.900</td></tr></table></div>
+  <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Die Modifier deiner Beasts, auch Haste Aura, sind nicht mitgerechnet, nur Extra Crits auf Zekoa. Wolf Pack ist mit 6 Wölfen gerechnet. Items, die du noch nicht hast, sind Beispiele.</p>
+
+  <h2 id="gems">Gems: das ist noch zu tun</h2><ul class="gems">${open.filter(g => !g.later).map(gem).join("")}</ul>
+  <h3 class="stage">Für die nächsten Beasts</h3><ul class="gems">${open.filter(g => g.later).map(gem).join("")}</ul>
+  <h3 class="stage">Fertig, nichts ändern</h3><ul class="plain">${ready.map(g => `<li><strong>${esc(g.name)}:</strong> ${esc(g.meta)}.</li>`).join("")}
+  <li><strong>Discipline:</strong> anlassen. Es kostet dich laut Path of Building kein Spirit und bringt etwa 4 % mehr Effective Hit Pool. Mein früherer Tipp, es auszuschalten, war falsch.</li></ul>
+  <details><summary>Warum diese Supports?</summary><ul class="plain">
   <li><strong>Feeding Frenzy II:</strong> 35 % more Damage, der stärkste Support. Dafür bekommen die Begleiter 30 % more Damage ab. Sie beleben sich selbst wieder, das ist also in Ordnung.</li>
   <li><strong>Brutality II statt Pure Brutality:</strong> Dein Tree gibt den Begleitern extra Cold und Chaos Damage. Pure Brutality würde das wegwerfen.</li>
   <li><strong>Rapid Attacks II:</strong> 20 % increased Attack Speed.</li>
   <li><strong>Heavy Swing:</strong> 35 % more Physical Damage für 10 % less Attack Speed. Unterm Strich ein klares Plus.</li>
   <li><strong>Minion Mastery:</strong> +1 Gem-Level, etwa 7 % mehr Damage. Der schwächste von den fünf, darum zuletzt.</li>
-  <li><strong>Discipline aus dem Sceptre ausschalten.</strong> Es kostet Spirit, und du nutzt kaum Energy Shield.</li></ul>
-  <h3 class="stage" id="wolf">Lohnt sich Wolf Pack?</h3><p><strong>Ja, nimm es mit.</strong> Mit deinen Items machen 6 Wölfe zusammen etwa 82.000 Damage, so viel wie ein Crag Leaper. Es kostet dich etwa 33 Spirit, ein gezähmtes Beast etwa 43, und du musst nichts zähmen. Mit 20 % Quality kommt laut Datenbank ein siebter Wolf dazu.</p>
-  <p class="dim">Path of Building zählt nur einen Wolf, die 6 habe ich hochgerechnet. Im Spiel treffen selten alle gleichzeitig. Bleiben bei dir mindestens 10 Spirit frei, tausch Minion Mastery im Wolf Pack gegen Hulking Minions, das ist etwas stärker.</p>
-  <h3 class="stage" id="corrupt">Gems gleich corrupten: der Weg zu Level 21</h3><p>Dein Trick stimmt. Ein +1 vom Corrupten bleibt am Gem, auch wenn du ihn später hochlevelst. Aus Level 20 wird dann 21. Du corruptest also einen billigen Gem mit niedrigem Level statt eines teuren.</p>
-  <ol class="way"><li><strong>Billigen Gem schneiden.</strong> Wolf Pack geht ab Level 8, Tame Beast ab Level 7.</li>
-  <li><strong>Perfect Jeweller's Orb</strong> (etwa 0,28 Div): setzt ihn sofort auf 5 Sockets.</li>
-  <li><strong>Gemcutter's Prisms</strong> (je etwa 0,01 Div) bis 20 % Quality. Beides muss vorher passieren, danach geht es nicht mehr.</li>
-  <li><strong>Vaal Orb</strong> (etwa 0,01 Div).</li>
-  <li><strong>Erst jetzt hochleveln.</strong> Level 20 geht ab Character-Level 90, das +1 wirkt aber sofort.</li></ol>
-  <div class="scroll"><table><tr><th>Ergebnis</th><th>Was dann?</th></tr>
-  <tr><td>+1 Level</td><td><strong class="gain">Treffer.</strong> Behalten und hochleveln.</td></tr>
-  <tr><td>Nichts, +1 Socket oder mehr Quality</td><td>Ganz normal benutzen. Bei 5 Sockets bewirkt +1 Socket nichts.</td></tr>
-  <tr><td>Weniger Quality</td><td>Geht zur Not. Bei Beasts prüfen, ob dein Spirit noch reicht.</td></tr>
-  <tr><td>−1 Level oder −1 Socket</td><td>Weg damit, neuen Gem nehmen.</td></tr></table></div>
-  <ul class="plain"><li><strong>Bei Beasts: den Tame Beast Gem corrupten, bevor du zähmst.</strong> Geht es schief, verlierst du nur den Gem und nicht dein Beast. Das +1 soll beim Zähmen erhalten bleiben, das steht so in einem älteren Patch. Prüf es beim ersten Beast.</li>
-  <li><strong>Silverfist und Boar, die du jetzt hast, nicht corrupten.</strong> Bau dir nebenbei neue Gems und zähm neu, sobald einer +1 hat.</li>
-  <li><strong>Nicht nötig:</strong> Pain Offering, Skeletal Sniper und Sniper's Mark. Bär und Azmerian Wolf sind keine eigenen Gems.</li>
-  <li><strong>Wie viel bringt es?</strong> +1 auf allen sechs Gems sind etwa 5 % mehr Damage. Die Chance auf +1 liegt nach Schätzungen aus der Community bei etwa 1 zu 8, ein Versuch kostet rund 0,33 Div. Corrupte also jeden neuen Gem einmal. Ganze Serien lohnen sich erst, wenn Ring und Jewels da sind.</li></ul>
-  <h2 id="tree">Der Tree</h2><p>Bond of the Viper hast du schon genommen, sehr gut. Es fehlt nur noch <strong>ein Tausch</strong>, dazu 2 Attribut-Punkte.</p>
-  <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
-  <div id="mcanvas">${mTree()}</div><div class="row"><button class="btn" data-mzoom="0.7" aria-label="Näher">+</button><button class="btn" data-mzoom="1.4" aria-label="Weiter weg">−</button><button class="btn" data-mzoom="home">Ganzer Plan</button></div><div id="minfo">${mInfo()}</div></div>
-  <ol class="msteps">${MINION_TREE.steps.map(mStepRow).join("")}</ol></div>
-  <p>So findest du es im Spiel: Suchwort kopieren, im Passive Tree in das Suchfeld einfügen. Die passenden Punkte leuchten dann auf.</p>
-  <h2 id="shop">Einkaufsliste</h2><p>„Auch gut“ ist Bonus: Hast du zwei ähnliche Items zur Auswahl, nimm das mit mehr davon. Keine Treffer? Dann im Filter zuerst Life senken.</p>
-  <h3 class="stage">1. Zweiter Ring</h3><ul class="plain">
-  ${rare("Ring mit Minion Damage", "ring", "Minions deal 20 % oder mehr increased Damage, Life, 38 % oder mehr Lightning Resistance und 15 % oder mehr Cold Resistance.", "Minions have increased Attack and Cast Speed (fast so gut wie Damage), Minions have increased maximum Life, etwas Strength und Intelligence für die letzten Supports.", "Damage für dich selbst, Mana, Cast Speed. Chaos Resistance hast du mit 70 % schon genug.")}
-  ${rare("Günstiger: normaler Ring", "ringplain", "Life, 38 % oder mehr Lightning Resistance, 15 % oder mehr Cold Resistance.", "mehr Life, Intelligence.", "")}</ul>
-  <h3 class="stage">2. Die drei Jewel Sockets im Tree</h3><ul class="plain">
-  ${rare("2 Sapphires (Rare)", "sapphire", "Minions deal 9 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed.", "Minions have increased Critical Damage Bonus (etwa halb so gut wie Minion Damage), Damage taken Recouped as Life, Minion Resistances, +1 % to Maximum Cold Resistance.", "Spell Damage, Mana, Energy Shield.")}
-  ${rare("Alternative: Emerald (Rare)", "jewel", "Companions deal 15 bis 18 % increased Damage. Allein stärker als Minion Damage auf dem Sapphire, dafür fehlen Attack Speed und Crit.", "increased Evasion Rating (18 % sind etwa 3 % mehr Effective Hit Pool), Companions have increased maximum Life, Movement Speed, +1 % to Maximum Lightning Resistance, Stun Threshold.", "Bow, Spear, Projectile und eigener Attack Damage.")}
-  </ul><ol class="nodes gear">
-  ${gear("Megalomaniac", "megalomaniac", "ab 1 Div", "Jewel. Vergibt feste Notables, ohne dass du Punkte ausgibst. Mit Armed Force und Relentless Fallen etwa 10 % mehr Damage.", "mega", "zwei von diesen: Armed Force, Relentless Fallen, Entropic Incarnation, Bringer of Order. Der Link sucht die ersten beiden.", "Emboldening Lead wirkt nur, wenn du selbst triffst. Warlord Leader hast du schon auf dem Amulet.")}</ol>
-  <h3 class="stage">3. Belt mit +2 Minion Skills</h3><p>Dein Belt ist gut und kann bleiben. Der Minion-Belt bringt etwa 16 % mehr Damage. Er ist kein Muss, schau ab und zu nach dem Preis.</p><ul class="plain">
-  ${rare("Belt", "belt", "+2 to Level of all Minion Skills, Life, mindestens 50 % Fire und 35 % Cold Resistance. Dein jetziger Belt bringt viel Fire, Cold und Chaos Resistance, das fehlt dir sonst.", "Chaos Resistance, Strength.", "Flask- und Charm-Werte.")}</ul>
-  <h3 class="stage" id="diamond">4. Pale Sovereign's Demand</h3><p>Für den Diamond brauchst du 4 Items mit einer Minion-Zeile. Helmet und Amulet hast du, dazu kommt der neue Ring. Als viertes geht der Minion-Belt <strong>oder ein zweiter Minion-Ring statt des Evergrasping Ring</strong>. Mit nur drei solchen Items verlierst du Damage, also nicht vorher kaufen.</p><ol class="nodes gear">
-  ${gear("Pale Sovereign's Demand", "pale-sovereigns-demand", "ab ca. 35 Div", "Ersetzt einen der beiden Sapphires. Mit zweitem Minion-Ring und Bramble Ape etwa 8 % mehr Damage und 16 % mehr Effective Hit Pool.", "diamond", "<strong>Lesser Leadership, Moderate Bond und Greater Vitae.</strong> Die Namen müssen genau stimmen. Der Preis gilt für irgendeine Kombination, deine kann mehr kosten.", "alle anderen Affinities.")}</ol>
-  <ul class="plain"><li><strong>Moderate Bond:</strong> Mit 4 Minion-Items kosten Begleiter weniger Spirit. Dann passt auch noch eine Bramble Ape dazu. Mit ihren Supports brauchst du 90 Strength und 90 Intelligence, plan dafür Attribute auf Ring oder Belt ein.</li>
-  <li><strong>Greater Vitae:</strong> braucht Life auf 7 Items. Sechs hast du schon, der neue Ring mit Life ist das siebte. Dann heilt es dich voll, wenn du auf Low Life fällst, höchstens alle 30 Sekunden. Path of Building rechnet das nicht mit.</li></ul>
-  <p><a class="btn" href="${esc(TRADE.ring2)}" target="_blank" rel="noopener">Zweiten Minion-Ring suchen</a></p>
-  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots und Belt. Der Evergrasping Ring bleibt, bis du den Diamond kaufst.</p>
-  <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag wäre nur etwa 2 % vom Gesamtschaden.</li></ol>
-  <h2 id="auras">Welches Beast, wo und mit welchem Modifier?</h2><p>Team-Modifier helfen allen Begleitern, du brauchst jeden nur einmal. Auf welchem Beast sie sitzen, ist egal. <strong>Hasted</strong> hilft dagegen nur dem Beast selbst.</p>
-  <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Bester Modifier</th><th>Auch gut</th></tr>
-  <tr><td>Diretusk Boar</td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Maps: Steppe, Sump</td><td><strong>Haste Aura</strong></td><td>Extra Crits, Enraged</td></tr>
-  <tr><td>Zekoa</td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
-  <tr><td>Crag Leaper</td><td>Vastiri Outskirts (Akt 2)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr>
-  <tr><td>Bramble Ape (statt Feral Primate)</td><td>Hunting Grounds (Akt 1), Map: Untainted Paradise</td><td><strong>Haste Aura, falls der Boar keine hat</strong></td><td>All Damage Shocks, Breaks Armour, Extra Physical Damage Aura</td></tr>
-  <tr><td>Bloodthief Wasp</td><td>Sandswept Marsh (Akt 3)</td><td><strong>Extra Crits</strong></td><td>Enraged, Hasted</td></tr></table></div>
-  <ul class="plain"><li><strong>Was es bringt:</strong> Haste Aura etwa 13 % mehr Damage für alle, Extra Physical Damage Aura etwa 7 %. Extra Crits macht Zekoa rund 55 % stärker, die anderen Beasts gut 20 %.</li>
-  <li><strong>Boar mit Haste Aura:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Begleiter ausschalten, Boar ansehen. Passt der Modifier nicht: Boar leben lassen, Esc, Respawn at Checkpoint.</li>
-  <li><strong>Zekoa:</strong> Boss in Riverside und Rupture. Tablets mit „Unique Monsters have 1 additional Rare Modifier“ geben ihm die Modifier.</li>
-  <li><strong>Mighty Silverfist</strong> behältst du, bis du Zekoa hast. Nur ein Unique Beast geht gleichzeitig. Haste Aura können Crag Leaper und Wasp laut Guide nicht haben.</li>
-  <li><strong>Bramble Ape statt Feral Primate:</strong> gleicher Damage, fast gleiche Spirit-Kosten. Der Feral Primate ist ein schnelles Beast und kann Haste Aura wohl nicht haben. Hast du schon einen guten, behalte ihn.</li>
-  <li>Mehr Modifier kosten laut Guide mehr Spirit. Ein oder zwei gute reichen.</li></ul>
+  </ul></details>
+
+  <h2 id="auras">Beasts zähmen</h2><p>Haste Aura hast du. Such jetzt die Team-Modifier, die noch fehlen: <strong>All Damage Shocks</strong> und <strong>Breaks Armour</strong>. Jeden brauchst du nur einmal, egal auf welchem Beast.</p>
+  <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Danach suchen</th><th>Welcher Gem</th></tr>
+  <tr><td><strong>1. Crag Leaper</strong></td><td>Vastiri Outskirts (Akt 2)</td><td><strong>All Damage Shocks oder Breaks Armour</strong>, sonst Extra Crits, Enraged</td><td>mit +1, falls du noch einen hast</td></tr>
+  <tr><td><strong>2. Zekoa</strong></td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong>, dazu Enraged oder Hasted</td><td>der mit 23 % Quality und +1</td></tr>
+  <tr><td><strong>3. Bramble Ape</strong></td><td>Hunting Grounds (Akt 1), Map: Untainted Paradise</td><td><strong>Haste Aura</strong>, weil er den Hulk ersetzt</td><td>normal</td></tr>
+  <tr><td><strong>4. Bloodthief Wasp</strong></td><td>Sandswept Marsh (Akt 3)</td><td>den Team-Modifier, der noch fehlt, sonst Extra Crits</td><td>normal</td></tr>
+  <tr><td>5. Feral Primate</td><td>Jungle Ruins (Akt 3)</td><td>Extra Crits oder Enraged</td><td>normal, erst mit dem Diamond</td></tr></table></div>
+  <h3 class="stage">So zähmst du</h3><ol class="way">
+  <li><strong>Alle Begleiter ausschalten,</strong> auch Bär und Azmerian Wolf. Sonst töten sie das Beast.</li>
+  <li><strong>Modifier ansehen.</strong> Passt nichts: leben lassen, Esc, Respawn at Checkpoint. Oder am Waypoint mit Strg+Klick eine neue Instanz öffnen.</li>
+  <li><strong>Fast tot schlagen, Tame Beast wirken, selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
+  <li><strong>Spirit prüfen.</strong> Mehr Modifier kosten laut Guide mehr Spirit.</li></ol>
+  <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis du sie auf einem Ape hast.</li>
+  <li><strong>Nur ein Unique Beast geht gleichzeitig,</strong> also Silverfist oder Zekoa. Zekoa ist gleich stark, kann aber Rare Modifier haben.</li>
+  <li><strong>Das +1 bleibt beim Zähmen.</strong> Dein Boar und dein Hulk haben es laut Path of Building behalten.</li>
+  <li><strong>Boar mit besseren Modifiern:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Nur nebenbei, dein Boar ist fertig ausgebaut.</li></ul>
   <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
   <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
   <tr><td><strong>S</strong></td><td>Haste Aura</td><td>alle +13 bis 16 %</td></tr>
@@ -150,24 +106,30 @@ function minions() {
   <tr><td><strong>D</strong></td><td>Resistances, Accurate, Evasive, Siphons, Volatile, Explosionen, Minion-Modifier</td><td>egal</td></tr></table></div>
   <p><strong>Faustregel:</strong> Ein Modifier aus S reicht zum Zähmen. S plus A oder B ist ein Beast zum Behalten.</p>
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault, Path of Muffins.</p>
-  <h2 id="zoo">Der Zoo</h2><p>Jedes weitere Beast ist reiner Gewinn, solange dein Spirit reicht.</p>
-  <h3 class="stage">Deine Begleiter mit allen Items aus der Liste</h3><div class="scroll"><table><tr><th>Begleiter</th><th>Wo zähmen</th><th class="num">Damage</th><th>Wann</th></tr>
-  ${beast("Bär", "Ascendancy", "165.000", "hast du")}
-  ${beast("Mighty Silverfist", "Jungle Ruins", "115.000", "hast du")}
-  ${beast("Diretusk Boar", "Infested Barrens, Maps: Steppe, Sump", "147.000", "hast du")}
-  ${beast("Crag Leaper", "Vastiri Outskirts (Akt 2), Maps", "116.000", "als Nächstes zähmen")}
-  ${beast("Feral Primate", "Jungle Ruins (Akt 3), Maps", "105.000", "als Nächstes zähmen")}
-  ${beast("Azmerian Wolf", "steckt in Sylvan's Effigy", "152.000", "hast du, Supports fehlen")}
-  ${beast("Wolf Pack (6 Wölfe)", "Uncut Spirit Gem, nicht zähmen", "111.000", "sofort")}
-  ${beast("Bloodthief Wasp", "Sandswept Marsh (Akt 3), Maps", "101.000", "mit 20 % Quality auf den Beast-Gems")}
-  ${beast("Bramble Ape", "Hunting Grounds (Akt 1), Maps", "107.000", "mit Diamond")}</table></div>
-  <ul class="plain"><li>Nur Rare Beasts lassen sich zähmen. Welche Modifier gut sind, steht unter <a href="#minions" data-mgo="auras">Auren</a>. Ein Beast behält bis zu vier Modifier.</li>
-  <li>Jedes Beast kostet einen Prozentsatz deines Spirits. Mehr Spirit hilft also kaum, Reservation Efficiency schon. Genau die gibt dir Quality auf dem Gem. Mit Silverfist, Boar, Crag Leaper, Feral Primate und Wolf Pack bleiben etwa 42 Spirit frei.</li>
-  <li><strong>Zekoa statt Silverfist:</strong> gleicher Grundschaden, aber Zekoa kann mit Tablets Rare Modifier haben. Mehr dazu unter <a href="#minions" data-mgo="auras">Auren</a>.</li></ul>
+
+  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">1. Megalomaniac</h3><ol class="nodes gear">
+  ${gear("Megalomaniac", "megalomaniac", "ab 1 Div", "Jewel. Ersetzt den Sapphire Phoenix Curio. Etwa 6 % mehr Damage.", "mega", "Armed Force und Relentless Fallen. Entropic Incarnation oder Bringer of Order gehen auch.", "Warlord Leader hast du schon auf dem Amulet. Emboldening Lead wirkt nur, wenn du selbst triffst.")}</ol>
+  <h3 class="stage">2. Belt mit +2 Minion Skills</h3><p>Der stärkste Kauf: etwa 17 % mehr Damage. Er ist kein Muss, schau ab und zu nach dem Preis.</p><ul class="plain">
+  ${rare("Belt", "belt", "+2 to Level of all Minion Skills, Life, mindestens 52 % Fire und 45 % Cold Resistance. So viel verlierst du mit deinem jetzigen Belt.", "Chaos Resistance, Strength.", "Flask- und Charm-Werte.")}</ul>
+  <h3 class="stage" id="diamond">3. Pale Sovereign's Demand und zweiter Minion-Ring</h3><p>Beides zusammen kaufen: Der Diamond braucht 4 Items mit einer Minion-Zeile. Helmet, Amulet und Ring hast du, der zweite Ring ist das vierte und ersetzt den Evergrasping Ring.</p><ul class="plain">
+  ${rare("Zweiter Minion-Ring", "ring2", "Minions deal 20 % oder mehr increased Damage und Life.", "Minions have increased Attack and Cast Speed, Resistances, Strength und Intelligence.", "Damage für dich selbst, Mana, Cast Speed.")}</ul><ol class="nodes gear">
+  ${gear("Pale Sovereign's Demand", "pale-sovereigns-demand", "ab ca. 35 Div", "Ersetzt den zweiten Sapphire. Mehr Effective Hit Pool und etwa 40 Spirit frei, das reicht für den Feral Primate.", "diamond", "<strong>Lesser Leadership, Moderate Bond und Greater Vitae.</strong> Die Namen müssen genau stimmen. Der Preis gilt für irgendeine Kombination, deine kann mehr kosten.", "alle anderen Affinities.")}</ol>
+  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Helmet, Boots, der Minion-Ring und der Emerald mit Companion Damage. <strong>Idol of Ralakesh</strong> brauchst du nicht.</p>
+
+  <h2 id="tree">Der Tree</h2><p>Der Punkte-Tausch ist erledigt. Offen sind nur noch <strong>2 Attribut-Punkte</strong>. Ab Level 73 geht es mit den lila Punkten weiter.</p>
+  <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
+  <div id="mcanvas">${mTree()}</div><div class="row"><button class="btn" data-mzoom="0.7" aria-label="Näher">+</button><button class="btn" data-mzoom="1.4" aria-label="Weiter weg">−</button><button class="btn" data-mzoom="home">Ganzer Plan</button></div><div id="minfo">${mInfo()}</div></div>
+  <ol class="msteps">${MINION_TREE.steps.map(mStepRow).join("")}</ol></div>
+
+  <h2 id="corrupt">Gems corrupten</h2><p>Mach das nur mit <strong>neuen, leeren</strong> Gems. Boar, Hulk und Wolf Pack haben ihr +1 schon.</p>
+  <ol class="way"><li>Billigen Tame Beast Gem nehmen (ab Level 7).</li><li><strong>Perfect Jeweller's Orb</strong> für 5 Sockets, <strong>Gemcutter's Prisms</strong> bis 20 % Quality. Danach geht beides nicht mehr.</li><li><strong>Vaal Orb.</strong> Bei +1 behalten, bei −1 Level oder −1 Socket weg damit.</li><li>Beast zähmen, dann hochleveln.</li></ol>
+  <ul class="plain"><li><strong>Zweites Mal corrupten:</strong> geht mit Crystallised Corruption (etwa 0,4 Div). Der Gem geht dabei in etwa der Hälfte der Fälle kaputt. Nie mit einem gezähmten Beast darin.</li>
+  <li>Ein +1 bringt pro Gem etwa 1 bis 2 % mehr Gesamt-Damage. Ein Versuch kostet rund 0,33 Div.</li></ul>
+
+  <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen Sniper's Mark, dann Pain Offering.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag macht kaum Damage.</li></ol>
   <p><strong>Vierte Trial:</strong> Spirit und danach Idolatry. Idolatry erst, wenn Idols statt Runes in deinen Sockets stecken, sonst verlierst du Resistances.</p>
-  <h2>Ganzen Build ansehen</h2><p>Der Guide-Planer zeigt einen sehr ähnlichen Build für Level 62, 75, 88 und 96, aber ohne den Zoo. Oben im Planer wechselst du die Stufe. Den eigenen Plan kannst du in Path of Building importieren (Import/Export Build). Die Rares darin sind Beispiele, und die Supports vom Azmerian Wolf fehlen.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Schritt 4 (mit Ring)</button><button class="btn" data-mpob="max">PoB-Code: Schritt 5 (mit Jewels)</button><button class="btn" data-mpob="zoo">PoB-Code: alles zusammen</button><a class="btn" href="https://maxroll.gg/poe2/planner/b6eggj08" target="_blank" rel="noopener">Planer Level 62 bis 96</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide (1.0)</a></p>
-  <h2>Aufgaben</h2>${DATA.tasks.filter(t => t.link === "minions" && t.id !== M_TASK && !t.title.startsWith("Überholt")).map(taskHtml).join("")}`;
+  <h2>Ganzen Build ansehen</h2><p>In Path of Building unter Import/Export Build einfügen. Gekaufte Rares darin sind Beispiele.</p>
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: mit Crag Leaper</button><button class="btn" data-mpob="max">PoB-Code: ganzer Zoo mit Megalomaniac</button><button class="btn" data-mpob="zoo">PoB-Code: alles zusammen</button><a class="btn" href="https://maxroll.gg/poe2/pob/xql3jx0j" target="_blank" rel="noopener">Dein Stand vom 31.12.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
 function mZoom(f, cx = 0.5, cy = 0.5) {
