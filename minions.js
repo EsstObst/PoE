@@ -77,7 +77,7 @@ function minions() {
 
   <h2 id="auras">Beasts zähmen</h2><p>Haste Aura hast du. Such jetzt die Team-Modifier, die noch fehlen: <strong>All Damage Shocks</strong> und <strong>Breaks Armour</strong>. Jeden brauchst du nur einmal, egal auf welchem Beast.</p>
   <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Danach suchen</th><th>Welcher Gem</th></tr>
-  <tr><td><strong>1. Crag Leaper</strong></td><td>Vastiri Outskirts (Akt 2)</td><td><strong>All Damage Shocks oder Breaks Armour</strong>, sonst Extra Crits, Enraged</td><td>mit +1, falls du noch einen hast</td></tr>
+  <tr><td><strong>1. Crag Leaper</strong></td><td>The Khari Crossing (Interlude), Vastiri Outskirts (Akt 2), Maps. Auf Essences achten</td><td><strong>All Damage Shocks oder Breaks Armour</strong>, sonst Extra Crits, Enraged</td><td>mit +1, falls du noch einen hast</td></tr>
   <tr><td><strong>2. Zekoa</strong></td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong>, dazu Enraged oder Hasted</td><td>der mit 23 % Quality und +1</td></tr>
   <tr><td><strong>3. Boar oder Porcupine Goliath mit Haste Aura</strong></td><td>Boar: Infested Barrens (Akt 3), Checkpoint Troubled Camp. Porcupine Goliath: Deshar (Akt 2) und Maps</td><td><strong>Haste Aura</strong>, damit du den Hulk ersetzen kannst</td><td>mit +1, wenn möglich</td></tr>
   <tr><td><strong>4. Bloodthief Wasp</strong></td><td>Sandswept Marsh (Akt 3)</td><td>den Team-Modifier, der noch fehlt, sonst Extra Crits</td><td>normal</td></tr>
@@ -88,6 +88,7 @@ function minions() {
   <li><strong>Fast tot schlagen, Tame Beast wirken, selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
   <li><strong>Spirit prüfen.</strong> Mehr Modifier kosten laut Guide mehr Spirit.</li></ol>
   <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis ein anderes Beast sie hat. In den Hunting Grounds hast du als Rare bisher nur den großen Hulk gesehen, der kleine Ape ist dort wohl selten Rare. Such ihn nicht gezielt.</li>
+  <li><strong>Kein Crag Leaper zu finden?</strong> Nimm Bloodthief Wasp, Feral Primate oder Bramble Ape. Das kostet dich nur 1 bis 2 % Damage, und jeder passt noch in deinen Spirit.</li>
   <li><strong>Porcupine Goliath:</strong> Mit Haste Aura ersetzt er den Hulk direkt, und dein Boar bleibt. Er macht etwa 28 % mehr Damage als der Hulk und kostet etwa 14 Spirit weniger. Er ist nicht zu schnell für Haste Aura, bestätigt ist sie bei ihm aber nicht.</li>
   <li><strong>Nur ein Unique Beast geht gleichzeitig,</strong> also Silverfist oder Zekoa. Zekoa ist gleich stark, kann aber Rare Modifier haben.</li>
   <li><strong>Das +1 bleibt beim Zähmen.</strong> Dein Boar und dein Hulk haben es laut Path of Building behalten.</li>
