@@ -297,7 +297,7 @@ const GEMS = [
   { name: "Azmerian Wolf", meta: "steckt in Sylvan's Effigy", todo: "Fünfter Socket mit Jeweller's Orb, dann Minion Mastery. Eilt nicht.", sup: [["Feeding Frenzy II", 1], ["Brutality II", 1], ["Rapid Attacks II", 1], ["Heavy Swing", 1], ["Minion Mastery"]] },
   { name: "Crag Leaper", meta: "Level 17, 20 % Quality, am besten +1", todo: "Zähmen, dann alle fünf Supports einsetzen.", sup: [["Feeding Frenzy II"], ["Brutality II"], ["Rapid Attacks II"], ["Heavy Swing"], ["Minion Mastery"]], later: 1 },
   { name: "Bramble Ape und Bloodthief Wasp", meta: "je ein Gem, Level 17, 20 % Quality", todo: "Erst nach dem Crag Leaper. Heavy Swing in der Wasp erst ab 80 Strength.", sup: [["Feeding Frenzy II"], ["Brutality II"], ["Rapid Attacks II"], ["Heavy Swing"], ["Minion Mastery"]], later: 1 },
-  { name: "Diretusk Boar", meta: "Level 17, 20 % Quality, +1", sup: [] },
+  { name: "Diretusk Boar", meta: "Level 17, 20 % Quality, +1", todo: "Ausprobieren: Rage III statt Minion Mastery. Bei vollem Rage etwa 19 % mehr Damage für den Boar.", sup: [["Feeding Frenzy II", 1], ["Brutality II", 1], ["Rapid Attacks II", 1], ["Heavy Swing", 1], ["Rage III"]] },
   { name: "Bramble Hulk", meta: "Level 17, 20 % Quality, +1", sup: [] },
   { name: "Bär (Wild Protector)", meta: "4 Supports, der fünfte Socket kommt über dein Level: dann Heavy Swing", sup: [] },
   { name: "Skeletal Sniper", meta: "Level 9, bleibt niedrig. Er ist nur das Skelett für Pain Offering", sup: [] },

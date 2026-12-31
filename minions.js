@@ -72,6 +72,7 @@ function minions() {
   <li><strong>Rapid Attacks II:</strong> 20 % increased Attack Speed.</li>
   <li><strong>Heavy Swing:</strong> 35 % more Physical Damage für 10 % less Attack Speed. Unterm Strich ein klares Plus.</li>
   <li><strong>Minion Mastery:</strong> +1 Gem-Level, etwa 7 % mehr Damage. Der schwächste von den fünf, darum zuletzt.</li>
+  <li><strong>Rage III:</strong> 1 % more Attack Damage pro Rage, bis 30 %. Seit Patch 0.5.0 geht es auch mit Minions. Ersetzt Minion Mastery, braucht aber 5 Strength mehr pro Gem. Erst am Boar testen: Dass er den Rage selbst bekommt, ist nicht bestätigt.</li>
   </ul></details>
 
   <h2 id="auras">Beasts zähmen</h2><p>Haste Aura hast du. Such jetzt die Team-Modifier, die noch fehlen: <strong>All Damage Shocks</strong> und <strong>Breaks Armour</strong>. Jeden brauchst du nur einmal, egal auf welchem Beast.</p>
