@@ -75,24 +75,44 @@ function minions() {
   <li><strong>Rage III:</strong> 1 % more Attack Damage pro Rage, bis 30 %. Seit Patch 0.5.0 geht es auch mit Minions. Ersetzt Minion Mastery, braucht aber 5 Strength mehr pro Gem. Erst am Boar testen: Dass er den Rage selbst bekommt, ist nicht bestätigt.</li>
   </ul></details>
 
-  <h2 id="auras">Beasts zähmen</h2><p>Haste Aura hast du. Such jetzt die Team-Modifier, die noch fehlen: <strong>All Damage Shocks</strong> und <strong>Breaks Armour</strong>. Jeden brauchst du nur einmal, egal auf welchem Beast.</p>
-  <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Danach suchen</th><th>Welcher Gem</th></tr>
-  <tr><td><strong>1. Besserer Boar</strong></td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Dort steht laut Guide immer ein Rare Boar</td><td><strong>All Damage Shocks oder Breaks Armour</strong>. Haste Aura, damit der Hulk später weg kann</td><td>mit +1, wenn möglich</td></tr>
-  <tr><td><strong>Nebenbei: ein kleines Beast</strong></td><td>Normale Maps. Nicht gezielt farmen</td><td>Extra Crits, Enraged oder ein Team-Modifier, der noch fehlt</td><td>mit +1, falls du noch einen hast</td></tr>
-  <tr><td><strong>2. Zekoa</strong></td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong>, dazu Enraged oder Hasted</td><td>der mit 23 % Quality und +1</td></tr>
-  <tr><td><strong>3. Boar oder Porcupine Goliath mit Haste Aura</strong></td><td>Boar: Infested Barrens (Akt 3), Checkpoint Troubled Camp. Porcupine Goliath: Deshar (Akt 2) und Maps</td><td><strong>Haste Aura</strong>, damit du den Hulk ersetzen kannst</td><td>mit +1, wenn möglich</td></tr>
-  <tr><td><strong>4. Bloodthief Wasp</strong></td><td>Sandswept Marsh (Akt 3)</td><td>den Team-Modifier, der noch fehlt, sonst Extra Crits</td><td>normal</td></tr>
-  <tr><td><strong>5. Feral Primate oder Bramble Ape</strong></td><td>Jungle Ruins (Akt 3) oder Hunting Grounds (Akt 1)</td><td>Extra Crits oder Enraged</td><td>normal</td></tr></table></div>
+  <h2 id="auras">Beasts in Maps fangen</h2><p>Spiel normale Maps und sieh dir jedes Rare Beast an. Spirit ist in Prozent angegeben, mit 20 % Quality und deinem Tree. Du hast jetzt etwa <strong>15 % frei</strong>.</p>
+  <h3 class="stage">Passt sofort dazu</h3>
+  <div class="scroll"><table><tr><th>Beast</th><th>Maps</th><th class="num">Spirit</th><th>Haste Aura möglich?</th></tr>
+  <tr><td><strong>Crag Leaper</strong></td><td>in Maps, keine feste bekannt</td><td class="num">12 %</td><td>nein</td></tr>
+  <tr><td><strong>Rasp Scavenger</strong> (kleinste Größe)</td><td>Confluence</td><td class="num">14 %</td><td>ja</td></tr>
+  <tr><td><strong>Bramble Ape</strong></td><td>Untainted Paradise</td><td class="num">13 %</td><td>ja</td></tr>
+  <tr><td><strong>Swarming Wasp</strong></td><td>Trenches</td><td class="num">13 %</td><td>nein</td></tr>
+  <tr><td><strong>Winged Fiend</strong></td><td>Alpine Ridge</td><td class="num">14 %</td><td>ja</td></tr>
+  <tr><td><strong>Feral Primate, Bloodthief Wasp, Rotting Crow</strong></td><td>in Maps, keine feste bekannt</td><td class="num">11 bis 13 %</td><td>nur die Crow</td></tr>
+  <tr><td><strong>Scorpion Monkey</strong></td><td>Riverside, Rupture, Commune of the Lost, Ominous Altar, Overgrown</td><td class="num">14 %</td><td>nein</td></tr></table></div>
+  <h3 class="stage">Kann den Bramble Hulk ersetzen</h3>
+  <div class="scroll"><table><tr><th>Beast</th><th>Maps</th><th class="num">Spirit</th><th>Haste Aura möglich?</th></tr>
+  <tr><td><strong>Sun Clan Scavenger</strong></td><td>Savannah, Mesa, Wetlands, Precursor Tower</td><td class="num">22 %, wie der Hulk</td><td>nein</td></tr>
+  <tr><td><strong>Tombshrieker</strong></td><td>Ancient, Eastern und Western Gateway, The Matriarch Halls, The Patriarch Halls</td><td class="num">18 %</td><td>ja</td></tr>
+  <tr><td><strong>Porcupine Goliath</strong></td><td>in Maps, keine feste bekannt</td><td class="num">18 %</td><td>ja</td></tr></table></div>
+  <p>Der Sun Clan Scavenger macht etwa 70 % mehr Damage als der Hulk, die anderen beiden etwa 30 %. Tausch nur, wenn du dadurch keinen Team-Modifier verlierst.</p>
+  <p><strong>Zähmen bei:</strong> All Damage Shocks, Breaks Armour, Haste Aura oder Extra Physical Damage Aura, wenn der Modifier deinem Team noch fehlt. Sonst bei Extra Crits oder Enraged.</p>
+  <h3 class="stage" id="zekoa">Zekoa fangen</h3><ol class="way">
+  <li><strong>3 Rare Tablets kaufen</strong> mit dem Suffix <strong>Unique Monsters have 1 additional Rare Modifier</strong>. Alle Tablet-Arten können ihn haben. Jedes gibt Zekoa einen Modifier.</li>
+  <li><strong>Waystone mit mindestens 6 Modifiers</strong> nehmen, erst dann passen 3 Tablets hinein. Die Tier ist dafür egal, nimm eine niedrige.</li>
+  <li><strong>Riverside oder Rupture</strong> mit den Tablets öffnen. Zekoa ist dort der Boss.</li>
+  <li><strong>Map leer machen.</strong> Vor dem Boss den Silverfist herausnehmen und den Tame Beast Gem mit 23 % Quality und +1 in einen Skill-Platz stecken, die Fähigkeit auf eine Taste legen.</li>
+  <li><strong>Modifier lesen.</strong> Zähmen bei Extra Crits oder Enraged. Am besten ist beides. Sonst einfach töten und die nächste Map versuchen.</li>
+  <li><strong>Mit den Begleitern auf etwa 15 % Life bringen,</strong> dann die starken Begleiter ausschalten.</li>
+  <li><strong>Tame Beast wirken und in etwa 10 Sekunden töten.</strong> Den letzten Treffer selbst setzen, das verlangt ein Guide. Stirbt er ohne Wisps, ist er weg.</li>
+  <li><strong>Silverfist auslassen,</strong> seine 5 Supports in den Zekoa-Gem setzen.</li></ol>
+  <p class="dim">Zusammengetragen aus Guides, nicht selbst getestet.</p>
+  <h3 class="stage" id="spirit">Brauchst du überhaupt so viel Spirit?</h3><p>Nur teilweise. Beasts kosten Prozent, für sie ist die Menge egal. Fest kosten nur Wolf Pack (33) und Skeletal Sniper (37). Mit einem weiteren kleinen Beast reichen dir etwa 335 von deinen 389 Spirit, für den fertigen Zoo etwa 370. <strong>Kauf also keinen Spirit mehr dazu.</strong> Besser ist Reservation Efficiency.</p>
   <h3 class="stage">So zähmst du</h3><ol class="way">
   <li><strong>Alle Begleiter ausschalten,</strong> auch Bär und Azmerian Wolf. Sonst töten sie das Beast.</li>
   <li><strong>Modifier ansehen.</strong> Passt nichts: leben lassen, Esc, Respawn at Checkpoint. Oder am Waypoint mit Strg+Klick eine neue Instanz öffnen.</li>
   <li><strong>Fast tot schlagen, Tame Beast wirken, selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
   <li><strong>Spirit prüfen.</strong> Mehr Modifier kosten laut Guide mehr Spirit.</li></ol>
-  <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis ein anderes Beast sie hat. In den Hunting Grounds hast du als Rare bisher nur den großen Hulk gesehen, der kleine Ape ist dort wohl selten Rare. Such ihn nicht gezielt.</li>
-  <li><strong>Porcupine Goliath:</strong> Mit Haste Aura ersetzt er den Hulk direkt, und dein Boar bleibt. Er macht etwa 28 % mehr Damage als der Hulk und kostet etwa 14 Spirit weniger. Er ist nicht zu schnell für Haste Aura, bestätigt ist sie bei ihm aber nicht.</li>
+  <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 22 % Spirit, der Ape nur etwa 13 %. Behalte den Hulk wegen Haste Aura, bis ein anderes Beast sie hat. In den Hunting Grounds hast du als Rare bisher nur den großen Hulk gesehen, der kleine Ape ist dort wohl selten Rare. Such ihn nicht gezielt.</li>
+  <li><strong>Porcupine Goliath:</strong> Mit Haste Aura ersetzt er den Hulk direkt, und dein Boar bleibt. Er macht etwa 28 % mehr Damage als der Hulk und kostet 18 statt 22 % Spirit. Er ist nicht zu schnell für Haste Aura, bestätigt ist sie bei ihm aber nicht.</li>
   <li><strong>Nur ein Unique Beast geht gleichzeitig,</strong> also Silverfist oder Zekoa. Zekoa ist gleich stark, kann aber Rare Modifier haben.</li>
   <li><strong>Das +1 bleibt beim Zähmen.</strong> Dein Boar und dein Hulk haben es laut Path of Building behalten.</li>
-  <li><strong>Diese kleinen Beasts passen in deinen Spirit:</strong> Crag Leaper, Bramble Ape, Feral Primate, Swarming Wasp, Bloodthief Wasp, Rotting Crow. Knapp passen Rasp Scavenger, Winged Fiend und Vilespit Gull. Zwischen ihnen liegen nur etwa 2 % Damage.</li></ul>
+
   <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
   <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
   <tr><td><strong>S</strong></td><td>Haste Aura</td><td>alle +13 bis 16 %</td></tr>
