@@ -95,7 +95,7 @@ function minions() {
   <h3 class="stage" id="zekoa">Zekoa fangen</h3><ol class="way">
   <li><strong>3 Rare Tablets kaufen</strong> mit dem Suffix <strong>Unique Monsters have 1 additional Rare Modifier</strong>. Alle Tablet-Arten können ihn haben. Jedes gibt Zekoa einen Modifier.</li>
   <li><strong>Waystone mit mindestens 6 Modifiers</strong> nehmen, erst dann passen 3 Tablets hinein. Die Tier ist dafür egal, nimm eine niedrige.</li>
-  <li><strong>Riverside oder Rupture</strong> mit den Tablets öffnen. Zekoa ist dort der Boss.</li>
+  <li><strong>Riverside oder Rupture finden:</strong> Atlas öffnen, <strong>Zekoa</strong> in die Suche tippen, mit Enter von Treffer zu Treffer springen. Kein Treffer: Richtung Swamp (Rupture) oder Forest (Riverside) weiterspielen. Dann bis zu der Map vorarbeiten, Waystone und die 3 Tablets einlegen.</li>
   <li><strong>Map leer machen.</strong> Vor dem Boss den Silverfist herausnehmen und den Tame Beast Gem mit 23 % Quality und +1 in einen Skill-Platz stecken, die Fähigkeit auf eine Taste legen.</li>
   <li><strong>Modifier lesen.</strong> Zähmen bei Extra Crits oder Enraged. Am besten ist beides. Sonst einfach töten und die nächste Map versuchen.</li>
   <li><strong>Mit den Begleitern auf etwa 15 % Life bringen,</strong> dann die starken Begleiter ausschalten.</li>
