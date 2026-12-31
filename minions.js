@@ -54,7 +54,7 @@ function minions() {
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num">622.000</td><td class="num">7.800</td></tr>
   <tr><td>1. Kleine Upgrades von heute</td><td class="num gain">684.000</td><td class="num gain">8.500</td></tr>
-  <tr><td>2. Crag Leaper</td><td class="num gain">794.000</td><td class="num">8.500</td></tr>
+  <tr><td>2. Crag Leaper (oder anderes kleines Beast)</td><td class="num gain">794.000</td><td class="num">8.500</td></tr>
   <tr><td>3. Megalomaniac</td><td class="num gain">839.000</td><td class="num">8.500</td></tr>
   <tr><td>4. Zekoa mit Extra Crits statt Silverfist</td><td class="num gain">916.000</td><td class="num">8.500</td></tr>
   <tr><td>5. Bramble Ape und Wasp statt Bramble Hulk</td><td class="num gain">1.018.000</td><td class="num">8.500</td></tr>
@@ -77,7 +77,8 @@ function minions() {
 
   <h2 id="auras">Beasts zähmen</h2><p>Haste Aura hast du. Such jetzt die Team-Modifier, die noch fehlen: <strong>All Damage Shocks</strong> und <strong>Breaks Armour</strong>. Jeden brauchst du nur einmal, egal auf welchem Beast.</p>
   <div class="scroll"><table><tr><th>Beast</th><th>Wo</th><th>Danach suchen</th><th>Welcher Gem</th></tr>
-  <tr><td><strong>1. Crag Leaper</strong></td><td>The Khari Crossing (Interlude), Vastiri Outskirts (Akt 2), Maps. Auf Essences achten</td><td><strong>All Damage Shocks oder Breaks Armour</strong>, sonst Extra Crits, Enraged</td><td>mit +1, falls du noch einen hast</td></tr>
+  <tr><td><strong>1. Besserer Boar</strong></td><td>Infested Barrens (Akt 3), Checkpoint Troubled Camp. Dort steht laut Guide immer ein Rare Boar</td><td><strong>All Damage Shocks oder Breaks Armour</strong>. Haste Aura, damit der Hulk später weg kann</td><td>mit +1, wenn möglich</td></tr>
+  <tr><td><strong>Nebenbei: ein kleines Beast</strong></td><td>Normale Maps. Nicht gezielt farmen</td><td>Extra Crits, Enraged oder ein Team-Modifier, der noch fehlt</td><td>mit +1, falls du noch einen hast</td></tr>
   <tr><td><strong>2. Zekoa</strong></td><td>Boss der Maps Riverside und Rupture, mit Tablets</td><td><strong>Extra Crits</strong>, dazu Enraged oder Hasted</td><td>der mit 23 % Quality und +1</td></tr>
   <tr><td><strong>3. Boar oder Porcupine Goliath mit Haste Aura</strong></td><td>Boar: Infested Barrens (Akt 3), Checkpoint Troubled Camp. Porcupine Goliath: Deshar (Akt 2) und Maps</td><td><strong>Haste Aura</strong>, damit du den Hulk ersetzen kannst</td><td>mit +1, wenn möglich</td></tr>
   <tr><td><strong>4. Bloodthief Wasp</strong></td><td>Sandswept Marsh (Akt 3)</td><td>den Team-Modifier, der noch fehlt, sonst Extra Crits</td><td>normal</td></tr>
@@ -88,11 +89,10 @@ function minions() {
   <li><strong>Fast tot schlagen, Tame Beast wirken, selbst töten.</strong> Dafür hast du etwa 10 Sekunden.</li>
   <li><strong>Spirit prüfen.</strong> Mehr Modifier kosten laut Guide mehr Spirit.</li></ol>
   <ul class="plain"><li><strong>Bramble Hulk oder Bramble Ape?</strong> Du hast den Hulk gezähmt. Er kostet etwa 86 Spirit, der Ape nur etwa 51. Behalte den Hulk wegen Haste Aura, bis ein anderes Beast sie hat. In den Hunting Grounds hast du als Rare bisher nur den großen Hulk gesehen, der kleine Ape ist dort wohl selten Rare. Such ihn nicht gezielt.</li>
-  <li><strong>Kein Crag Leaper zu finden?</strong> Nimm Bloodthief Wasp, Feral Primate oder Bramble Ape. Das kostet dich nur 1 bis 2 % Damage, und jeder passt noch in deinen Spirit.</li>
   <li><strong>Porcupine Goliath:</strong> Mit Haste Aura ersetzt er den Hulk direkt, und dein Boar bleibt. Er macht etwa 28 % mehr Damage als der Hulk und kostet etwa 14 Spirit weniger. Er ist nicht zu schnell für Haste Aura, bestätigt ist sie bei ihm aber nicht.</li>
   <li><strong>Nur ein Unique Beast geht gleichzeitig,</strong> also Silverfist oder Zekoa. Zekoa ist gleich stark, kann aber Rare Modifier haben.</li>
   <li><strong>Das +1 bleibt beim Zähmen.</strong> Dein Boar und dein Hulk haben es laut Path of Building behalten.</li>
-  <li><strong>Boar mit besseren Modifiern:</strong> Infested Barrens (Akt 3), Checkpoint Troubled Camp. Nur nebenbei, dein Boar ist fertig ausgebaut.</li></ul>
+  <li><strong>Diese kleinen Beasts passen in deinen Spirit:</strong> Crag Leaper, Bramble Ape, Feral Primate, Swarming Wasp, Bloodthief Wasp, Rotting Crow. Knapp passen Rasp Scavenger, Winged Fiend und Vilespit Gull. Zwischen ihnen liegen nur etwa 2 % Damage.</li></ul>
   <h3 class="stage" id="mods">Alle Modifier im Ranking</h3><div class="scroll"><table><tr><th>Rang</th><th>Modifier</th><th>Mehr Damage</th></tr>
   <tr><td><strong>S</strong></td><td>All Damage Shocks</td><td>alle +20 %, solange der Gegner geschockt ist</td></tr>
   <tr><td><strong>S</strong></td><td>Haste Aura</td><td>alle +13 bis 16 %</td></tr>
