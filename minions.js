@@ -149,9 +149,9 @@ function minions() {
   <tr><td>Drei Rare Diamonds ohne Crit-Zeile</td><td class="num">9 %</td></tr>
   <tr><td>Drei Rare Diamonds mit allen vier Zeilen</td><td class="num">13 %</td></tr>
   <tr><td><strong>Pale Sovereign's Demand und zwei solche Diamonds</strong></td><td class="num gain">15 %</td></tr></table></div>
-  <h3 class="stage">Pale Sovereign's Demand: ja, jetzt lohnt er sich</h3><p>Er zählt deine <strong>Items mit Minion-Mods</strong>. Du hast vier: Helmet, Amulet, Belt und Spirit Spiral. Damit bekommst du zusammen <strong>50 % increased Minion Damage</strong>:</p>
+  <h3 class="stage">Pale Sovereign's Demand: stark, aber gerade zu teuer</h3><p>Er zählt deine <strong>Items mit Minion-Mods</strong>. Du hast vier: Helmet, Amulet, Belt und Spirit Spiral. Damit bekommst du zusammen <strong>50 % increased Minion Damage</strong>:</p>
   <ul class="plain"><li><strong>Lesser Leadership:</strong> 12 %, ab 2 Items.</li><li><strong>Moderate Horde:</strong> 20 %, ab 4 Items.</li><li><strong>Greater Leadership:</strong> 18 %, ab 3 Items.</li></ul>
-  <p><strong>Nur mit allen drei Zeilen kaufen.</strong> Mit zwei passenden ist er kaum besser als ein guter Rare Diamond. Deine Uniques zählen nicht mit, Companion-Mods auf ihnen wohl auch nicht. Tauschst du ein Minion-Item gegen eins ohne Minion-Mod, fallen die 20 % weg. Irgendeiner kostet im Schnitt etwa 45 Div, genau diese Kombination ist selten.</p>
+  <p><strong>Nur mit allen drei Zeilen kaufen.</strong> Mit zwei passenden ist er kaum besser als ein guter Rare Diamond. Deine Uniques zählen nicht mit, Companion-Mods auf ihnen wohl auch nicht. Tauschst du ein Minion-Item gegen eins ohne Minion-Mod, fallen die 20 % weg. Genau diese Kombination kostete am 1. Januar <strong>230 Div</strong>. Er bringt nur rund 2 % mehr als ein guter Rare Diamond, darum erst Diamonds und Helmet kaufen.</p>
   <p class="row"><a class="btn main" href="${esc(TRADE.diamondminion)}" target="_blank" rel="noopener">Genau diese drei Zeilen suchen</a></p>
   <h3 class="stage">Rare Diamonds</h3><ul class="plain">
   ${rare("Rare Diamond, zwei oder drei Stück", "jeweldia", "Minions deal 10 %, Companions deal 14 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed, 16 % oder mehr Minion Critical Damage Bonus", "höhere Werte, bis 12 / 18 / 4 / 24 %", "")}
