@@ -153,10 +153,20 @@ function minions() {
   <ul class="plain"><li><strong>Lesser Leadership:</strong> 12 %, ab 2 Items.</li><li><strong>Moderate Horde:</strong> 20 %, ab 4 Items.</li><li><strong>Greater Leadership:</strong> 18 %, ab 3 Items.</li></ul>
   <p><strong>Nur mit allen drei Zeilen kaufen.</strong> Mit zwei passenden ist er kaum besser als ein guter Rare Diamond. Deine Uniques zählen nicht mit, Companion-Mods auf ihnen wohl auch nicht. Tauschst du ein Minion-Item gegen eins ohne Minion-Mod, fallen die 20 % weg. Genau diese Kombination kostete am 1. Januar <strong>230 Div</strong>. Er bringt nur rund 2 % mehr als ein guter Rare Diamond, darum erst Diamonds und Helmet kaufen.</p>
   <p class="row"><a class="btn main" href="${esc(TRADE.diamondminion)}" target="_blank" rel="noopener">Genau diese drei Zeilen suchen</a></p>
-  <h3 class="stage">Rare Diamonds</h3><ul class="plain">
-  ${rare("Rare Diamond, zwei oder drei Stück", "jeweldia", "Minions deal 10 %, Companions deal 14 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed, 16 % oder mehr Minion Critical Damage Bonus", "höhere Werte, bis 12 / 18 / 4 / 24 %", "")}
-  ${rare("Günstiger, ohne Crit-Zeile", "jeweldia3", "Minion Damage, Companion Damage, Minion Attack and Cast Speed", "Life, Resistances", "")}</ul>
-  <p>Was eine Zeile bringt: Companion Damage bis 3,6 %, Minion Damage bis 2,4 %, Attack and Cast Speed bis 2,1 %, Critical Damage Bonus bis 1,5 %. Fehlt dir Geld für alles, verzichte zuerst auf die Crit-Zeile.</p>
+  <h3 class="stage">Rare Jewels: deine Möglichkeiten</h3><p>Der Wert gilt pro Jewel, verglichen mit einem leeren Socket. Du kannst frei mischen. Nimm, was pro Prozent am wenigsten kostet.</p>
+  <div class="scroll"><table><tr><th>Jewel</th><th>Diese Zeilen</th><th class="num">Damage</th><th></th></tr>
+  <tr><td><strong>Diamond, alle vier Zeilen</strong></td><td>Minion Damage, Companion Damage, Attack and Cast Speed, Critical Damage Bonus</td><td class="num">8,9 %</td><td><a href="${esc(TRADE.jeweldia)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Diamond ohne Crit</strong></td><td>Minion Damage, Companion Damage, Attack and Cast Speed</td><td class="num">7,6 %</td><td><a href="${esc(TRADE.jeweldia3)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Sapphire, desecrated</strong></td><td>Minion Damage, Attack and Cast Speed, Critical Damage Bonus, dazu desecrated Companion oder Minion Damage</td><td class="num">7,2 %</td><td><a href="${esc(TRADE.sapphire2)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Diamond ohne Minion Damage</strong></td><td>Companion Damage, Attack and Cast Speed, Critical Damage Bonus</td><td class="num">6,6 %</td><td><a href="${esc(TRADE.jeweldiac)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Sapphire, normal</strong></td><td>Minion Damage, Attack and Cast Speed, Critical Damage Bonus</td><td class="num">5,5 %</td><td><a href="${esc(TRADE.sapphire)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Emerald, desecrated</strong></td><td>Companion Damage, dazu desecrated Companion oder Minion Damage</td><td class="num">4,9 %</td><td><a href="${esc(TRADE.emerald2)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Deine jetzigen</strong></td><td>je nach Jewel</td><td class="num">3 bis 4 %</td><td></td></tr>
+  </table></div>
+  <p><strong>Emeralds sind für dich die schwächste Wahl.</strong> Minion Attack Speed und Minion Crit gibt es darauf nicht. Nur mit Companion Damage und einer guten desecrated Zeile sind sie besser als deine jetzigen. Rubies lohnen sich gar nicht.</p>
+  <h3 class="stage">Günstig selbst craften</h3><ol class="way"><li><strong>Sapphire kaufen</strong> mit Minion Damage, Attack and Cast Speed, Critical Damage Bonus und einem freien Prefix. ${`<a href="${esc(TRADE.sapphirebase)}" target="_blank" rel="noopener">suchen</a>`}</li>
+  <li><strong>Preserved Cranium</strong> darauf (etwa 0,4 Div). Weil nur ein Prefix frei ist, kann auch nur ein Prefix dazukommen.</li><li><strong>Am Well of Souls aufdecken</strong> und Companion Damage (5 bis 10 %) oder Minion Damage (4 bis 8 %) nehmen.</li></ol>
+  <p>Kommt nichts Passendes, behält er trotzdem seine drei guten Zeilen. Die genaue Chance kenne ich nicht.</p>
   <h3 class="stage">Megalomaniac: nur beobachten</h3><p>Er ist auf <strong>1 Stück begrenzt</strong>. Mit zwei passenden Notables gibt es gerade nur einen, für 750 Div. Mit den beiden besten bringt er etwa 4 % mehr als ein guter Sapphire. Ich würde höchstens 30 Div zahlen. Am besten sind <strong>Relentless Fallen</strong> und <strong>Armed Force</strong>.</p>
   <p class="row"><a class="btn" href="${esc(TRADE.mega)}" target="_blank" rel="noopener">Megalomaniac: Markt prüfen</a></p>
   <h3 class="stage">Luxus, wenn noch Geld da ist</h3><ul class="plain">
