@@ -1,7 +1,7 @@
 // Inhalte der Coach-Seite. Hier pflegt der Coach Aufgaben, Charaktere und Layouts.
 // when: "now" | "soon" | "later"; ids nie ändern, daran hängen die Häkchen des Spielers.
 const DATA = {
-  updated: "31.12.2026",
+  updated: "02.01.2027",
   areas: {
     mercy: { name: "EsstMercy", icon: "img/items/blacksmiths-infuser.webp" },
     temple: { name: "Vaal Temple", icon: "img/rooms/atziri.webp" },
@@ -55,10 +55,19 @@ const DATA = {
     { id: "huntress-v4-majesty", old: true, area: "huntress", when: "soon", title: "Carved Majesty in Treefingers",
       why: "Etwa 14 % mehr Damage gegen markierte Gegner, für rund 24 Div. Deine Companions bekommen Onslaught, wenn sie einen markierten Gegner treffen.",
       steps: ["Zuerst 8 % Cold Resistance dazuholen, am einfachsten auf dem neuen Ring", "Carved Majesty kaufen und in Treefingers setzen. Die Greater Glacial Rune geht dabei verloren", "Cold Resistance prüfen: 75 %"], link: "minions" },
+    { id: "huntress-s1-free", area: "huntress", when: "now", title: "Kleinigkeiten, fast gratis",
+      why: "Zusammen etwa 1 % mehr Damage und 4 % mehr Effective Hit Pool.",
+      steps: ["The Fallen Formation: Armourer's Scraps bis 20 % Quality", "Im Tree einen Attribut-Punkt von Dexterity auf Strength umstellen, dann hast du 100 Strength", "Erst danach im Azmerian Wolf: Heavy Swing statt Minion Mastery", "Flasks und Charms mit Glassblower's Baubles auf 20 % Quality bringen"], link: "minions" },
+    { id: "huntress-s2-tree", area: "huntress", when: "soon", title: "Level 93 und 94: The Wild Cat",
+      why: "Den ersten Punkt hast du schon. Die letzten zwei bringen etwa 5 % mehr Effective Hit Pool.",
+      steps: ["Level 93: zweiter Punkt Evasion", "Level 94: The Wild Cat"], link: "minions" },
+    { id: "atlas-doryani", area: "atlas", when: "now", title: "Die letzten zwei Punkte bei Doryani",
+      why: "Es gibt insgesamt 4: drei für je einen Corrupted Nexus, den letzten für The Immured Fury.",
+      steps: ["Mit Doryani reden, das schaltet laut Guide erst den nächsten Nexus frei", "Neues Atlas-Gebiet aufdecken, am besten von Precursor Tower zu Precursor Tower. Auf rote Wurzeln achten, der Nexus liegt etwa in der Mitte", "Nexus mit einer leichten Waystone mit genau 4 Modifiers öffnen und schaffen", "Wieder mit Doryani reden, er markiert die nächste Map", "The Immured Fury besiegen, vor dem normalen Map Boss. Die Atlas-Suche findet sie mit fury", "Noch einmal mit Doryani reden"] },
     { id: "atlas-delirium", area: "atlas", when: "now", title: "Delirium-Tree voll machen",
       why: "Erst mit einem geschafften Simulacrum und dem Boss gehen alle Nodes auf.",
       steps: ["Delirium-Maps rund um The Withered Willow laufen, Map Boss immer im Fog töten", "Einen Grand Mirror aktivieren und beide Bosse töten", "Ein Simulacrum abschließen", "The Raven Trickster besiegen", "Recurring Nightmares auf Delirium Fog spreads to +4 additional Maps stellen"], link: "delirium" },
-    { id: "huntress-t1-small", area: "huntress", when: "now", title: "Kleinigkeiten: Quality und Mark",
+    { id: "huntress-t1-small", old: true, area: "huntress", when: "now", title: "Kleinigkeiten: Quality und Mark",
       why: "Kostet fast nichts und macht dich etwas zäher.",
       steps: ["Flasks und Charms mit Glassblower's Baubles auf 20 % Quality bringen", "Zekoa: Gemcutter's Prisms bis 20 % Quality, das macht etwa 7 Spirit frei", "The Fallen Formation: Armourer's Scraps bis 20 % Quality, etwa 4 % mehr Effective Hit Pool", "Hat Voltaic Mark einen dritten Socket: Eternal Mark einsetzen"], link: "minions" },
     { id: "huntress-v7-sapphires", old: true, area: "huntress", when: "now", title: "Drei gute Sapphires",
@@ -67,16 +76,16 @@ const DATA = {
     { id: "huntress-u1-sceptre", old: true, area: "huntress", when: "soon", title: "Neuer Sylvan's Effigy, nicht corrupted",
       why: "Mit dem fünften Socket und besseren Werten etwa 3 % mehr Damage für rund 4 Div plus Sceptre. Klein, aber billig.",
       steps: ["Sylvan's Effigy kaufen: nicht corrupted, mindestens 93 % gegen Marked targets, mindestens +9 to all Attributes, Azmerian Wolf Level 19", "Azmerian Wolf mit Lesser, Greater und Perfect Jeweller's Orb auf 5 Sockets bringen. Geht der fünfte nicht, hier aufhören", "Erst dann Primate Idol kaufen und einsetzen", "Supports übernehmen und Heavy Swing in den fünften Socket", "Anziehen und prüfen, ob alle Begleiter noch da sind"], link: "minions" },
-    { id: "huntress-t2-jewels", area: "huntress", when: "now", title: "Drei starke Jewels",
+    { id: "huntress-t2-jewels", old: true, done: true, area: "huntress", when: "now", title: "Drei starke Jewels",
       why: "Zusammen etwa 13 % mehr Damage mit drei Rare Diamonds. Pale Sovereign's Demand bringt nur rund 2 % mehr als ein Rare Diamond und kostet gerade 230 Div.",
       steps: ["Pale Sovereign's Demand mit Lesser Leadership, Moderate Horde und Greater Leadership nur beobachten, bei 230 Div nicht kaufen", "Rare Diamond mit Minion Damage, Companion Damage und Minion Attack and Cast Speed, am besten dazu Minion Critical Damage Bonus", "Zweiten Rare Diamond mit denselben Werten", "Dritten Rare Diamond mit denselben Werten"], link: "minions" },
     { id: "huntress-t3-charm", area: "huntress", when: "soon", title: "Rite of Passage mit Spirit Of The Primate",
       why: "Deiner hat Ox. Primate gibt 30 % increased Minion Damage und 23 % Chaos Resistance, solange er aktiv ist. Das sind etwa 6 % mehr Damage.",
       steps: ["Preis prüfen, am besten mit langer Dauer (bis 20 Sekunden)", "Gegen Rite of Passage mit Ox tauschen"], link: "minions" },
     { id: "huntress-v5-lux", area: "huntress", when: "soon", title: "Helmet mit +3 und zweiter Minion-Ring",
-      why: "Der Helmet bringt etwa 7 % mehr Damage, der Ring etwa 4 %. Dein jetziger Helmet ist corrupted und lässt sich nicht mehr verbessern.",
-      steps: ["Fertigen Helmet kaufen: +2 to Level of all Minion Skills und dazu +1 als Corruption, mindestens 34 % Cold Resistance", "Rare Ring mit Minion Damage und Minion Attack and Cast Speed statt Evergrasping Ring. Resistances sind egal"], link: "minions" },
-    { id: "huntress-x3-zekoa", area: "huntress", when: "now", title: "Besseren Zekoa fangen",
+      why: "Die beiden letzten größeren Käufe: Der Helmet bringt etwa 8 % mehr Damage, ein sehr guter Ring etwa 4 %. Eilt nicht.",
+      steps: ["Fertigen Helmet kaufen: +2 to Level of all Minion Skills und dazu +1 als Corruption, mindestens 34 % Cold Resistance", "Rare Ring statt Evergrasping Ring, nur mit Minion Damage, Minion Attack and Cast Speed und Minion Critical Damage Bonus. Ohne die Crit-Zeile bringt er keinen Damage"], link: "minions" },
+    { id: "huntress-x3-zekoa", old: true, done: true, area: "huntress", when: "now", title: "Besseren Zekoa fangen",
       why: "Dein Zekoa hat kein +1 und keine Modifier, mit denen du zufrieden bist. Mit Extra Crits macht er etwa 56 % mehr Damage, das sind rund 8 % fürs ganze Team.",
       steps: ["Tame Beast Gem mit 5 Sockets, 20 % Quality und möglichst +1 bereithalten", "Rare Tablets mit Unique Monsters have 1 additional Rare Modifier und eine Waystone mit mindestens 6 Modifiers", "Riverside, Rupture oder Domain of Great Apes über die Atlas-Suche finden. Gibt es keine: Tablet Anoint in Blood mit Zekoa auf eine andere Map legen", "Alten Zekoa vor dem Boss ausschalten", "Nur bei Extra Crits oder Enraged zähmen, sonst töten", "Supports vom alten Zekoa übernehmen"], link: "minions" },
     { id: "huntress-x4-mega", old: true, area: "huntress", when: "soon", title: "Megalomaniac mit Lord of Horrors und ein kleines Beast",
@@ -458,13 +467,12 @@ const DATA = {
   ],
 };
 
-// Gem-Übersicht auf der Minion-Seite, Stand PoB t0nk040j. sup: [Name, schon im Gem?, Notiz]. todo: was zu tun ist (leer = fertig). later: Beast fehlt noch.
+// Gem-Übersicht auf der Minion-Seite, Stand PoB 2vazut0e. sup: [Name, schon im Gem?, Notiz]. todo: was zu tun ist (leer = fertig). later: Beast fehlt noch.
 const GEMS = [
   { name: "Mark (Voltaic Mark)", meta: "Level 17 mit Prolonged Duration II und Mark for Death II, das passt. Nur falls ein dritter Socket da ist: Eternal Mark", todo: "", sup: [] },
-  { name: "Discipline", meta: "Kommt aus dem Sceptre", todo: "", sup: [] },
-  { name: "Zekoa, the Headcrusher", meta: "Level 20, alle 5 Supports sitzen. Quality fehlt noch, sie spart aber nur etwas Spirit", todo: "", sup: [] },
+  { name: "Zekoa, the Headcrusher", meta: "Extra Crits und Hinder Aura, Level 20, 23 % Quality, +1, alle 5 Supports sitzen", todo: "", sup: [] },
   { name: "Diretusk Boar, Bramble Hulk, Werewolf Prowler", meta: "Level 20, 20 % Quality, +1, alle 5 Supports sitzen", todo: "", sup: [] },
   { name: "Wolf Pack", meta: "Level 18, 20 % Quality, +1, alle 5 Supports sitzen", todo: "", sup: [] },
-  { name: "Azmerian Wolf", meta: "Level 19, alle 4 Supports sitzen. Der fünfte kommt erst mit einem neuen Sceptre", todo: "", sup: [] },
+  { name: "Azmerian Wolf", meta: "Level 19, fünfter Socket ist da", todo: "Heavy Swing statt Minion Mastery. Braucht 100 Strength, also erst den Attribut-Punkt im Tree umstellen. Bringt etwa 1 % fürs ganze Team.", sup: [["Feeding Frenzy II", true], ["Brutality II", true], ["Hulking Minions", true], ["Rapid Attacks II", true], ["Heavy Swing", false]] },
   { name: "Bär (Wild Protector)", meta: "Level 20, alle 5 Supports sitzen", todo: "", sup: [] },
 ];

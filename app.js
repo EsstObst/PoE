@@ -283,7 +283,7 @@ function delirium() {
   <li><strong>Raven's Reflection</strong> bekommst du sicher, wenn du das Simulacrum schaffst. Damit geht es am Mirror in The Withered Willow zu The Raven Trickster. Jeder Sieg gibt 3 Delirium-Punkte.</li></ol>
   <p><strong>Mein Tipp:</strong> Das erste Simulacrum selbst machen, es schaltet Nodes frei. Gekaufte oder aus Splinters gebaute danach lieber verkaufen, bis du die Waves sicher schaffst. Benutzt du bei Doryani den Node Head of the Snake, nimm ihn vor dem Boss raus: Er verhindert Revives.</p>
 
-  <h2>Extra für dich: Zekoa</h2><p>Suchst du weiter nach einem besseren Zekoa, nimm Delirium gleich mit. Mit dem Node You can't scare me anymore! kann er als Beast Potent Liquid Ferocity droppen: 5 % Chance, rund 4 Div. Ob sich Zekoa im Fog normal zähmen lässt, habe ich nicht bestätigt gefunden. Hat er Extra Crits, warte lieber, bis der Fog weg ist.</p>
+  <h2>Extra für dich: Zekoa</h2><p>Deinen Zekoa hast du, töten lohnt sich im Fog trotzdem. Mit dem Node You can't scare me anymore! kann er als Beast Potent Liquid Ferocity droppen: 5 % Chance, rund 4 Div.</p>
   ${linkTasks("delirium")}
   <p class="dim">Node-Texte von poe2db, Empfehlungen von RankedBoost (1.1.2027) und Maxroll (Dezember 2026), Preise von poe.ninja. Der Rat für deinen Zoo ist meine Einschätzung, nicht im Spiel getestet. Zur Zahl der Waves gibt es auch ältere Angaben mit 15.</p>
   <p class="row"><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/delirium/" target="_blank" rel="noopener">Tree-Guide</a><a class="btn" href="https://maxroll.gg/poe2/resources/delirium" target="_blank" rel="noopener">Maxroll: Delirium</a></p>`;
