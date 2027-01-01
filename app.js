@@ -50,6 +50,7 @@ const PAGES = {
   temple: { name: "Vaal Temple", icon: DATA.areas.temple.icon, render: temple },
   expedition: { name: "Expedition", icon: "img/boons/vorana.webp", render: expedition },
   abyss: { name: "Abyss", icon: "img/atlas/dark-depths.webp", render: abyss },
+  delirium: { name: "Delirium", icon: "img/atlas/the-mirrors-the-mirrors.webp", render: delirium },
   mechanics: { name: "Weitere Mechaniken", icon: "img/rooms/vault.webp", render: mechanics },
 };
 
@@ -101,7 +102,7 @@ function huntress() {
   const item = ([n, slot, lvl, price, why], i) => { const key = `huntress-spear-shopping:${i}`; return `<li class="${state.done[key] ? "got" : ""}"><img src="img/uniques/${slug(n.replace("'", ""))}.png" alt=""><div>
     <label><input type="checkbox" data-done="${key}" ${state.done[key] ? "checked" : ""}><strong>${esc(n)}</strong></label> <span class="dim">${slot}, ab Level ${lvl}</span><br>${esc(why)}</div><span class="num dim">${price}</span></li>`; };
   return `<h1>Huntress</h1><p>Dein Zweitcharakter, Ascendancy Spirit Walker. Ziel fürs Endgame: Bosse, die für dich kämpfen.</p>
-  <p><strong>Du bist Level 91 und spielst Tier-16-Maps.</strong> Dein Zoo läuft jetzt ohne Pain Offering, dafür mit Wolf Pack, Haste Aura, Extra Physical Damage Aura und All Damage Shocks. Das Team bleibt so. Gems und Tree sind fertig. Der Ring mit Minions Break Armour und Carved Majesty sind drin. Als Nächstes: drei Sapphires, dann der Helmet.</p><p class="row"><a class="btn main" href="#minions">Minion-Zoo öffnen</a></p>${areaTasks("huntress")}<h2>Archiv</h2><details><summary>Kampagne und Feuer-Build (nicht mehr aktuell)</summary><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
+  <p><strong>Du bist Level 91 und spielst Tier-16-Maps.</strong> Dein Zoo läuft jetzt ohne Pain Offering, dafür mit Wolf Pack, Haste Aura, Extra Physical Damage Aura und All Damage Shocks. Das Team bleibt so. Gems und Tree sind fertig. Der Ring mit Minions Break Armour und Carved Majesty sind drin. Als Nächstes: drei starke Jewels, dann der Helmet.</p><p class="row"><a class="btn main" href="#minions">Minion-Zoo öffnen</a></p>${areaTasks("huntress")}<h2>Archiv</h2><details><summary>Kampagne und Feuer-Build (nicht mehr aktuell)</summary><h2>Lumerius, der Boss von Akt 5</h2><p>Du bist bereit: 1201 Life, 75 % Fire und Lightning Resistance. Setz vorher noch deine 10 Punkte.</p>
   <h3 class="stage">Deine 10 Passive-Punkte</h3><ol class="way">
   <li><strong>Staunching (2 Punkte).</strong> Erst Life Flask Recovery, dann Staunching. Deine Life Flask füllt sich ständig von selbst auf, dazu 10 Strength.</li>
   <li><strong>Companion-Gruppe (7 Punkte).</strong> 3 Attribut-Punkte, alle auf Strength. Dann 4 mal Companion Damage. Mit Inspiring Ally zählt das auch für dich.</li>
@@ -229,8 +230,67 @@ function abyss() {
   <p class="row"><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/abyss/" target="_blank" rel="noopener">Tree-Guide</a></p>`;
 }
 
+function delirium() {
+  const node = ([n, why], pick) => `<li><img src="img/atlas/${slug(n)}.webp" alt=""><div><strong>${esc(n)}</strong>${pick ? ` <span class="pickopt">${esc(pick)}</span>` : ""}<br>${esc(why)}</div><span></span></li>`;
+  return `<h1>Delirium</h1><p>Du läufst durch einen Spiegel, und ein Nebelring rollt durch die Map. <strong>Solange du im Fog bleibst, kommen mehr und stärkere Monster, und es droppt mehr.</strong> Verlässt du ihn, ist es vorbei.</p>
+  <h2>Was du skillen sollst</h2><p>Es gibt nur <strong>eine feste Auswahl</strong> im ganzen Tree, und die kannst du jederzeit ändern:</p>
+  <ul class="nodes">${node(["Recurring Nightmares", "Mehr Maps mit Fog auf dem Atlas heißt mehr Maps zum Farmen. Die andere Option gibt 30 % mehr Deliriousness: erst nehmen, wenn sich der Fog für dich zu leicht anfühlt."], "Delirium Fog spreads to +4 additional Maps")}</ul>
+  <p>Dazu wählst du <strong>in jedem Simulacrum</strong> zwischen den Waves einen Shard. Er gilt für alle restlichen Waves:</p>
+  <div class="scroll"><table><tr><th>Shard</th><th>Was er macht</th><th>Für dich</th></tr>
+  <tr><td><strong>Pure Emotions</strong></td><td>mehr Monster-Packs</td><td><strong class="gain">Standard.</strong> Mehr Loot, und Packs liegen deinem Zoo</td></tr>
+  <tr><td>Apex Predators</td><td>ein zusätzlicher Boss in jeder Wave</td><td>erst, wenn Bosse im Fog schnell sterben</td></tr>
+  <tr><td>Escalating Threats</td><td>ein weiterer Modifier, mehr Gefahr und mehr Belohnung</td><td>nur in späten Waves, wenn alles sicher läuft</td></tr></table></div>
+  <details><summary>Alle anderen Nodes: einfach nehmen, keine Auswahl</summary><ul class="nodes">${DATA.deliriumNodes.map(n => node(n)).join("")}</ul></details>
+  <p>Wird es dir zu schwer, lass <strong>These demons are all your own...</strong> und <strong>Get out of my head!</strong> bis zum Schluss liegen. Ausgegebene Punkte bekommst du nicht zurück.</p>
+
+  <p><strong>Punkte nicht vergessen:</strong> Neben den Maps und dem Boss geben dir vier Deranging Books of Knowledge je 2 Delirium-Punkte. Das erste kommt aus der Quest The Shadow Trickster, die anderen drei aus der optionalen Quest Delirium Atlas Skill Books.</p>
+
+  <h2>Warum es sich lohnt</h2><ul class="plain">
+  <li><strong>Simulacrum Splinters:</strong> 300 Stück ergeben ein Simulacrum, das sind etwa 11 Div. Sie verkaufen sich auch einzeln gut.</li>
+  <li><strong>Liquid Emotions:</strong> Für Amulet-Anoints und Jewels gesucht.</li>
+  <li><strong>Einfach mehr Monster:</strong> Deliriousness verbessert alle Drops der Map.</li>
+  <li><strong>Passt zu deinem Zoo:</strong> Deine Begleiter töten Packs, während du mit dem Fog weiterläufst.</li></ul>
+  <div class="scroll"><table><tr><th>Drop</th><th class="num">Preis am 1.1.</th></tr>
+  <tr><td>Simulacrum</td><td class="num">11,8 Div</td></tr><tr><td>Potent Liquid Ferocity</td><td class="num">4,0 Div</td></tr><tr><td>Raven's Reflection (Zugang zum Boss)</td><td class="num">3,3 Div</td></tr><tr><td>Concentrated Liquid Isolation</td><td class="num">3,2 Div</td></tr><tr><td>Concentrated Liquid Suffering</td><td class="num">1,0 Div</td></tr><tr><td>Concentrated Liquid Fear</td><td class="num">0,3 Div</td></tr><tr><td>300 Simulacrum Splinters</td><td class="num">11,1 Div</td></tr></table></div>
+  <p>Ire, Guilt, Greed und Envy sind fast wertlos. Drei gleiche Emotions kannst du zur nächsten Stufe kombinieren, vorher Preise vergleichen.</p>
+
+  <h2>So läufst du eine Map</h2><ol class="way">
+  <li><strong>Spiegel dazuholen:</strong> Ein Delirium Tablet bringt ihn sicher in die Map. In Maps, die auf dem Atlas im Fog liegen, brauchst du keinen.</li>
+  <li><strong>Erst durchlaufen, wenn du bereit bist.</strong> Der Fog rollt sofort los.</li>
+  <li><strong>Mit dem Fog Richtung Map Boss laufen.</strong> Nicht umdrehen, auch nicht für übrig gebliebene Monster.</li>
+  <li><strong>Nah an Fracturing Mirrors vorbei.</strong> Sie zerbrechen und bringen zusätzliche Monster.</li>
+  <li><strong>Shards nach Farbe auslösen</strong> (Tabelle unten). Was du nicht berührst, bringt nichts.</li>
+  <li><strong>Voltaic Mark auf Rares und Bosse,</strong> bei Packs brauchst du es nicht.</li>
+  <li><strong>Map Boss im Fog töten.</strong> Das zählt für deine Delirium-Punkte und kann einen Grand Mirror auf einer Map in der Nähe bringen.</li></ol>
+  <div class="scroll"><table><tr><th>Shard</th><th>Was passiert</th><th>Auslösen?</th></tr>
+  <tr><td><strong>Purple</strong></td><td>stärkere Delirium-Monster, mehr Loot</td><td>ja, außer der Fog tut dir schon weh</td></tr>
+  <tr><td><strong>Orange</strong></td><td>ein Delirium-Boss kommt</td><td>ja, mit vollem Life. Bosse droppen die meisten Splinters</td></tr>
+  <tr><td><strong>Red</strong></td><td>Portal in The Loathsome Mire</td><td>ja. Folge dem Blut zum Amulet, nicht alles töten</td></tr></table></div>
+  <p><strong>Achtung:</strong> Je weiter du vom Spiegel weg bist, desto zäher werden die Monster. Mehr Deliriousness heißt auch mehr Damage gegen dich. Steigere dich langsam.</p>
+
+  <h2>Tablets</h2><p>Gute Zeilen auf Delirium Tablets, das Beste zuerst:</p><ol class="way">
+  <li>increased Stack size of Simulacrum Splinters found in Map (bis 30 %), sobald du den Splinter-Node hast</li>
+  <li>Delirium Fog in Map spawns increased Fracturing Mirrors (bis 30 %)</li>
+  <li>Delirium Fog in Map dissipates slower (bis 30 %)</li>
+  <li>Slaying Rare Monsters in Map pauses the Delirium Mirror Timer (3 bis 5 Sekunden)</li></ol>
+  <p><strong>Erst mal weglassen:</strong> increased Deliriousness to Players. Das macht nur die Monster härter, solange du noch lernst. Splinters brauchen Area Level 75, deine Tier-16-Maps reichen also locker.</p>
+
+  <h2>Vom Grand Mirror zum Boss</h2><ol class="way">
+  <li><strong>Grand Mirror:</strong> verdoppelt den Map Boss. Töte beide, dann breitet sich Fog auf Maps in der Nähe aus.</li>
+  <li><strong>Fog-Maps laufen:</strong> Dort läuft der Fog nicht ab. Map Bosse, Rares und Uniques erhöhen die Deliriousness aller dieser Maps.</li>
+  <li><strong>Bei 100 %</strong> wird eine der Maps zum Simulacrum. Du brauchst dafür keine Splinters.</li>
+  <li><strong>Simulacrum:</strong> 7 Waves, jede mit neuen Nachteilen. Bei dir zuerst Life, Resistances und freie Revives im Blick behalten.</li>
+  <li><strong>Raven's Reflection</strong> bekommst du sicher, wenn du das Simulacrum schaffst. Damit geht es am Mirror in The Withered Willow zu The Raven Trickster. Jeder Sieg gibt 3 Delirium-Punkte.</li></ol>
+  <p><strong>Mein Tipp:</strong> Das erste Simulacrum selbst machen, es schaltet Nodes frei. Gekaufte oder aus Splinters gebaute danach lieber verkaufen, bis du die Waves sicher schaffst. Benutzt du bei Doryani den Node Head of the Snake, nimm ihn vor dem Boss raus: Er verhindert Revives.</p>
+
+  <h2>Extra für dich: Zekoa</h2><p>Suchst du weiter nach einem besseren Zekoa, nimm Delirium gleich mit. Mit dem Node You can't scare me anymore! kann er als Beast Potent Liquid Ferocity droppen: 5 % Chance, rund 4 Div. Ob sich Zekoa im Fog normal zähmen lässt, habe ich nicht bestätigt gefunden. Hat er Extra Crits, warte lieber, bis der Fog weg ist.</p>
+  ${linkTasks("delirium")}
+  <p class="dim">Node-Texte von poe2db, Empfehlungen von RankedBoost (1.1.2027) und Maxroll (Dezember 2026), Preise von poe.ninja. Der Rat für deinen Zoo ist meine Einschätzung, nicht im Spiel getestet. Zur Zahl der Waves gibt es auch ältere Angaben mit 15.</p>
+  <p class="row"><a class="btn" href="https://rankedboost.com/path-of-exile-2/farming/delirium/" target="_blank" rel="noopener">Tree-Guide</a><a class="btn" href="https://maxroll.gg/poe2/resources/delirium" target="_blank" rel="noopener">Maxroll: Delirium</a></p>`;
+}
+
 function mechanics() {
-  return `<h1>Weitere Mechaniken</h1><p>Vaal Temple, Expedition und Abyss haben schon eigene Seiten. Schreib mir im Chat, welche als Nächstes dran ist, dann bekommt sie auch eine.</p>
+  return `<h1>Weitere Mechaniken</h1><p>Vaal Temple, Expedition, Abyss und Delirium haben schon eigene Seiten. Schreib mir im Chat, welche als Nächstes dran ist, dann bekommt sie auch eine.</p>
   <div class="scroll"><table>${DATA.mechanics.map(([n, t]) => `<tr><td><h3>${n}</h3></td><td>${esc(t)}</td></tr>`).join("")}</table></div>`;
 }
 

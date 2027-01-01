@@ -42,15 +42,15 @@ function minions() {
   const gem = g => `<li class="gem"><h3>${esc(g.name)}</h3><p class="dim">${esc(g.meta)}</p><p>${esc(g.todo)}</p>${g.sup.length ? `<ol>${g.sup.map(([n, has]) => `<li><span>${esc(n)}</span>${has ? `<span class="dim">hast du</span>` : `<strong class="gain">einsetzen</strong>`}</li>`).join("")}</ol>` : ""}</li>`;
   const open = GEMS.filter(g => g.todo), ready = GEMS.filter(g => !g.todo);
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
-  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Das sind etwa <strong class="gain">1,8 Millionen Damage</strong> gegen markierte Gegner mit gebrochener Armour, die Team-Modifier kommen noch obendrauf. <strong>Das Team bleibt so.</strong> Gems und Tree sind fertig, Ring und Carved Majesty sind drin. Mit Sapphires, Helmet und zweitem Ring gehen noch etwa 20 %.</p>
-  <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="mark">Mark</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
+  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Das sind etwa <strong class="gain">1,8 Millionen Damage</strong> gegen markierte Gegner mit gebrochener Armour, die Team-Modifier kommen noch obendrauf. <strong>Das Team bleibt so.</strong> Gems und Tree sind fertig, Ring und Carved Majesty sind drin. Mit Jewels, Helmet und zweitem Ring gehen noch fast 30 %.</p>
+  <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="mark">Mark</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Jewels und Einkaufsliste</a><a class="btn" href="#minions" data-mgo="flasks">Flasks und Charms</a><a class="btn" href="#minions" data-mgo="vaal">Items corrupten</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
   <h2 id="next">Deine nächsten To-dos</h2><p>Von oben nach unten. Aufklappen zeigt die Schritte zum Abhaken.</p>
   ${DATA.tasks.filter(t => t.link === "minions" && !t.old).map(taskHtml).join("")}
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Kosten</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num"></td><td class="num">1.820.000</td><td class="num">12.300</td></tr>
-  <tr><td>1. Drei gute Sapphires</td><td class="num">Preis offen</td><td class="num gain">1.940.000</td><td class="num">12.000</td></tr>
-  <tr><td>2. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.090.000</td><td class="num">12.000</td></tr>
-  <tr><td>3. Minion-Ring statt Evergrasping Ring</td><td class="num">Preis offen</td><td class="num gain">2.180.000</td><td class="num">12.800</td></tr>
+  <tr><td>1. Pale Sovereign's Demand und zwei Rare Diamonds</td><td class="num">Preis offen</td><td class="num gain">2.090.000</td><td class="num">12.000</td></tr>
+  <tr><td>2. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.250.000</td><td class="num">12.000</td></tr>
+  <tr><td>3. Minion-Ring statt Evergrasping Ring</td><td class="num">Preis offen</td><td class="num gain">2.340.000</td><td class="num">12.800</td></tr>
   </table></div>
   <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 8 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Gegen Gegner mit vollständig gebrochener Armour und mit Onslaught. Ohne gebrochene Armour sind es jetzt etwa 1.370.000. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 1.320.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele. Preise vom 1. Januar.</p>
 
@@ -143,9 +143,20 @@ function minions() {
   <p><strong>Faustregel:</strong> Ein Modifier aus S reicht zum Zähmen. S plus A oder B ist ein Beast zum Behalten.</p>
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault, Path of Muffins.</p>
 
-  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">Drei gute Sapphires</h3><ul class="plain">
-  ${rare("Rare Sapphire, drei Stück", "sapphire", "Minions deal 10 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed, Minions have 16 % oder mehr increased Critical Damage Bonus", "Minion Resistances", "alles für dich selbst")}</ul>
-  <p>Jeder bringt etwa 2,5 %, alle drei zusammen etwa 7 %. Ohne den Critical Damage Bonus bringt ein neuer fast nichts.</p>
+  <h2 id="shop">Deine drei Jewels</h2><p><strong>Nimm Diamonds statt Sapphires.</strong> Nur auf einem Rare Diamond gehen Minion Damage und Companion Damage zusammen, und beides zählt für deine Beasts.</p>
+  <div class="scroll"><table><tr><th>Drei Jewels</th><th class="num">Mehr Damage</th></tr>
+  <tr><td>Drei gute Sapphires (mein alter Tipp)</td><td class="num">6 %</td></tr>
+  <tr><td>Drei Rare Diamonds ohne Crit-Zeile</td><td class="num">9 %</td></tr>
+  <tr><td>Drei Rare Diamonds mit allen vier Zeilen</td><td class="num">13 %</td></tr>
+  <tr><td><strong>Pale Sovereign's Demand und zwei solche Diamonds</strong></td><td class="num gain">15 %</td></tr></table></div>
+  <h3 class="stage">Pale Sovereign's Demand: ja, jetzt lohnt er sich</h3><p>Er zählt deine <strong>Items mit Minion-Mods</strong>. Du hast vier: Helmet, Amulet, Belt und Spirit Spiral. Damit bekommst du zusammen <strong>50 % increased Minion Damage</strong>:</p>
+  <ul class="plain"><li><strong>Lesser Leadership:</strong> 12 %, ab 2 Items.</li><li><strong>Moderate Horde:</strong> 20 %, ab 4 Items.</li><li><strong>Greater Leadership:</strong> 18 %, ab 3 Items.</li></ul>
+  <p><strong>Nur mit allen drei Zeilen kaufen.</strong> Mit zwei passenden ist er kaum besser als ein guter Rare Diamond. Deine Uniques zählen nicht mit, Companion-Mods auf ihnen wohl auch nicht. Tauschst du ein Minion-Item gegen eins ohne Minion-Mod, fallen die 20 % weg. Irgendeiner kostet im Schnitt etwa 45 Div, genau diese Kombination ist selten.</p>
+  <p class="row"><a class="btn main" href="${esc(TRADE.diamondminion)}" target="_blank" rel="noopener">Genau diese drei Zeilen suchen</a></p>
+  <h3 class="stage">Rare Diamonds</h3><ul class="plain">
+  ${rare("Rare Diamond, zwei oder drei Stück", "jeweldia", "Minions deal 10 %, Companions deal 14 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed, 16 % oder mehr Minion Critical Damage Bonus", "höhere Werte, bis 12 / 18 / 4 / 24 %", "")}
+  ${rare("Günstiger, ohne Crit-Zeile", "jeweldia3", "Minion Damage, Companion Damage, Minion Attack and Cast Speed", "Life, Resistances", "")}</ul>
+  <p>Was eine Zeile bringt: Companion Damage bis 3,6 %, Minion Damage bis 2,4 %, Attack and Cast Speed bis 2,1 %, Critical Damage Bonus bis 1,5 %. Fehlt dir Geld für alles, verzichte zuerst auf die Crit-Zeile.</p>
   <h3 class="stage">Megalomaniac: nur beobachten</h3><p>Er ist auf <strong>1 Stück begrenzt</strong>. Mit zwei passenden Notables gibt es gerade nur einen, für 750 Div. Mit den beiden besten bringt er etwa 4 % mehr als ein guter Sapphire. Ich würde höchstens 30 Div zahlen. Am besten sind <strong>Relentless Fallen</strong> und <strong>Armed Force</strong>.</p>
   <p class="row"><a class="btn" href="${esc(TRADE.mega)}" target="_blank" rel="noopener">Megalomaniac: Markt prüfen</a></p>
   <h3 class="stage">Luxus, wenn noch Geld da ist</h3><ul class="plain">
@@ -154,8 +165,23 @@ function minions() {
   <p>Der Helmet bringt etwa 7 %, der Ring etwa 4 %. Preise habe ich keine, schau erst nach.</p>
   <h3 class="stage">Lohnt sich nicht</h3><p><strong>Rare Two Hand Mace craften:</strong> selbst mit drei fast perfekten Prefixes nur etwa 6 % besser als dein Hammer. <strong>Mehr Spirit:</strong> bringt nichts. <strong>Headhunter und Mageblood:</strong> helfen dir, nicht deinen Begleitern.</p>
   <h3 class="stage">Später: mehr Chaos Resistance</h3><p>Der neue Belt hat dich 20 % Chaos Resistance gekostet, du bist bei 50 %. Wenn du mal ein Rare tauschst, achte darauf. Fire, Cold und Lightning sind mit dem Hammer voll.</p>
-  <h3 class="stage" id="diamond">Pale Sovereign's Demand: erst mal nicht</h3><p>Der Diamond kostet ab 39 Div und macht dich nur zäher, solange kein weiteres Beast dazukommt. Dafür fehlt dir dann Intelligence. </p>
   <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der Belt, Treefingers mit Carved Majesty, Spirit Spiral, Sylvan's Effigy, The Fallen Formation, Amulet und Boots.</p>
+
+  <h2 id="flasks">Flasks und Charms</h2><p>Hier geht wenig Damage, aber ein Charm lohnt sich.</p><div class="scroll"><table><tr><th>Du hast</th><th>Was tun</th></tr>
+  <tr><td><strong>Rite of Passage</strong> (Spirit Of The Ox)</td><td><strong class="gain">Gegen Spirit Of The Primate tauschen:</strong> 30 % increased Minion Damage und 23 % Chaos Resistance. Etwa 6 % mehr Damage, 10 bis 20 Sekunden nach jedem getöteten Rare oder Unique. Im Kampf gegen einen einzelnen Boss bringt er meist nichts</td></tr>
+  <tr><td><strong>Thawing Charm</strong></td><td>Behalten, Freeze ist gefährlich. Besser: einer mit viel Recover Life when Used (bis 350)</td></tr>
+  <tr><td><strong>Silver Charm</strong></td><td>Ist klein (92 Life), der Ox-Effekt gegen Slow fällt mit Primate aber weg. Also behalten</td></tr>
+  <tr><td><strong>Ultimate Life Flask</strong></td><td>Gut. Ersatz nur mit 76 % oder mehr increased Amount Recovered und 0.25 Charges per Second</td></tr>
+  <tr><td><strong>Ultimate Mana Flask</strong></td><td>Reicht völlig</td></tr></table></div>
+  <p><strong>Alle haben 0 % Quality.</strong> Glassblower's Baubles bis 20 % sind billig. Flasks und Charms nicht corrupten, das bringt dir nichts.</p>
+  <p class="row"><a class="btn main" href="${esc(TRADE.primate)}" target="_blank" rel="noopener">Rite of Passage mit Primate suchen</a></p>
+
+  <h2 id="vaal">Lohnt es sich, Items zu corrupten?</h2><p><strong>Nein, nicht das, was du trägst.</strong> Ein Vaal Orb kann Mods neu würfeln, und dein Amulet oder Spirit Spiral zu verlieren wäre viel teurer als der mögliche Gewinn. <strong>Kauf gute Corruptions fertig:</strong></p>
+  <div class="scroll"><table><tr><th>Fertig corrupted kaufen</th><th class="num">Mehr Damage</th><th></th></tr>
+  <tr><td><strong>Helmet</strong> mit +2 und dazu +1 Minion Skills</td><td class="num">7,5 %</td><td><a href="${esc(TRADE.luxhelmet)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>Amulet</strong> mit +3 Minion Skills und +1 to Level of all Skills, dazu mindestens 40 Spirit</td><td class="num">7,5 %</td><td><a href="${esc(TRADE.amuletplus)}" target="_blank" rel="noopener">suchen</a></td></tr>
+  <tr><td><strong>The Fallen Formation</strong> mit 17 bis 18 % statt 15 % Weapon Damage</td><td class="num">bis 2,4 %</td><td><a href="${esc(TRADE.fallen18)}" target="_blank" rel="noopener">suchen</a></td></tr></table></div>
+  <p>Beim Amulet muss Warlord Leader schon drauf sein, oder du prüfst vorher, ob du corrupted Amulets noch anointen kannst. Und es muss deine Resistances ersetzen: etwa 43 % Fire, 10 % Cold und 10 % Lightning. Ob es The Fallen Formation mit mehr als 15 % wirklich gibt, ist eine Vermutung: Dein Sceptre liegt durch die Corruption auch über dem normalen Maximum.</p>
 
   <h2 id="tree">Der Tree</h2><p><strong>Dein Tree ist fertig.</strong> Marked for Sickness und Staunch Deflection sind drin. Die lila Punkte sind für die nächsten drei Level.</p>
   <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
@@ -170,7 +196,7 @@ function minions() {
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen das Mark setzen und erneuern. Das ist dein einziger Pflicht-Button. Sylvan's Effigy gibt deinen Begleitern 93 % increased Damage gegen markierte Gegner.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag macht kaum Damage.</li></ol>
   <p><strong>Vierte Trial:</strong> Eilt nicht. Der erste Punkt gibt nur 10 Spirit. Idolatry danach bringt etwa 4 % Damage, kostet dich mit deinen vielen Runes aber je 24 % Fire, Cold und Lightning Resistance.</p>
   <h2>Ganzen Build ansehen</h2><p>In Path of Building unter Import/Export Build einfügen. Gekaufte Rares darin sind Beispiele.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: mit Sapphires</button><button class="btn" data-mpob="max">PoB-Code: dazu Helmet</button><button class="btn" data-mpob="zoo">PoB-Code: dazu Minion-Ring</button><a class="btn" href="https://maxroll.gg/poe2/pob/t0nk040j" target="_blank" rel="noopener">Dein Stand vom 1.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: mit Jewels</button><button class="btn" data-mpob="max">PoB-Code: dazu Helmet</button><button class="btn" data-mpob="zoo">PoB-Code: dazu Minion-Ring</button><a class="btn" href="https://maxroll.gg/poe2/pob/t0nk040j" target="_blank" rel="noopener">Dein Stand vom 1.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
 function mZoom(f, cx = 0.5, cy = 0.5) {
