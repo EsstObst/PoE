@@ -256,12 +256,20 @@ let cells = (state.cells && parse(state.cells)) || preset(state.layout);
 let tool = "tier", hint = -1;
 const near = i => [i >= N && i - N, i < N * (N - 1) && i + N, i % N > 0 && i - 1, i % N < N - 1 && i + 1].filter(x => x !== false);
 
+const linked = i => near(i).filter(j => door(cells[i], cells[j]));
+// Felder, die in einem Kreis liegen: lose Enden so lange abziehen, bis keins mehr da ist.
+function loops() {
+  const on = new Set(cells.flatMap((c, i) => c ? [i] : []));
+  for (let gone = true; gone;) { gone = false; for (const i of on) if (linked(i).filter(j => on.has(j)).length < 2) { on.delete(i); gone = true; } }
+  return [...on];
+}
+
 function analyse() {
   const prev = new Map(), out = [];
-  if (cells[ENTRY]) { prev.set(ENTRY, null); for (const i of prev.keys()) for (const j of near(i)) if (cells[j] && !prev.has(j)) prev.set(j, i); }
+  if (cells[ENTRY]) { prev.set(ENTRY, null); for (const i of prev.keys()) for (const j of linked(i)) if (!prev.has(j)) prev.set(j, i); }
   const route = new Set();
   if (prev.has(TOP)) for (let i = TOP; i !== null; i = prev.get(i)) route.add(i);
-  const cut = cells.map((c, i) => !!c && !prev.has(i));
+  const cut = cells.map((c, i) => !!c && c.r !== "architect" && !prev.has(i));
   const add = (kind, text, at) => out.push({ kind, text, at });
   if (!cells[ENTRY]) add("fix", `Am Eingang (${label(ENTRY)}) fehlt ein Feld.`, ENTRY);
   else if (!route.size) add("fix", `Der Weg vom Eingang bis zu Atziri (${label(TOP)}) ist unterbrochen.`, TOP);
@@ -269,68 +277,30 @@ function analyse() {
   else if (cells[TOP]?.r !== "access") add("fix", `Setz die Royal Access Chamber direkt vor Atziri auf ${label(TOP)}.`, TOP);
   const lost = cut.filter(Boolean).length;
   if (lost && cells[ENTRY]) add("fix", `${lost} ${lost === 1 ? "Raum ist" : "Räume sind"} nicht mit dem Eingang verbunden.`, cut.indexOf(true));
+  const ring = loops();
+  if (ring.length) add("fix", "Hier ist ein Kreis. Nimm einen Raum heraus, damit nur eine Linie bleibt.", ring.find(i => cells[i].r !== "path") ?? ring[0]), out.at(-1).all = ring;
   let value = 0;
   cells.forEach((c, i) => {
     if (!c || !DATA.rooms[c.r].item) return;
-    const room = DATA.rooms[c.r], n = near(i);
+    const room = DATA.rooms[c.r], n = linked(i), all = near(i);
     if (c.t >= 3 && !cut[i]) value += price(c.r)?.div || 0;
     if (route.has(i)) add("fix", `${room.name} auf ${label(i)} liegt auf dem Weg zu Atziri. Zieh sie auf eine Seite.`, i);
     const missing = room.by.filter(b => !n.some(j => cells[j]?.r === b));
-    if (missing.length && c.t < 4) {
-      const free = n.find(j => !cells[j] && !near(j).some(k => route.has(k)));
+    if (missing.length && c.t < 3 && n.length === 1) {
+      const free = all.find(j => !cells[j] && near(j).every(k => k === i || !cells[k]));
       const names = missing.map(b => DATA.rooms[b].name).join(" oder ");
       add("idea", `${room.name} auf ${label(i)}: ${names} daneben kann den Tier erhöhen${free === undefined ? ", aber dort ist kein gutes Feld frei" : `, zum Beispiel auf ${label(free)}`}.`, free ?? i);
     }
-    if (n.filter(j => cells[j]).length === 1) add("idea", `${room.name} auf ${label(i)} liegt am Ende der Kette. Häng einen billigen Raum als Puffer dahinter.`, i);
+    if (c.t >= 3 && !cut[i] && linked(i).length === 1) add("idea", `${room.name} auf ${label(i)} liegt am Ende der Kette. Häng einen billigen Raum als Puffer dahinter.`, i);
   });
-  if (!cells.some(c => c && DATA.rooms[c.r].item)) add("idea", "Noch kein Raum mit Verkaufswert. Eine Smithy neben dem Hauptweg ist der beste Start.", -1);
+  if (!cells.some(c => c && DATA.rooms[c.r].item)) add("idea", "Noch kein Raum mit Verkaufswert. Eine Bronzeworks neben dem Hauptweg ist der beste Start.", -1);
   return { out, cut, route, value };
 }
-const roomImg = r => r === "path" ? "" : `<img src="img/rooms/${r}.webp" alt="">`;
-
-function temple() {
-  const a = analyse(), cur = DATA.layouts.find(l => l.id === state.layout);
-  const sells = Object.entries(DATA.rooms).filter(([k, r]) => r.item && price(k)).sort((x, y) => price(y[0]).div - price(x[0]).div);
-  const bad = new Set(a.out.filter(o => o.kind === "fix").map(o => o.at));
-  return `<h1>Vaal Temple</h1><p>Der Boss-Rush bleibt die Basis: Run 1 zum Architect, Run 2 zu Atziri. Daneben baust du Räume, deren Items du verkaufen kannst.</p>
-  <div class="row"><label for="layout">Layout</label><select id="layout">${DATA.layouts.map(l => `<option value="${l.id}" ${l.id === state.layout ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select>
-  <button class="btn" data-act="reset">Zurücksetzen</button><button class="btn" data-act="clear">Leeren</button><button class="btn" data-act="copy">Layout kopieren</button><button class="btn" data-act="paste">Layout einfügen</button></div>
-  <p class="dim">${esc(cur?.note || "")}</p>
-  <div class="planner"><div><div class="temple"><div class="gate"><img src="img/rooms/atziri.webp" alt="">Atziri</div>
-  <div class="grid">${cells.map((c, i) => {
-    const r = c && DATA.rooms[c.r];
-    const cls = !c ? "" : c.r === "path" ? "path" : r.item ? "sell" : "room";
-    const name = c ? r.name + (NOTIER.includes(c.r) ? "" : ` Tier ${c.t}`) : "leer";
-    return `<button class="cell ${cls} ${bad.has(i) ? "bad" : ""} ${hint === i ? "hint" : ""} ${a.cut[i] ? "cut" : ""}" data-cell="${i}" title="${label(i)}: ${esc(name)}" aria-label="${label(i)}: ${esc(name)}">${c ? roomImg(c.r) + (NOTIER.includes(c.r) ? "" : `<span class="tier">${c.t}</span>`) : ""}</button>`;
-  }).join("")}</div><div class="gate">Eingang</div></div>
-  <p class="dim">Gold: Raum mit Verkaufswert. Sand: Weg. Rot: Problem. Felder heißen wie beim Schach, A1 ist oben links.</p></div>
-  <div><h3>Bauen</h3><div class="palette"><button class="tool" data-tool="tier" aria-pressed="${tool === "tier"}" title="Klick auf einen Raum wechselt den Tier">Tier</button><button class="tool" data-tool="erase" aria-pressed="${tool === "erase"}" title="Feld leeren">Weg&shy;nehmen</button>
-  ${Object.entries(DATA.rooms).map(([k, r]) => `<button class="tool" data-tool="${k}" aria-pressed="${tool === k}" title="${esc(r.name)}" aria-label="${esc(r.name)}">${k === "path" ? "Path" : roomImg(k)}</button>`).join("")}</div>
-  <p>${toolText()}</p>
-  <h3 style="margin-top:26px">Das würde ich ändern</h3>
-  <ul class="advice">${a.out.map(o => `<li class="${o.kind}">${o.at >= 0 ? `<button data-hint="${o.at}">${esc(o.text)}</button>` : esc(o.text)}</li>`).join("") || "<li>Passt so. Wichtig ist jetzt nur, die Räume auf Tier 3 zu bringen.</li>"}</ul>
-  <p>Items in Räumen ab Tier 3: <strong class="gain">etwa ${de(a.value, 1)} Div</strong>. Bei der Smithy ist der beste Infuser gerechnet.</p></div></div>
-  <p class="dim">Die Prüfung nimmt an, dass direkt benachbarte Felder verbunden sind. Verbindlich ist, was die Konsole im Spiel anzeigt. Die Position des Architect ist nur ein Beispiel.</p>
-
-  <h2>Räume mit Verkaufswert</h2><div class="scroll"><table><tr><th>Raum ab Tier 3</th><th>Item</th><th class="num">Preis</th><th>Kann hochstufen</th></tr>
-  ${sells.map(([k, r]) => `<tr><td>${roomImg(k)}${r.name}</td><td><img src="img/items/${r.item}.webp" alt="">${esc(price(k).name)}${["corruption", "sacrificial", "thaumaturge"].includes(k) ? " (im Spiel prüfen)" : ""}</td><td class="num gain">${de(price(k).div, 2)} Div</td><td>${r.by.map(b => DATA.rooms[b].name).join(", ") || "Raum opfern oder Medallion"}</td></tr>`).join("")}</table></div>
-  <p class="dim">poe.ninja, ${PRICES.date}. Bei „im Spiel prüfen“ ist das Item aus den Effekttexten abgeleitet.</p>
-
-  <h2>Dein Vergleich</h2><p>Trag jeden Zyklus ein: beide Runs plus die Maps für die Beacons. Atziri's Communion nicht mitzählen, sonst verzerrt ein Glückstreffer alles.</p>
-  ${runsHtml()}
-  <form class="row add" id="run"><select name="kind" aria-label="Variante"><option value="rush">Nur Rush</option><option value="chain">Mit Kette</option></select>
-  <input type="number" name="min" min="1" step="1" required placeholder="Minuten" aria-label="Minuten"><input type="number" name="div" min="0" step="0.1" required placeholder="Div" aria-label="Erlös in Div"><button class="btn main">Zyklus eintragen</button>
-  ${state.runs.length ? '<button type="button" class="btn" data-act="undo">Letzten löschen</button>' : ""}</form>
-
-  <h2>Medallions</h2><div class="cols">${DATA.medallions.map(([k, n, t]) => `<div class="med"><img src="img/medallions/${k}.webp" alt=""><div><strong>${esc(n)}</strong><br>${esc(t)}</div></div>`).join("")}</div>
-  <h2>Nicht vergessen</h2>${list(["Architect und Atziri nie im selben Run töten. Beide zerstören zusätzlich Räume.", "Atziri's Medallion nach dem Kampf aufheben, sonst bleibt der Vault zu.", "Ein benutztes Gerät ab Tier 3 kostet dich den Raum. Nimm das Item mit, sobald es geht.", "Alle Karten ausspielen. Was auf der Hand bleibt, verfällt beim Start."])}
-  ${areaTasks("temple")}`;
-}
 function toolText() {
-  if (tool === "tier") return "Klick auf einen Raum, um den Tier zu wechseln.";
+  if (tool === "tier") return "Klick auf einen Raum auf dem Brett, um den Tier zu wechseln.";
   if (tool === "erase") return "Klick auf ein Feld, um es zu leeren.";
   const r = DATA.rooms[tool];
-  return `<strong>${esc(r.name)}</strong>: auf ein Feld klicken zum Setzen.${r.by?.length ? ` Hochgestuft durch ${r.by.map(b => DATA.rooms[b].name).join(", ")}.` : ""}${r.note ? ` ${esc(r.note)}.` : ""}`;
+  return `<strong>${esc(r.name)}</strong>: Klick auf ein Feld, um den Raum zu setzen.${r.by?.length ? ` Wird besser durch ${r.by.map(b => DATA.rooms[b].name).join(", ")}.` : ""}${r.note ? ` ${esc(r.note)}.` : ""}`;
 }
 function runsHtml() {
   const row = (k, n) => {
@@ -370,13 +340,18 @@ document.addEventListener("submit", e => {
   if (e.target.id === "run") { state.runs.push({ kind: f.get("kind"), min: +f.get("min"), div: +f.get("div") }); toast("Zyklus eingetragen"); }
   save(); render();
 });
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("g[data-cell]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
 document.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button,[data-cell]"); if (!b) return;
   const d = b.dataset;
   if (b.id === "copy-state") return copy(report(), "Kopiert. Jetzt im Chat einfügen.");
   if (d.focus) { state.focus = d.focus; save(); toast("Neuer Fokus gesetzt"); if (page() === "today") { render(); scrollTo(0, 0); } else location.hash = "today"; }
   else if (d.remove) { state.own = state.own.filter(o => o.id !== d.remove); save(); render(); }
   else if (d.filter) { filter = d.filter; render(); }
+  else if (d.goal) { state.goal = d.goal; save(); render(); }
+  else if (d.load) { state.layout = d.load; cells = preset(d.load); hint = -1; storeCells(); render(); $("#planner").scrollIntoView(); toast("In den Planer geladen"); }
   else if (d.tool) { tool = d.tool; render(); }
   else if (d.hint) { hint = +d.hint; render(); }
   else if (d.cell) {
