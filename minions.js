@@ -57,11 +57,11 @@ function minions() {
   <tr><td>Jetzt, mit Mark</td><td class="num"></td><td class="num">900.000</td><td class="num">11.000</td></tr>
   <tr><td>1. Gems auf 20</td><td class="num">ca. 17 Div</td><td class="num gain">1.020.000</td><td class="num">11.700</td></tr>
   <tr><td>2. Marked for Sickness im Tree</td><td class="num">nur Gold</td><td class="num gain">1.100.000</td><td class="num">12.300</td></tr>
-  <tr><td>3. Zwei Megalomaniacs</td><td class="num">ab 0,6 Div je Stück</td><td class="num gain">1.230.000</td><td class="num">12.300</td></tr>
-  <tr><td>4. Ring mit Minions Break Armour</td><td class="num">Craft, ca. 10 Div</td><td class="num gain">1.630.000</td><td class="num">12.200</td></tr>
-  <tr><td>5. Carved Majesty</td><td class="num">ca. 24 Div</td><td class="num gain">1.850.000</td><td class="num">12.200</td></tr>
-  <tr><td>6. Zweiter Minion-Ring</td><td class="num">Preis offen</td><td class="num gain">1.990.000</td><td class="num">13.100</td></tr>
-  <tr><td>7. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.150.000</td><td class="num">13.100</td></tr></table></div>
+  <tr><td>3. Drei gute Sapphires</td><td class="num">Preis offen</td><td class="num gain">1.180.000</td><td class="num">12.300</td></tr>
+  <tr><td>4. Ring mit Minions Break Armour</td><td class="num">Craft, ca. 10 Div</td><td class="num gain">1.560.000</td><td class="num">12.200</td></tr>
+  <tr><td>5. Carved Majesty</td><td class="num">ca. 24 Div</td><td class="num gain">1.770.000</td><td class="num">12.200</td></tr>
+  <tr><td>6. Zweiter Minion-Ring</td><td class="num">Preis offen</td><td class="num gain">1.940.000</td><td class="num">13.100</td></tr>
+  <tr><td>7. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.090.000</td><td class="num">13.100</td></tr></table></div>
   <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 8 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Ab Schritt 4 gegen Gegner mit vollständig gebrochener Armour, ab Schritt 5 dazu mit Onslaught. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 725.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele. Preise vom 1. Januar.</p>
 
   <h2 id="craft">Dein Craft: Ring mit Minions Break Armour</h2>
@@ -161,8 +161,11 @@ function minions() {
   <p><strong>Faustregel:</strong> Ein Modifier aus S reicht zum Zähmen. S plus A oder B ist ein Beast zum Behalten.</p>
   <p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Quellen: RaidDex, Maxroll, Poe-Vault, Path of Muffins.</p>
 
-  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">Zwei Megalomaniacs</h3><ol class="nodes gear">
-  ${gear("Megalomaniac", "megalomaniac", "ab 0,6 Div", "Jewel. Der erste ersetzt den Sapphire Phoenix Curio, der zweite den Emerald Pandemonium Star. Zusammen etwa 12 % mehr Damage.", "mega", "Der erste: Relentless Fallen und Armed Force. Der zweite: zwei von Mass Hysteria, Bringer of Order und Entropic Incarnation. Nichts doppelt.", "Warlord Leader hast du schon auf dem Amulet. Emboldening Lead wirkt nur, wenn du selbst triffst.")}</ol>
+  <h2 id="shop">Einkaufsliste</h2><h3 class="stage">Drei gute Sapphires</h3><ul class="plain">
+  ${rare("Rare Sapphire, drei Stück", "sapphire", "Minions deal 10 % oder mehr increased Damage, Minions have 3 % oder mehr increased Attack and Cast Speed, Minions have 16 % oder mehr increased Critical Damage Bonus", "Minion Resistances", "alles für dich selbst")}</ul>
+  <p>Jeder bringt etwa 2,5 %, alle drei zusammen etwa 7 %. Ohne den Critical Damage Bonus bringt ein neuer fast nichts.</p>
+  <h3 class="stage">Megalomaniac: nur beobachten</h3><p>Er ist auf <strong>1 Stück begrenzt</strong>. Mit zwei passenden Notables gibt es gerade nur einen, für 750 Div. Mit den beiden besten bringt er etwa 4 % mehr als ein guter Sapphire. Ich würde höchstens 30 Div zahlen. Am besten sind <strong>Relentless Fallen</strong> und <strong>Armed Force</strong>.</p>
+  <p class="row"><a class="btn" href="${esc(TRADE.mega)}" target="_blank" rel="noopener">Megalomaniac: Markt prüfen</a></p>
   <h3 class="stage">Carved Majesty</h3><p>Ein Idol für die Gloves, etwa 24 Div: <strong>Companions gain Onslaught for 4 seconds on Hitting your Marked targets.</strong> Wirkt also nur bei markierten Gegnern. Teste darum vorher, ob Voltaic Mark wirklich hält. Du verlierst dafür 18 % Cold Resistance aus der Rune, darum erst nach dem neuen Ring.</p>
   <h3 class="stage">Luxus, wenn noch Geld da ist</h3><ul class="plain">
   ${rare("Zweiter Minion-Ring, statt Evergrasping", "luxring", "Minions deal 24 % oder mehr increased Damage, Minions have 7 % oder mehr increased Attack and Cast Speed, dazu Minion Critical Hit Chance oder Critical Damage Bonus", "beide Crit-Mods, Life, Resistances", "Minion Life, Minion Resistances")}
@@ -171,7 +174,7 @@ function minions() {
   <h3 class="stage">Lohnt sich nicht</h3><p><strong>Rare Two Hand Mace craften:</strong> selbst mit drei fast perfekten Prefixes nur etwa 6 % besser als dein Hammer. <strong>Mehr Spirit:</strong> bringt nichts. <strong>Headhunter und Mageblood:</strong> helfen dir, nicht deinen Begleitern.</p>
   <h3 class="stage">Später: mehr Chaos Resistance</h3><p>Der neue Belt hat dich 20 % Chaos Resistance gekostet, du bist bei 50 %. Wenn du mal ein Rare tauschst, achte darauf. Fire, Cold und Lightning sind mit dem Hammer voll.</p>
   <h3 class="stage" id="diamond">Pale Sovereign's Demand: erst mal nicht</h3><p>Der Diamond kostet ab 39 Div und macht dich nur zäher, solange kein weiteres Beast dazukommt. Dafür fehlt dir dann Intelligence. </p>
-  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der Belt, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet, Boots und der Sapphire Spirit Curio.</p>
+  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der Belt, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet und Boots.</p>
 
   <h2 id="tree">Der Tree</h2><p>Offen ist noch <strong>ein Tausch von 4 Punkten</strong> für etwa 8 % mehr Damage und 7 % mehr Effective Hit Pool. Rot kommt raus, Grün rein. Die lila Punkte sind für die nächsten Level.</p>
   <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
