@@ -1,19 +1,12 @@
 "use strict";
-// Seite "Minion-Zoo" mit zoombarem Passive Tree. Daten: tree-minions.js. Die Haken der Schritte 0 bis 2 sind die Schritte der Aufgabe "huntress-y2-tree".
-const M_TASK = "huntress-y2-tree";
+// Seite "Minion-Zoo" mit zoombarem Passive Tree. Daten: tree-minions.js.
 const M_STATE = { keep: ["Behalten", "#e2b04a"], out: ["Zurücknehmen", "#ff6b5c"], new: ["Neu nehmen", "#6fe08a"], attr: ["Attribut umstellen", "#7cc4ff"], later: ["Später", "#c79bff"], start: ["Start", "#f0e6cb"] };
-const M_WHY = [
-  "Bond of the Owl und 3 kleine Punkte. Zusammen bringen sie nur etwa 2 % Damage.",
-  "Markierte Gegner nehmen 10 % mehr Damage, und zwar von allen Begleitern. Dazu treffen sie dich seltener.",
-  "2 mal Strength auf Intelligence, weil Bond of the Owl dir 10 Intelligence gibt. Danach hast du 94 Strength und 78 Intelligence.",
-  "Nur noch 1 Punkt, etwa 2 % mehr Effective Hit Pool. Abgelenkte Treffer machen dir kein Bleeding und kein Maim mehr.",
-  "3 Punkte, etwa 6 % mehr Effective Hit Pool. Im Laufen noch mehr Evasion.",
-];
+const M_WHY = ["3 Punkte, etwa 6 % mehr Effective Hit Pool. Im Laufen noch mehr Evasion."];
 let mBox = null, mStep = -1, mNode = null, mDrag = null;
 const mNodes = new Map(MINION_TREE.nodes.map(n => [n[0], n]));
 const mBounds = (p, m) => { const xs = p.map(n => n[1]), ys = p.map(n => n[2]), x = Math.min(...xs) - m, y = Math.min(...ys) - m; return [x, y, Math.max(...xs) + m - x, Math.max(...ys) + m - y]; };
 const mHome = () => mBounds(MINION_TREE.nodes.filter(n => ["keep", "new", "start"].includes(n[4])), 500);
-const mKey = i => i < 3 ? `${M_TASK}:${i}` : "";
+const mKey = () => "";
 
 function mTree() {
   const R = [42, 78, 105, 62];
@@ -49,30 +42,59 @@ function minions() {
   const gem = g => `<li class="gem"><h3>${esc(g.name)}</h3><p class="dim">${esc(g.meta)}</p><p>${esc(g.todo)}</p>${g.sup.length ? `<ol>${g.sup.map(([n, has]) => `<li><span>${esc(n)}</span>${has ? `<span class="dim">hast du</span>` : `<strong class="gain">einsetzen</strong>`}</li>`).join("")}</ol>` : ""}</li>`;
   const open = GEMS.filter(g => g.todo), ready = GEMS.filter(g => !g.todo);
   const rare = (n, key, must, also, skip) => `<li><strong>${n}</strong><br><strong>Muss:</strong> ${must}<br><strong>Auch gut:</strong> ${also}${skip ? `<br><span class="dim">Egal: ${skip}</span>` : ""}<br><a class="btn" href="${esc(TRADE[key])}" target="_blank" rel="noopener">Auf der Trade-Website suchen</a></li>`;
-  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Das sind etwa <strong class="gain">900.000 Damage</strong> gegen markierte Gegner, die Team-Modifier kommen noch obendrauf. <strong>Das Team bleibt so.</strong> Mit Items geht noch gut das Doppelte.</p>
-  <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="craft">Ring-Craft</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
+  return `<h1>Dein Minion-Zoo</h1><p>Dein Team steht: Bär, Azmerian Wolf, Boar, Hulk, Werewolf Prowler, Zekoa und Wolf Pack, mit <strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks</strong>. Das sind etwa <strong class="gain">1,1 Millionen Damage</strong> gegen markierte Gegner, die Team-Modifier kommen noch obendrauf. <strong>Das Team bleibt so.</strong> Gems und Tree sind fertig, der Rest kommt aus Items: Damit geht noch fast das Doppelte.</p>
+  <p class="row"><a class="btn main" href="#minions" data-mgo="next">Nächste To-dos</a><a class="btn" href="#minions" data-mgo="ring">Ring</a><a class="btn" href="#minions" data-mgo="mark">Mark</a><a class="btn" href="#minions" data-mgo="sceptre">Sceptre</a><a class="btn" href="#minions" data-mgo="gems">Gems</a><a class="btn" href="#minions" data-mgo="auras">Beasts zähmen</a><a class="btn" href="#minions" data-mgo="mods">Mod-Ranking</a><a class="btn" href="#minions" data-mgo="shop">Einkaufsliste</a><a class="btn" href="#minions" data-mgo="tree">Tree</a><a class="btn" href="#minions" data-mgo="corrupt">Gems corrupten</a></p>
   <h2 id="next">Deine nächsten To-dos</h2><p>Von oben nach unten. Aufklappen zeigt die Schritte zum Abhaken.</p>
   ${DATA.tasks.filter(t => t.link === "minions" && !t.old).map(taskHtml).join("")}
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Kosten</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
-  <tr><td>Jetzt, mit Mark</td><td class="num"></td><td class="num">900.000</td><td class="num">11.000</td></tr>
-  <tr><td>1. Gems auf 20</td><td class="num">ca. 17 Div</td><td class="num gain">1.020.000</td><td class="num">11.700</td></tr>
-  <tr><td>2. Marked for Sickness im Tree</td><td class="num">nur Gold</td><td class="num gain">1.100.000</td><td class="num">12.300</td></tr>
-  <tr><td>3. Drei gute Sapphires</td><td class="num">Preis offen</td><td class="num gain">1.180.000</td><td class="num">12.300</td></tr>
-  <tr><td>4. Ring mit Minions Break Armour</td><td class="num">Craft, ca. 10 Div</td><td class="num gain">1.560.000</td><td class="num">12.200</td></tr>
-  <tr><td>5. Carved Majesty</td><td class="num">ca. 24 Div</td><td class="num gain">1.770.000</td><td class="num">12.200</td></tr>
-  <tr><td>6. Zweiter Minion-Ring</td><td class="num">Preis offen</td><td class="num gain">1.940.000</td><td class="num">13.100</td></tr>
-  <tr><td>7. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.090.000</td><td class="num">13.100</td></tr></table></div>
-  <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 8 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Ab Schritt 4 gegen Gegner mit vollständig gebrochener Armour, ab Schritt 5 dazu mit Onslaught. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 725.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele. Preise vom 1. Januar.</p>
+  <tr><td>Jetzt, mit Mark</td><td class="num"></td><td class="num">1.100.000</td><td class="num">12.200</td></tr>
+  <tr><td>1. Ring mit Minions Break Armour</td><td class="num">Craft, ca. 10 Div</td><td class="num gain">1.420.000</td><td class="num">12.900</td></tr>
+  <tr><td>2. Carved Majesty</td><td class="num">ca. 24 Div</td><td class="num gain">1.630.000</td><td class="num">12.900</td></tr>
+  <tr><td>3. Drei gute Sapphires</td><td class="num">Preis offen</td><td class="num gain">1.740.000</td><td class="num">12.600</td></tr>
+  <tr><td>4. Neuer Sceptre mit 5 Supports im Wolf</td><td class="num">ca. 4 Div plus Sceptre</td><td class="num gain">1.780.000</td><td class="num">12.700</td></tr>
+  <tr><td>5. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">1.920.000</td><td class="num">12.700</td></tr>
+  <tr><td>6. Minion-Ring statt Beast Whorl</td><td class="num">Preis offen</td><td class="num gain">2.020.000</td><td class="num">12.600</td></tr></table></div>
+  <p>Ein besserer Zekoa kommt extra dazu: mit Extra Crits etwa 8 %.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Ab Schritt 1 gegen Gegner mit vollständig gebrochener Armour, ab Schritt 2 dazu mit Onslaught. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 810.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele. Preise vom 1. Januar.</p>
+
+  <h2 id="ring">Dein Ring: welche Resistances?</h2>
+  <p><strong>Am einfachsten: Tausch den Evergrasping Ring, nicht Beast Whorl.</strong> Evergrasping hat keine Resistances, also braucht der neue auch keine. Alles andere bleibt, wie es ist.</p>
+  <div class="scroll"><table><tr><th>Du ersetzt</th><th class="num">Fire</th><th class="num">Cold</th><th class="num">Lightning</th><th class="num">Damage mit Beispiel-Ring</th></tr>
+  <tr><td><strong>Evergrasping Ring</strong> (mein Tipp)</td><td class="num gain">0 %</td><td class="num gain">0 %</td><td class="num gain">0 %</td><td class="num">1.430.000</td></tr>
+  <tr><td>Beast Whorl</td><td class="num">mindestens 13 %</td><td class="num">mindestens 6 %</td><td class="num">mindestens 38 %</td><td class="num">1.460.000</td></tr></table></div>
+  <p>Gleicher Ring in beiden Fällen: Minions Break Armour, 25 % Minion Damage, 100 Life. Der Unterschied ist nur 2 %, aber ohne Resistances findest du viel leichter einen.</p>
+  <ul class="plain"><li><strong>Muss:</strong> Minions Break Armour, 2 bis 4 %.</li><li><strong>Auch gut:</strong> Minion Damage (ab 18 %), Minion Attack and Cast Speed, Life.</li><li><strong>Für später:</strong> 8 % Cold Resistance. Dann passt Carved Majesty sofort dazu.</li><li class="dim">Egal: alles andere.</li></ul>
+  <p class="row"><a class="btn main" href="${esc(TRADE.breakring)}" target="_blank" rel="noopener">Ring für den Evergrasping-Platz</a><a class="btn" href="${esc(TRADE.breakringany)}" target="_blank" rel="noopener">Nur mit Break Armour</a><a class="btn" href="${esc(TRADE.breakringres)}" target="_blank" rel="noopener">Ring für den Beast-Whorl-Platz</a></p>
+
+  <h2 id="mark">Welche Supports ins Mark?</h2>
+  <p>Direkt mehr Damage gibt kein Support. <strong>Lohnend ist, was das Mark länger auf dem Gegner hält</strong> oder die Armour schneller bricht.</p>
+  <div class="scroll"><table><tr><th>Support</th><th>Was er macht</th><th>Für dich</th></tr>
+  <tr><td><strong>Prolonged Duration II</strong></td><td>35 % längere Dauer</td><td><strong class="gain">Jetzt einsetzen.</strong> Du musst seltener neu markieren</td></tr>
+  <tr><td><strong>Eternal Mark</strong></td><td>Mark wird beim ersten Auslösen nicht verbraucht</td><td><strong class="gain">Jetzt einsetzen,</strong> als Sicherheit. Hilft nur, falls jemand den Gegner electrocuted</td></tr>
+  <tr><td><strong>Mark for Death II</strong></td><td>Armour Break wirkt auf den markierten Gegner 40 % stärker</td><td><strong class="gain">Mit dem neuen Ring,</strong> dann statt Prolonged Duration II</td></tr>
+  <tr><td>Charged Mark</td><td>Shocked Ground, wenn das Mark auslöst</td><td>nein, das soll es ja nicht, und Shock hast du schon</td></tr>
+  <tr><td>Mark of Siphoning I und II</td><td>Mana, bei II auch Life, aus deinen eigenen Treffern</td><td>nein, du schlägst kaum selbst</td></tr>
+  <tr><td>Cooldown Recovery</td><td>kürzerer Cooldown</td><td>nein, der ist nur 0,5 Sekunden</td></tr></table></div>
+  <p><strong>Warum nicht alle drei?</strong> Prolonged Duration II und Mark for Death II brauchen je 5 Strength. Du hast 94 und brauchst jetzt schon 85, es passt also nur einer. <strong>Das Mark selbst bleibt auf Level 17:</strong> Mehr Level helfen deinen Begleitern nicht.</p>
+
+  <h2 id="sceptre">Lohnt sich ein neuer Sceptre?</h2>
+  <p><strong>Ja, aber erst nach dem Ring.</strong> Er bringt etwa 3 % mehr Damage für rund 4 Div plus den Sceptre. Ein normaler Sylvan's Effigy kostet fast nichts, einer mit guten Werten mehr.</p>
+  <div class="scroll"><table><tr><th>Was</th><th class="num">Mehr Damage</th></tr>
+  <tr><td>Fünfter Support im Azmerian Wolf (Heavy Swing)</td><td class="num">etwa 2 %</td></tr>
+  <tr><td>100 % statt 93 % gegen Marked targets</td><td class="num">etwa 1,5 %</td></tr>
+  <tr><td>Nur 80 % gegen Marked targets</td><td class="num">etwa 3 % weniger</td></tr></table></div>
+  <ul class="plain"><li><strong>Muss:</strong> nicht corrupted, mindestens 93 % gegen Marked targets, Azmerian Wolf Level 19.</li><li><strong>Muss:</strong> mindestens +9 to all Attributes. Sonst fehlt dir Strength, um Heavy Swing und Mark for Death II zusammen zu tragen.</li><li class="dim">Egal: Spirit, 50 % reichen schon. Auch Quality und Life Regeneration.</li></ul>
+  <ol class="way"><li><strong>Erst die Sockets, dann das Idol.</strong> Jeweller's Orbs für 5 Sockets kosten zusammen etwa 0,3 Div. Ich vermute nur, dass es an der Corruption lag. So verlierst du wenig, falls nicht.</li><li><strong>Primate Idol</strong> für rund 3,2 Div einsetzen. Deins steckt im alten Sceptre fest.</li><li><strong>Den neuen nicht corrupten.</strong></li></ol>
+  <p class="row"><a class="btn main" href="${esc(TRADE.newsceptre)}" target="_blank" rel="noopener">Passenden Sylvan's Effigy suchen</a></p>
 
   <h2 id="craft">Dein Craft: Ring mit Minions Break Armour</h2>
   <p>Du suchst den Prefix <strong>Minions Break Armour equal to (2-4)% of Physical damage dealt</strong>. Deine Begleiter zerstören damit die Armour des Gegners. Danach schützt sie ihn nicht mehr, und er nimmt 25 % mehr Physical Damage. Das hilft dem ganzen Team, und genau dieser Effekt fehlt dir noch.</p>
   <p class="row"><a class="btn main" href="${esc(TRADE.breakring)}" target="_blank" rel="noopener">1. Was kostet ein fertiger Ring?</a><a class="btn" href="${esc(TRADE.craftring)}" target="_blank" rel="noopener">2. Ringe zum Craften suchen</a></p>
-  <p>Kostet ein fertiger Ring mit brauchbaren Resistances weniger als etwa 10 Div, kauf ihn einfach.</p>
+  <p>Kostet ein fertiger Ring weniger als etwa 10 Div, kauf ihn einfach.</p>
   <h3 class="stage">Das brauchst du</h3><div class="scroll"><table><tr><th>Was</th><th class="num">Preis pro Versuch</th><th>Wofür</th></tr>
   <tr><td><strong>Rare Ring</strong> mit freiem Prefix</td><td class="num">so billig wie möglich</td><td>nicht corrupted, noch nie desecrated</td></tr>
   <tr><td><strong>Altered Collarbone</strong></td><td class="num">0,8 Div</td><td>bringt den gesuchten Mod als Möglichkeit mit</td></tr>
   <tr><td><strong>Omen of Sinistral Necromancy</strong></td><td class="num">0,3 Div</td><td>es kommen nur Prefixes</td></tr></table></div>
-  <p><strong>Guter Ring zum Start:</strong> mindestens 40 % Lightning Resistance, dazu etwas Fire und Cold, am besten auch Minion Damage und Life. Ein Topaz Ring bringt schon 20 bis 30 % Lightning mit.</p>
+  <p><strong>Guter Ring zum Start:</strong> mindestens 18 % Minion Damage und ein freier Prefix. Life und Minion Attack and Cast Speed sind ein Bonus. Resistances brauchst du nicht, nur 8 % Cold wären praktisch.</p>
   <h3 class="stage">So geht es</h3><ol class="way">
   <li><strong>Omen aktivieren:</strong> Rechtsklick auf Omen of Sinistral Necromancy.</li>
   <li><strong>Altered Collarbone auf den Ring.</strong> Er bekommt einen verdeckten Mod.</li>
@@ -166,18 +188,18 @@ function minions() {
   <p>Jeder bringt etwa 2,5 %, alle drei zusammen etwa 7 %. Ohne den Critical Damage Bonus bringt ein neuer fast nichts.</p>
   <h3 class="stage">Megalomaniac: nur beobachten</h3><p>Er ist auf <strong>1 Stück begrenzt</strong>. Mit zwei passenden Notables gibt es gerade nur einen, für 750 Div. Mit den beiden besten bringt er etwa 4 % mehr als ein guter Sapphire. Ich würde höchstens 30 Div zahlen. Am besten sind <strong>Relentless Fallen</strong> und <strong>Armed Force</strong>.</p>
   <p class="row"><a class="btn" href="${esc(TRADE.mega)}" target="_blank" rel="noopener">Megalomaniac: Markt prüfen</a></p>
-  <h3 class="stage">Carved Majesty</h3><p>Ein Idol für die Gloves, etwa 24 Div: <strong>Companions gain Onslaught for 4 seconds on Hitting your Marked targets.</strong> Wirkt also nur bei markierten Gegnern. Teste darum vorher, ob Voltaic Mark wirklich hält. Du verlierst dafür 18 % Cold Resistance aus der Rune, darum erst nach dem neuen Ring.</p>
+  <h3 class="stage">Carved Majesty</h3><p>Ein Idol für die Gloves, etwa 24 Div: <strong>Companions gain Onslaught for 4 seconds on Hitting your Marked targets.</strong> Wirkt also nur bei markierten Gegnern. Du verlierst dafür 18 % Cold Resistance aus der Rune. 10 % hast du übrig, <strong>es fehlen also 8 % Cold,</strong> am besten auf dem neuen Ring.</p>
   <h3 class="stage">Luxus, wenn noch Geld da ist</h3><ul class="plain">
-  ${rare("Zweiter Minion-Ring, statt Evergrasping", "luxring", "Minions deal 24 % oder mehr increased Damage, Minions have 7 % oder mehr increased Attack and Cast Speed, dazu Minion Critical Hit Chance oder Critical Damage Bonus", "beide Crit-Mods, Life, Resistances", "Minion Life, Minion Resistances")}
+  ${rare("Minion-Ring statt Beast Whorl", "luxring", "Minions deal 18 % oder mehr increased Damage, Minions have 6 % oder mehr increased Attack and Cast Speed, dazu mindestens 13 % Fire, 6 % Cold und 38 % Lightning Resistance", "Minion Crit, Life", "Minion Life, Minion Resistances")}
   ${rare("Helmet mit +3 Minion Skills", "luxhelmet", "+2 to Level of all Minion Skills und dazu +1 als Corruption", "Life, Cold und Chaos Resistance, Evasion", "Mana")}</ul>
-  <p>Jeder davon bringt etwa 7 bis 10 %. Preise habe ich keine, schau erst nach.</p>
+  <p>Der Helmet bringt etwa 7 %, der Ring etwa 5 %. Preise habe ich keine, schau erst nach.</p>
   <h3 class="stage">Lohnt sich nicht</h3><p><strong>Rare Two Hand Mace craften:</strong> selbst mit drei fast perfekten Prefixes nur etwa 6 % besser als dein Hammer. <strong>Mehr Spirit:</strong> bringt nichts. <strong>Headhunter und Mageblood:</strong> helfen dir, nicht deinen Begleitern.</p>
   <h3 class="stage">Später: mehr Chaos Resistance</h3><p>Der neue Belt hat dich 20 % Chaos Resistance gekostet, du bist bei 50 %. Wenn du mal ein Rare tauschst, achte darauf. Fire, Cold und Lightning sind mit dem Hammer voll.</p>
   <h3 class="stage" id="diamond">Pale Sovereign's Demand: erst mal nicht</h3><p>Der Diamond kostet ab 39 Div und macht dich nur zäher, solange kein weiteres Beast dazukommt. Dafür fehlt dir dann Intelligence. </p>
-  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der Belt, Treefingers, Sylvan's Effigy, The Fallen Formation, Amulet und Boots.</p>
+  <h3 class="stage">Das bleibt</h3><p>The Hammer of Faith, der Belt, Treefingers, Beast Whorl, The Fallen Formation, Amulet und Boots.</p>
 
-  <h2 id="tree">Der Tree</h2><p>Offen ist noch <strong>ein Tausch von 4 Punkten</strong> für etwa 8 % mehr Damage und 7 % mehr Effective Hit Pool. Rot kommt raus, Grün rein. Die lila Punkte sind für die nächsten Level.</p>
-  <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "out", "new", "attr", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
+  <h2 id="tree">Der Tree</h2><p><strong>Dein Tree ist fertig.</strong> Marked for Sickness und Staunch Deflection sind drin. Die lila Punkte sind für die nächsten drei Level.</p>
+  <div class="mwrap"><div class="mview"><div class="row mlegend">${["keep", "later"].map(k => `<span><i style="background:${M_STATE[k][1]}"></i>${M_STATE[k][0]}</span>`).join("")}</div>
   <div id="mcanvas">${mTree()}</div><div class="row"><button class="btn" data-mzoom="0.7" aria-label="Näher">+</button><button class="btn" data-mzoom="1.4" aria-label="Weiter weg">−</button><button class="btn" data-mzoom="home">Ganzer Plan</button></div><div id="minfo">${mInfo()}</div></div>
   <ol class="msteps">${MINION_TREE.steps.map(mStepRow).join("")}</ol></div>
 
@@ -189,7 +211,7 @@ function minions() {
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen das Mark setzen und erneuern. Das ist dein einziger Pflicht-Button. Sylvan's Effigy gibt deinen Begleitern 93 % increased Damage gegen markierte Gegner.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag macht kaum Damage.</li></ol>
   <p><strong>Vierte Trial:</strong> Eilt nicht. Der erste Punkt gibt nur 10 Spirit. Idolatry danach bringt etwa 4 % Damage, kostet dich mit deinen vielen Runes aber je 24 % Fire, Cold und Lightning Resistance.</p>
   <h2>Ganzen Build ansehen</h2><p>In Path of Building unter Import/Export Build einfügen. Gekaufte Rares darin sind Beispiele.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Gems und Tree</button><button class="btn" data-mpob="max">PoB-Code: bis Carved Majesty</button><button class="btn" data-mpob="zoo">PoB-Code: mit Luxus-Items</button><a class="btn" href="https://maxroll.gg/poe2/pob/5yam3h0e" target="_blank" rel="noopener">Dein Stand vom 1.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: mit dem Ring</button><button class="btn" data-mpob="max">PoB-Code: bis zum Sceptre</button><button class="btn" data-mpob="zoo">PoB-Code: mit Luxus-Items</button><a class="btn" href="https://maxroll.gg/poe2/pob/2ynhah0j" target="_blank" rel="noopener">Dein Stand vom 1.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
 function mZoom(f, cx = 0.5, cy = 0.5) {
