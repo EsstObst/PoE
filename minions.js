@@ -137,9 +137,10 @@ function minions() {
   <li><strong>Spirit prüfen.</strong> Laut einem Guide kosten mehr Modifier mehr Spirit.</li></ol>
   <h3 class="stage" id="zekoa">Zekoa neu fangen?</h3><p>Ja, wenn deiner weder Extra Crits noch Enraged hat. Mit Extra Crits macht er etwa 56 % mehr Damage, das sind rund 8 % für das ganze Team.</p>
   <details open><summary>So bekommst du Zekoa mit guten Modifiern</summary><ol class="way">
-  <li><strong>3 Rare Tablets</strong> mit dem Suffix <strong>Unique Monsters have 1 additional Rare Modifier</strong> und eine Waystone mit mindestens 6 Modifiers. Die Tier ist egal.</li>
-  <li><strong>Riverside oder Rupture</strong> über die Atlas-Suche finden: Zekoa eintippen, mit Enter weiterspringen.</li>
-  <li><strong>Vor dem Boss deinen jetzigen Zekoa ausschalten,</strong> es geht nur ein Unique Beast gleichzeitig.</li>
+  <li><strong>Keine Riverside oder Rupture mehr?</strong> Nimm das Unique Tablet <strong>Anoint in Blood</strong> mit der Zeile <strong>Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds</strong>. Es setzt ihn in fast jede Map, nur nicht in Hunting Grounds. Die Zeile muss dabeistehen, es gibt viele andere Varianten. <a class="btn" href="${esc(TRADE.zekoatablet)}" target="_blank" rel="noopener">Tablet suchen</a></li>
+  <li><strong>Gratis:</strong> In der Atlas-Suche auch <strong>Domain of Great Apes</strong> eintippen. Auch dort wartet Zekoa.</li>
+  <li><strong>Gute Modifier:</strong> in die anderen Tablet-Slots Rare Tablets mit dem Suffix <strong>Unique Monsters have 1 additional Rare Modifier</strong>. 3 Slots gibt es ab 6 Modifiers auf der Waystone.</li>
+  <li><strong>Vor dem Kampf deinen jetzigen Zekoa ausschalten,</strong> es geht nur ein Unique Beast gleichzeitig.</li>
   <li><strong>Nur bei Extra Crits oder Enraged zähmen,</strong> sonst töten.</li></ol></details>
   <h3 class="stage" id="spirit">Brauchst du mehr Spirit?</h3><p>Nein, kauf keinen dazu. Beasts kosten Prozent, für sie ist die Menge fast egal. Fest kostet nur noch Wolf Pack (33). Besser ist Reservation Efficiency.</p>
 
