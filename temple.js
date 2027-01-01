@@ -63,13 +63,13 @@ function temple() {
   const sells = Object.entries(DATA.rooms).filter(([k, r]) => r.item && price(k)).sort((x, y) => price(y[0]).div - price(x[0]).div);
   const bad = new Set(a.out.filter(o => o.kind === "fix" && o.at >= 0).flatMap(o => o.all || [o.at]));
   return `<h1>Vaal Temple</h1>
-  <p>Leg deine sechs Karten wie auf dem Bild. Das Brett liegt genauso wie in deiner Konsole: Eingang unten links, Atziri oben rechts.</p>
+  <p>So wächst aus deiner einen Bronzeworks eine Schlange mit 8 Räumen. Das Brett liegt genauso wie in deiner Konsole: Eingang unten links, Atziri oben rechts.</p>
 
-  <section class="tsplit"><div class="board">${iso(now, { nums, ghost, gates: true, label: "Dein Tempel mit den sechs Karten, die du jetzt legst" })}</div>
-  <div><h2>Jetzt legen</h2><ol class="cards">${P.build.cards.map((b, n) => `<li class="${got(b) ? "got" : ""}"><label><input type="checkbox" data-done="${P.build.id}:${b.cell}" ${got(b) ? "checked" : ""}><b>${n + 1}</b>${pic(now[b.cell].r)}<span><strong>${esc(DATA.rooms[now[b.cell].r].name)}</strong><br>${esc(b.why)}</span></label></li>`).join("")}</ol>
-  <p class="${left ? "dim" : "gain"}">${left ? `Noch ${left} ${left === 1 ? "Karte" : "Karten"}. Hak ab, was liegt.` : "Alles gelegt. Starte den Run."}</p></div></section>
+  <section class="tsplit"><div class="board">${iso(now, { nums, ghost, gates: true, label: "Dein Tempel mit den nächsten sieben Räumen der Schlange" })}</div>
+  <div><h2>In dieser Reihenfolge legen</h2><ol class="cards">${P.build.cards.map((b, n) => `<li class="${got(b) ? "got" : ""}"><label><input type="checkbox" data-done="${P.build.id}:${b.cell}" ${got(b) ? "checked" : ""}><b>${n + 1}</b>${pic(now[b.cell].r)}<span><strong>${esc(DATA.rooms[now[b.cell].r].name)}</strong><br>${esc(b.why)}</span></label></li>`).join("")}</ol>
+  <p class="${left ? "dim" : "gain"}">${left ? `Noch ${left} ${left === 1 ? "Karte" : "Karten"}. Hak ab, was liegt. Fehlt dir eine Karte, warte auf sie und leg den Rest als Köder links an den Weg.` : "Die Schlange steht. Schick mir einen Screenshot."}</p></div></section>
 
-  <h2>Dein Ziel für die nächsten 5 Runs</h2>
+  <h2>Dein nächstes Ziel</h2>
   <p class="aim">${pic("smithy")}<span>Eine <strong>Bronzeworks auf Tier III</strong>. Darin liegt dein erster Infuser zum Verkaufen, im besten Fall etwa ${de(price("smithy").div, 1)} Div wert.</span></p>
   <ol class="way">${P.runs.map(s => `<li>${s}</li>`).join("")}</ol>
   <h3 class="sub">Welche Karte kommt wohin?</h3>
@@ -83,8 +83,8 @@ function temple() {
   <p>Jeder passende Nachbar hebt den Raum um einen Tier. Zwei verschiedene Helfer bringen ihn also auf Tier III.</p>
   <ul class="helps">${P.helps.map(k => `<li><span class="eq">${DATA.rooms[k].by.map(pic).join("<i>+</i>")}<i>=</i>${pic(k)}</span><span><strong>${esc(DATA.rooms[k].name)}</strong><br><span class="dim">mit ${DATA.rooms[k].by.map(b => esc(DATA.rooms[b].name)).join(" und ")}</span></span></li>`).join("")}</ul>
 
-  <h2 id="goals">Drei Ketten, auf die du hinarbeiten kannst</h2>
-  <p>Alle drei beginnen mit den Räumen, die du jetzt legst. Du musst dich also noch nicht entscheiden.</p>
+  <h2 id="goals">Drei Schlangen mit je 8 Räumen</h2>
+  <p>Alle drei beginnen mit deiner Bronzeworks und kommen ohne Depot aus. Deine nächste Karte entscheidet, welche passt.</p>
   <div class="row filters">${P.chains.map(c => `<button class="btn" data-goal="${c.id}" aria-pressed="${c === chain}">${esc(c.name)}</button>`).join("")}</div>
   <section class="tsplit"><div class="board">${iso(goal, { gates: true, med: chain.med, bait: new Set(chain.bait), label: chain.name })}</div>
   <div><h3>${esc(chain.title)}</h3><p>${esc(chain.text)}</p>
