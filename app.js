@@ -334,7 +334,7 @@ function analyse() {
   if (!cells[ENTRY]) add("fix", `Am Eingang (${label(ENTRY)}) fehlt ein Feld.`, ENTRY);
   else if (!route.size) add("fix", `Der Weg vom Eingang bis zu Atziri (${label(TOP)}) ist unterbrochen.`, TOP);
   if (!cells.some(c => c?.r === "access")) add("idea", "Die Royal Access Chamber fehlt noch. Du bekommst sie nach dem Architect.", TOP);
-  else if (cells[TOP]?.r !== "access") add("fix", `Setz die Royal Access Chamber direkt vor Atziri auf ${label(TOP)}.`, TOP);
+  else { const k = cells.findIndex(c => c?.r === "access"); if (cut[k]) add("fix", "Die Royal Access Chamber hat keine Verbindung zum Weg.", k); }
   const lost = cut.filter(Boolean).length;
   if (lost && cells[ENTRY]) add("fix", `${lost} ${lost === 1 ? "Raum ist" : "Räume sind"} nicht mit dem Eingang verbunden.`, cut.indexOf(true));
   const ring = loops();

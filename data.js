@@ -261,7 +261,7 @@ const DATA = {
     commander: { name: "Commander's Chamber", guide: "Commander", code: "CM", by: ["garrison", "transcendent"] },
     armoury: { name: "Depot", guide: "Armoury", code: "AR", by: ["smithy", "alchemy"] },
     spymaster: { name: "Spymaster", code: "SP", by: [], note: "Macht aus Guardhouse Legion Barracks" },
-    legion: { name: "Legion Barracks", code: "LE", by: ["armoury", "spymaster"] },
+    legion: { name: "Viper's Loyals", guide: "Legion Barracks", code: "LE", by: ["armoury", "spymaster"] },
     synthflesh: { name: "Prosthetic Research", guide: "Synthflesh Lab", code: "SY", by: ["surgeon", "generator"], note: "Macht aus Guardhouse Transcendent Barracks" },
     surgeon: { name: "Surgeon's Ward", guide: "Flesh Surgeon", code: "FL", by: ["synthflesh"] },
     transcendent: { name: "Transcendent Barracks", code: "TR", by: ["synthflesh", "generator"] },
@@ -271,24 +271,24 @@ const DATA = {
   },
   // Layouts: 9 Zeilen von oben (Atziri) nach unten (Eingang), je 9 Felder. ".." = leer, "SM3" = Smithy Tier 3.
   layouts: [
-    { id: "mine-0102", name: "Dein Temple: zwei Bronzeworks auf Tier III", rows: [
-      ".. .. .. .. PA SM3 GO1 .. ..",
-      ".. .. .. .. PA .. SM3 .. ..",
+    { id: "mine-0102b", name: "Dein Temple: Atziri ist offen", rows: [
+      ".. .. RA PA PA SM3 GO1 .. ..",
       ".. .. .. .. PA .. .. .. ..",
-      ".. .. AC SA2 PA .. .. .. ..",
+      ".. .. AR1 PA PA .. .. .. ..",
+      ".. .. .. .. PA .. AC .. ..",
       ".. .. .. .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. .."] },
-    { id: "next-0102", name: "Dein Temple: so geht es weiter", rows: [
-      ".. .. .. GE1 PA SM4 GO1 SM2 ..",
-      ".. .. .. .. PA .. SM3 .. ..",
-      ".. .. .. .. PA .. GO1 .. ..",
-      ".. .. AC SA2 PA .. SM2 .. ..",
+    { id: "next-0102b", name: "Dein Temple: Karten gelegt", rows: [
+      ".. .. RA PA PA SM3 GO1 .. ..",
       ".. .. .. .. PA .. .. .. ..",
+      ".. .. AR1 PA PA .. .. .. ..",
+      ".. .. LE3 .. PA SY1 AC .. ..",
+      ".. .. SP1 .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. ..",
-      ".. .. .. .. PA .. .. .. ..",
+      ".. .. .. .. PA TH1 .. .. ..",
       ".. .. .. .. PA .. .. .. ..",
       ".. .. .. .. PA .. .. .. .."] },
     { id: "eight-power", name: "8er-Schlange mit Dynamo am Weg", rows: [
@@ -324,17 +324,17 @@ const DATA = {
   ],
   // Seite "Vaal Temple". Felder: Nummer 0 bis 80, zeilenweise ab A1 (I1 = 8, I2 = 17, E9 = 76).
   temple: {
-    build: { id: "build-0102", layout: "next-0102", cards: [
-      { cell: 3, why: "Uromoti's Medallion. Links an den Weg, gegenüber deiner Bronzeworks auf F1. Die Power läuft über den Weg und hebt sie auf Tier IV." },
-      { cell: 7, why: "Rechts neben den Workshop. Sie startet damit auf Tier II." },
-      { cell: 24, why: "Unter deine zweite Bronzeworks. Hast du gerade nicht auf der Hand." },
-      { cell: 33, why: "Unter den neuen Workshop. Auch sie startet auf Tier II." }] },
+    build: { id: "build-0102b", layout: "next-0102b", cards: [
+      { cell: 29, why: "Die Karte Guardhouse unter das Depot legen. Mit dem Spymaster daneben wird daraus Viper's Loyals." },
+      { cell: 38, why: "Direkt unter das Guardhouse. Er wandelt es um, das gibt mehr Rare Monsters." },
+      { cell: 32, why: "Zwischen Weg und Architect. Damit kommst du zu ihm." },
+      { cell: 59, why: "Einzeln an den Weg. Reiner Köder." }] },
     runs: [
-      "<strong>Dynamo auf D1 legen,</strong> also links an den Weg. F2 geht auch. An die Bronzeworks selbst passt er nicht.",
-      "<strong>Nachsehen, ob F1 auf Tier IV springt.</strong> Wenn nicht, sag mir bitte Bescheid.",
-      "<strong>Bronzeworks auf H1 legen,</strong> rechts neben den Workshop.",
-      "<strong>Juatalotli's Medallion auf F1.</strong> Verschwindet dieser Raum, hängt alles dahinter in der Luft.",
-      "<strong>Infuser mitnehmen,</strong> nicht an deinem eigenen Item benutzen. Ob das Mitnehmen klappt, sag mir bitte."],
+      "<strong>Juatalotli's Medallion auf die Bronzeworks (F1).</strong> Nach Atziri verschwinden besonders viele Räume.",
+      "<strong>Chamber of Souls behalten.</strong> Leg sie erst beim nächsten Aufbau.",
+      "<strong>Im Run:</strong> Bronzeworks, Architect, die Restricted Rooms links von Atziri, dann Atziri.",
+      "<strong>Nach Phase 2 Atziri's Medallion aufheben.</strong> Sonst bleibt ihr Vault zu.",
+      "<strong>Danach Screenshot schicken.</strong> Dann bauen wir die Bronzeworks-Kette weiter."],
     draws: [
       ["golem", "Deine wichtigste Karte. Immer hinter eine Bronzeworks."],
       ["smithy", "Neben einen Workshop. Nie direkt hinter eine andere Bronzeworks."],
@@ -373,7 +373,7 @@ const DATA = {
     ["estazunti", "Estazunti's", "Eine zusätzliche Restricted-Room-Karte nach dem Architect."],
     ["puhuarte", "Puhuarte's", "Würfelt die verfügbaren Raumkarten neu."],
     ["hayoxi", "Hayoxi's", "Würfelt einen Restricted Room neu.", "Hast du"],
-    ["uromoti", "Uromoti's", "Bringt dir den genannten Raum als Bonus.", "Hast du: Dynamo"],
+    ["uromoti", "Uromoti's", "Bringt dir den genannten Raum als Bonus.", "Hast du: Chamber of Souls"],
   ],
   // Boons: step = Index des Schritts in der Aufgabe "expedition-boons".
   boons: [

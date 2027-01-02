@@ -6,6 +6,8 @@ const ROMAN = ["", "I", "II", "III", "IV"];
 function door(a, b) {
   if (!a || !b) return false;
   if (a.r === "path" || b.r === "path") return true;
+  // Der Architect verbindet sich mit jedem Nachbarn.
+  if (a.r === "architect" || b.r === "architect") return true;
   // Ein Dynamo versorgt Räume nur über den Weg. Türen hat er höchstens zu seinen eigenen Helfern.
   for (const [g, o] of [[a, b], [b, a]]) if (g.r === "generator") return DATA.rooms.generator.by.includes(o.r);
   return !!(DATA.rooms[a.r].by?.includes(b.r) || DATA.rooms[b.r].by?.includes(a.r));
@@ -65,14 +67,14 @@ function temple() {
   const sells = Object.entries(DATA.rooms).filter(([k, r]) => r.item && price(k)).sort((x, y) => price(y[0]).div - price(x[0]).div);
   const bad = new Set(a.out.filter(o => o.kind === "fix" && o.at >= 0).flatMap(o => o.all || [o.at]));
   return `<h1>Vaal Temple</h1>
-  <p>Deine zwei Bronzeworks stehen auf Tier III. So baust du weiter. Das Brett liegt genauso wie in deiner Konsole: Eingang unten links, Atziri oben rechts.</p>
+  <p>Atziri ist offen. So legst du deine Karten vor dem Run. Das Brett liegt genauso wie in deiner Konsole: Eingang unten links, Atziri oben rechts.</p>
 
   <section class="tsplit"><div class="board">${iso(now, { nums, ghost, gates: true, label: "Dein Tempel mit den nächsten Räumen" })}</div>
   <div><h2>In dieser Reihenfolge legen</h2><ol class="cards">${P.build.cards.map((b, n) => `<li class="${got(b) ? "got" : ""}"><label><input type="checkbox" data-done="${P.build.id}:${b.cell}" ${got(b) ? "checked" : ""}><b>${n + 1}</b>${pic(now[b.cell].r)}<span><strong>${esc(DATA.rooms[now[b.cell].r].name)}</strong><br>${esc(b.why)}</span></label></li>`).join("")}</ol>
   <p class="${left ? "dim" : "gain"}">${left ? `Noch ${left} ${left === 1 ? "Karte" : "Karten"}. Hak ab, was liegt. Fehlt dir eine Karte, warte auf sie und leg den Rest als Köder links an den Weg.` : "Alles liegt. Schick mir einen Screenshot."}</p></div></section>
 
   <h2>Dein nächstes Ziel</h2>
-  <p class="aim">${pic("smithy")}<span>Eine <strong>Bronzeworks auf Tier IV</strong>. Ist ihr Boss ein Unique, droppt er zusätzliche Infuser, im besten Fall je etwa ${de(price("smithy").div, 1)} Div wert.</span></p>
+  <p class="aim">${pic("smithy")}<span><strong>Architect und Atziri in einem Run.</strong> Nimm vorher den Infuser aus der Bronzeworks mit, im besten Fall etwa ${de(price("smithy").div, 1)} Div wert.</span></p>
   <ol class="way">${P.runs.map(s => `<li>${s}</li>`).join("")}</ol>
   <h3 class="sub">Welche Karte kommt wohin?</h3>
   <ul class="draws">${P.draws.map(([r, t]) => `<li>${r ? pic(r) : `<img src="img/medallions/uromoti.webp" alt="">`}<div><strong>${r ? esc(DATA.rooms[r].name) : "Alles andere"}</strong><br>${esc(t)}</div></li>`).join("")}</ul>
