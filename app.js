@@ -345,7 +345,7 @@ function analyse() {
     const room = DATA.rooms[c.r], n = linked(i), all = near(i);
     if (c.t >= 3 && !cut[i]) value += price(c.r)?.div || 0;
     if (route.has(i)) add("fix", `${room.name} auf ${label(i)} liegt auf dem Weg zu Atziri. Zieh sie auf eine Seite.`, i);
-    const missing = room.by.filter(b => !n.some(j => cells[j]?.r === b));
+    const missing = room.by.filter(b => b !== "generator" && !n.some(j => cells[j]?.r === b));
     if (missing.length && c.t < 3 && n.length === 1) {
       const free = all.find(j => !cells[j] && near(j).every(k => k === i || !cells[k]));
       const names = missing.map(b => DATA.rooms[b].name).join(" oder ");
