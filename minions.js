@@ -48,10 +48,10 @@ function minions() {
   <h2>Was jeder Schritt bringt</h2><div class="scroll"><table><tr><th>Schritt</th><th class="num">Kosten</th><th class="num">Damage pro Sekunde</th><th class="num">Effective Hit Pool</th></tr>
   <tr><td>Jetzt</td><td class="num"></td><td class="num">2.020.000</td><td class="num">12.400</td></tr>
   <tr><td>1. Kleinigkeiten und die zwei Punkte im Tree</td><td class="num">fast gratis</td><td class="num gain">2.050.000</td><td class="num gain">13.600</td></tr>
-  <tr><td>2. Idolatry mit Resistance-Ring</td><td class="num">Preis offen</td><td class="num gain">2.160.000</td><td class="num">14.500</td></tr>
-  <tr><td>3. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.320.000</td><td class="num">14.500</td></tr>
+  <tr><td>2. Idolatry, drei neue Idols und der passende Ring</td><td class="num">Ring: Preis offen</td><td class="num gain">2.270.000</td><td class="num">14.900</td></tr>
+  <tr><td>3. Helmet mit +1 als Corruption</td><td class="num">Preis offen</td><td class="num gain">2.440.000</td><td class="num">14.900</td></tr>
   </table></div>
-  <p>Extra dazu kommt Rite of Passage mit Spirit Of The Primate: etwa 6 % mehr Damage, solange er aktiv ist.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Gegen Gegner mit vollständig gebrochener Armour und mit Onslaught. Ohne gebrochene Armour sind es jetzt etwa 1.520.000. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 1.480.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele.</p>
+  <p>Extra dazu: ein kleines Beast 11 bis 13 %, Rite of Passage mit Spirit Of The Primate etwa 6 %, solange er aktiv ist.</p><p class="dim">Mit Path of Building gerechnet, nicht im Spiel getestet. Summe aller Begleiter, wenn alle treffen. Gegen Gegner mit vollständig gebrochener Armour und mit Onslaught. Ohne gebrochene Armour sind es jetzt etwa 1.520.000. Die Modifier deiner Beasts sind nirgends mitgerechnet. Gerechnet auf dauerhaft markierte Gegner (Voltaic Mark), ohne Mark sind es jetzt etwa 1.480.000. Wolf Pack zählt mit 6 Wölfen. Die Rares sind Beispiele.</p>
 
   <h2 id="mark">Welche Supports ins Mark?</h2>
   <p>Direkt mehr Damage gibt kein Support. <strong>Lohnend ist, was das Mark länger auf dem Gegner hält</strong> oder die Armour schneller bricht.</p>
@@ -78,14 +78,14 @@ function minions() {
   </ul></details>
 
   <h2 id="auras">Beasts</h2><p><strong>Hier ist nichts mehr zu tun.</strong> Zekoa mit Extra Crits war der letzte offene Punkt. Hinder Aura schadet nicht, sie verlangsamt Gegner ein wenig.</p>
-  <p><strong>Siehst du nebenbei ein kleines Beast?</strong> Für ein zusätzliches reicht dein Spirit nicht, es müsste den Werewolf Prowler ersetzen. Fang es darum nur mit <strong>All Damage Shocks</strong> oder <strong>Breaks Armour</strong>. Prüf vor dem Tausch, welchen Team-Modifier der Prowler hat, damit du ihn nicht verlierst.</p>
+  <p><strong>Siehst du nebenbei ein kleines Beast?</strong> Jetzt reicht dein Spirit noch nicht. Mit Idolatry und sechs Idols passt eins zusätzlich rein: <strong>Crag Leaper oder Bloodthief Wasp</strong> bringen 11 bis 13 % mehr Damage, auch ohne besondere Modifier.</p>
   <details><summary>Nachschlagen: Beasts, Modifier und Zähmen</summary><h3 class="stage">Fangen oder töten?</h3><ol class="way">
   <li><strong>Steht ein Team-Modifier dabei, den du noch nicht hast?</strong> Das ist jetzt vor allem <strong>Breaks Armour: fangen.</strong> Hier ist auch ein schwächeres Beast gut, denn der Modifier hilft allen.</li>
   <li><strong>Sonst Extra Crits oder Enraged?</strong> Fangen, wenn das Beast in einer der Tabellen unten steht oder klein ist.</li>
   <li><strong>Nur Hasted oder Extra Chaos Damage?</strong> Nur als Übergang, wenn du gerade einen freien Platz hast.</li>
   <li><strong>Nichts davon?</strong> Töten und weiter.</li></ol>
   <p><strong>Haste Aura, Extra Physical Damage Aura und All Damage Shocks hast du schon.</strong> Jeder zählt nur einmal, von den großen fehlt dir nur noch <strong>Breaks Armour</strong>. Hast du den Ring, brauchst du auch das nicht mehr. Ein Beast mit einem davon lohnt sich trotzdem, wenn es ein schwächeres mit demselben Modifier ersetzt. Von jeder Art geht nur eins.</p>
-  <h3 class="stage">Kleine Beasts</h3><p>Du hast nur <strong>22 Spirit frei</strong>. Ein kleines Beast passt darum nur im Tausch: <strong>mit All Damage Shocks statt dem Werewolf Prowler.</strong> Danach sind etwa 12 % frei, das reicht genau für eine <strong>Bloodthief Wasp</strong> dazu. Ein Beast mit <strong>Breaks Armour</strong> kann auch Wolf Pack ersetzen.</p>
+  <h3 class="stage">Kleine Beasts</h3><p>Ohne Idolatry hast du nur <strong>22 Spirit frei</strong>. Ein kleines Beast passt dann nur im Tausch: <strong>mit All Damage Shocks statt dem Werewolf Prowler.</strong> Danach sind etwa 12 % frei, das reicht genau für eine <strong>Bloodthief Wasp</strong> dazu. Ein Beast mit <strong>Breaks Armour</strong> kann auch Wolf Pack ersetzen.</p>
     <div class="scroll"><table><tr><th>Beast</th><th>Maps</th><th class="num">Spirit</th><th class="num">Damage gegen Hulk</th><th>Haste Aura möglich?</th></tr>
   <tr><td><strong>Crag Leaper</strong></td><td>keine feste bekannt</td><td class="num">12 %</td><td class="num">+26 %</td><td>nein</td></tr>
   <tr><td><strong>Rasp Scavenger</strong> (kleinste Größe)</td><td>Confluence</td><td class="num">14 %</td><td class="num">+17 %</td><td>ja</td></tr>
@@ -143,7 +143,7 @@ function minions() {
   <p>Pale Sovereign's Demand kostete am 1. Januar 230 Div, das ist er nicht wert. Megalomaniac bleibt bei rund 750 Div ebenfalls draußen.</p></details>
   <h3 class="stage">Die letzten größeren Käufe</h3><ul class="plain">
   ${rare("Helmet mit +3 Minion Skills", "luxhelmet", "+2 to Level of all Minion Skills und dazu +1 als Corruption, mindestens 34 % Cold Resistance", "Life und Chaos Resistance, Evasion", "Mana")}
-  ${rare("Ring für Idolatry, statt Evergrasping Ring", "idolring", "Minion Damage ab 18 %, Minion Attack and Cast Speed ab 5 %, dazu mindestens 9 % Fire, 14 % Cold und 19 % Lightning Resistance", "Life, Chaos Resistance", "Minion Life, Minion Resistances")}</ul>
+  ${rare("Ring für Idolatry, statt Evergrasping Ring", "idolring", "Minion Damage ab 18 %, Minion Attack and Cast Speed ab 5 %, insgesamt mindestens 25 % Lightning und 8 % Cold Resistance", "Topaz Ring als Basis, Minion Critical Damage Bonus, Life", "Fire Resistance, Minion Life, Minion Resistances")}</ul>
   <p>Der Ring bringt für sich keinen Damage, aber er macht Idolatry möglich. Preise habe ich keine, schau erst nach.</p>
   <h3 class="stage">Lohnt sich nicht</h3><p><strong>Rare Two Hand Mace craften:</strong> selbst mit drei fast perfekten Prefixes nur etwa 6 % besser als dein Hammer. <strong>Mehr Spirit:</strong> bringt nichts. <strong>Headhunter und Mageblood:</strong> helfen dir, nicht deinen Begleitern.</p>
   <h3 class="stage">Später: mehr Chaos Resistance</h3><p>Der neue Belt hat dich 20 % Chaos Resistance gekostet, du bist bei 50 %. Wenn du mal ein Rare tauschst, achte darauf. Fire, Cold und Lightning sind mit dem Hammer voll.</p>
@@ -176,11 +176,18 @@ function minions() {
   <li>Ein +1 bringt pro Gem etwa 1 bis 2 % mehr Gesamt-Damage. Ein Versuch kostet rund 0,33 Div.</li></ul>
 
   <h2>So spielst du es</h2><ol class="way"><li>Vorlaufen, die Begleiter springen die Gegner an. Beweg dich um sie herum statt davor.</li><li>Bei Rares und Bossen das Mark setzen und erneuern. Das ist dein einziger Pflicht-Button. Sylvan's Effigy gibt deinen Begleitern 114 % increased Damage gegen markierte Gegner.</li><li>Alles andere ist Ausweichen. Dein eigener Schlag macht kaum Damage.</li></ol>
-  <h2 id="asc">Die letzten zwei Ascendancy-Punkte</h2><p><strong>Erst Spirit, dann Idolatry.</strong> Idolatry gibt deinen Begleitern 10 % increased Damage und 2 % Reservation Efficiency pro Idol. Du trägst drei: Primate Idol in Helmet und Sceptre und Carved Majesty. Zusammen sind das etwa 5 % mehr Damage.</p>
-  <p><strong>Der Preis:</strong> Jede normale Rune kostet 4 % Fire, Cold und Lightning Resistance. Du hast fünf, also 20 %. Ohne neuen Ring fällst du auf 66 % Fire, 61 % Cold und 56 % Lightning. Setz den zweiten Punkt deshalb erst, wenn der Ring da ist.</p>
+  <h2 id="asc">Idolatry: die letzten zwei Ascendancy-Punkte</h2><p><strong>Erst Spirit, dann Idolatry, dazu möglichst viele Idols.</strong> Jedes Idol gibt 10 % increased Companion Damage und 2 % Reservation Efficiency. Jede normale Rune kostet 4 % Fire, Cold und Lightning Resistance.</p>
+  <div class="scroll"><table><tr><th>Variante</th><th class="num">Mehr Damage</th><th class="num">Spirit frei</th><th>Resistances ohne neuen Ring</th></tr>
+  <tr><td>Nur Idolatry, Runes bleiben</td><td class="num">5,5 %</td><td class="num">37</td><td>66 / 61 / 56</td></tr>
+  <tr><td>Idolatry, Idol nur in die Boots</td><td class="num">7,4 %</td><td class="num">41</td><td>70 / 65 / 60</td></tr>
+  <tr><td>Idolatry, Idols nur in The Fallen Formation</td><td class="num">9,2 %</td><td class="num">45</td><td>74 / 63 / 46</td></tr>
+  <tr><td><strong>Idolatry, Idols in beides</strong></td><td class="num gain">11,1 %</td><td class="num">49</td><td>75 / 67 / 50</td></tr>
+  <tr><td>Dazu auch Idols in den Hammer</td><td class="num">6,3 %</td><td class="num">58</td><td>75 / 75 / 58</td></tr></table></div>
+  <h3 class="stage">Diese Idols</h3><ul class="plain"><li><strong>The Fallen Formation:</strong> Fox Idol (0,17 Div) und Hawk Idol (0,03 Div). Fox schaltet beim Hawk Idol 12 % Cold Resistance frei.</li><li><strong>Boots:</strong> Idol of Grold (0,02 Div). Der Effekt bringt dir nichts, es zählt nur als Idol. Du verlierst 5 % Movement Speed.</li><li><strong>The Hammer of Faith:</strong> beide Perfect Iron Runes behalten.</li><li><strong>Helmet, Sceptre und Treefingers:</strong> bleiben, dort sitzen schon Idols.</li></ul>
+  <p>Runes lassen sich laut Wiki auch auf corrupted Items überschreiben, die alte Rune ist danach weg. <strong>Tausch erst, wenn der Ring da ist.</strong> Mit ihm kommst du auf 10 bis 12 % mehr Damage und wieder auf 75 % überall.</p>
   <p class="row"><a class="btn main" href="${esc(TRADE.idolring)}" target="_blank" rel="noopener">Passenden Ring suchen</a></p>
   <h2>Ganzen Build ansehen</h2><p>In Path of Building unter Import/Export Build einfügen. Gekaufte Rares darin sind Beispiele.</p>
-  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Kleinigkeiten und Tree</button><button class="btn" data-mpob="max">PoB-Code: dazu Idolatry und Ring</button><button class="btn" data-mpob="zoo">PoB-Code: dazu Helmet</button><a class="btn" href="https://maxroll.gg/poe2/pob/2vazut0e" target="_blank" rel="noopener">Dein Stand vom 2.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
+  <p class="row"><button class="btn main" data-mpob="boss">PoB-Code: Kleinigkeiten und Tree</button><button class="btn" data-mpob="max">PoB-Code: dazu Idols und Ring</button><button class="btn" data-mpob="zoo">PoB-Code: dazu Helmet</button><a class="btn" href="https://maxroll.gg/poe2/pob/2vazut0e" target="_blank" rel="noopener">Dein Stand vom 2.1.</a><a class="btn" href="https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide" target="_blank" rel="noopener">Maxroll-Guide</a></p>`;
 }
 const mApply = () => { const s = $("#mtree"); if (s) { s.setAttribute("viewBox", mBox.join(" ")); s.classList.toggle("wide", mStep < 0 && mBox[2] > 7000); } };
 function mZoom(f, cx = 0.5, cy = 0.5) {
