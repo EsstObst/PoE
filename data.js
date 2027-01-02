@@ -367,6 +367,17 @@ const DATA = {
       "<strong>Mir schicken.</strong> „Stand für den Coach kopieren“ im Menü und hier im Chat einfügen."],
     unsure: "Noch nicht bestätigt: wie weit die Power eines Dynamos genau reicht. Guides nennen 3 Felder auf Tier I, 4 auf Tier II und 5 auf Tier III. Auch welche Räume verschwinden, beschreiben die Guides unterschiedlich. Achte in deinen nächsten Runs darauf.",
   },
+  // Restricted Rooms in Reihenfolge der Empfehlung: [Bild, Name, Inhalt, Top-Drop, Urteil]
+  restricted: [
+    ["access", "Royal Access Chamber", "Öffnet die Tür zu Atziri", "Atziri's Communion, etwa 245 Div (sehr selten)", "Immer nehmen"],
+    ["r-extraction", "Extraction Chamber", "Werkbank, die du als Orb mitnehmen kannst", "Orb of Extraction, etwa 2,8 Div", "Bester fester Wert"],
+    ["r-gem", "Vault of Reverence", "1 zufälliger Lineage Support", "Vermutlich Dialla's Desire, etwa 159 Div (sehr selten). Meist unter 0,2 Div", "Lotterie"],
+    ["r-currency", "Kishara's Vault", "2 Truhen mit Currency", "Zufällige Currency, keine Raten bekannt", "Solide"],
+    ["r-unique", "Ancient Reliquary Vault", "1 Unique", "Zufälliges Unique, keine Liste bekannt", "Wenn nichts Besseres da ist"],
+    ["r-rune", "Jiquani's Vault", "Truhe mit Runes", "Perfect Runes, etwa 2 Div, falls sie dort droppen", "Wenn nichts Besseres da ist"],
+    ["r-tablet", "Tablet Research Vault", "Gerät, das ein Tablet corruptet", "Ancient Infuser, etwa 0,15 Div", "Auslassen"],
+    ["r-biome", "Terraforming Research", "Temple zählt zusätzlich als anderes Biome", "Kein eigener Loot", "Auslassen"],
+  ],
   medallions: [
     ["quipolatl", "Quipolatl's", "Hebt einen Raum um 1 Tier. Warte damit, bis deine Bronzeworks neben dem Weg auf Tier II ist."],
     ["juatalotli", "Juatalotli's", "Schützt einen Raum vor der nächsten Destabilisation. Auf die Bronzeworks direkt am Weg, an ihr hängt die ganze Kette.", "Hast du"],

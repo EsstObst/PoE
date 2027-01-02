@@ -117,6 +117,12 @@ function temple() {
   ${sells.map(([k, r]) => `<tr><td>${pic(k)}${esc(r.name)}</td><td><img src="img/items/${r.item}.webp" alt="">${esc(price(k).name)}${["corruption", "sacrificial", "thaumaturge"].includes(k) ? " (im Spiel prüfen)" : ""}</td><td class="num gain">${de(price(k).div, 2)} Div</td></tr>`).join("")}</table></div>
   <p class="dim">Preise von poe.ninja, ${PRICES.date}. Bei der Bronzeworks zählt der teuerste von vier möglichen Infusern.</p>
 
+  <h2 id="restricted">Restricted Rooms: welche nehmen?</h2>
+  <p>Du legst sie nach dem Architect an seiner Konsole. Erreichst du einen, ist er nach dem Run weg. Von oben nach unten: der beste zuerst.</p>
+  <div class="scroll"><table><tr><th>Raum</th><th>Was ist drin?</th><th>Bester Drop</th><th>Urteil</th></tr>
+  ${DATA.restricted.map(([k, n, w, top, u]) => `<tr><td>${pic(k)}${esc(n)}</td><td>${esc(w)}</td><td>${esc(top)}</td><td><strong>${esc(u)}</strong></td></tr>`).join("")}</table></div>
+  <p class="dim">Preise vom 2. Januar 2027. Drop-Raten sind nirgends veröffentlicht.</p>
+
   <h2>Lohnt sich die Kette für dich?</h2><p>Trag jeden Zyklus ein: beide Runs plus die Maps für die Beacons. Atziri's Communion nicht mitzählen, sonst verzerrt ein Glückstreffer alles.</p>
   ${runsHtml()}
   <form class="row add" id="run"><select name="kind" aria-label="Variante"><option value="rush">Nur Rush</option><option value="chain">Mit Kette</option></select>
